@@ -77,6 +77,21 @@ with sync_playwright() as p:
             pg.click('[data-tact="1"]')
             check(pg.locator('.tcard').count() >= 8, f"Act 1 tickets at {w}px")
             pg.click('[data-tact="2"]')
+        # Squads screen
+        pg.click('[data-rstep="squads"]')
+        check(pg.locator('.sqcard').count() >= 3 and pg.locator('.sqm').count() == 4 * pg.locator('.sqcard').count()
+              and pg.locator('.sqm .sqi li').count() >= 3 * pg.locator('.sqm').count(),
+              f"Squads screen shows verified squads, each hero with build items, at {w}px")
+        check(pg.locator('.sqrole').count() == 4 and pg.locator('.sqrole li').count() >= 16 and pg.locator('.sqt.good').count() >= 3,
+              f"Squads screen shows best heroes per role and most-won teams at {w}px")
+        pg.click('[data-sqd="5"]')
+        check(pg.locator('.sqcard').count() >= 1 and all('Puppet King' in x for x in pg.locator('.sqcard h3').all_inner_texts()),
+              f"difficulty filter shows only Puppet King squads at {w}px")
+        pg.click('[data-sqd="all"]')
+        pg.click('.sqopen[data-rhero="troll"] >> nth=0')
+        check('Troll Warlord' in pg.inner_text('.rtop') and pg.locator('.rsouv').count() >= 1,
+              f"a squad member opens that hero's build at {w}px")
+        pg.click('[data-rstep="tickets"]')
         pg.click('[data-rhero="sniper"]')
         pg.click('[data-rsouv="training-scope"]')
         check('No boots in this build' in pg.inner_text('.ralso') and 'Power Treads' in pg.inner_text('.ralso') and pg.locator('.ri.alt').count() >= 5,

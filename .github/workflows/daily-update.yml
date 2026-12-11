@@ -52,9 +52,13 @@ jobs:
         continue-on-error: true
         run: python tools/scrape.py scrape.json
 
+      - name: Read hard-difficulty squads and hero roles (midwaymadness.org)
+        continue-on-error: true
+        run: python tools/scrape_midwaymadness.py mm.json
+
       - name: Apply the updates
         run: |
-          python tools/daily_update.py --scrape scrape.json --gamefiles gamefiles.json --items items.json --tickets tickets.json \
+          python tools/daily_update.py --scrape scrape.json --gamefiles gamefiles.json --items items.json --tickets tickets.json --mm mm.json \
             --build "${{ steps.game.outputs.build }}" --date "$(TZ=Africa/Johannesburg date +%F)"
 
       - name: Test the app (nothing is saved if this fails)

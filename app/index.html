@@ -948,6 +948,57 @@ body{background:radial-gradient(900px 500px at 50% 112%,rgba(150,20,35,.3),trans
 .tkx{display:inline-block;width:15px;height:20px;border-radius:3px;background:var(--tc)}
 .tchip{padding:2px 8px 2px 3px}
 @media(max-width:600px){.timg{width:44px;height:59px}}
+
+/* ===== Squads screen ===== */
+.sqf button{white-space:nowrap}
+@media(max-width:520px){.sqf{display:flex;flex-wrap:wrap;border-radius:14px}.sqf button{padding:6px 11px;font-size:15px}}
+.sqf button[aria-pressed=true]{background:linear-gradient(#8a1424,#4a0a12);color:#f6e7d0}
+.sqcards{display:grid;gap:16px;margin-bottom:26px}
+.sqcard{position:relative;padding:14px 14px 12px;border-radius:12px;background:linear-gradient(180deg,rgba(30,20,40,.95),rgba(14,9,22,.97));border:1px solid #3a2a4a;box-shadow:0 14px 30px -18px rgba(0,0,0,.95)}
+.sqcard::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--sqc,#6d5f86)}
+.sqcard.d4{--sqc:#c9963f}.sqcard.d5{--sqc:#a66bff}.sqcard.d6{--sqc:#b3202f}.sqcard.free{--sqc:#7a9a6a}
+.sqcard header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 12px 6px}
+.sqcard h3{margin:0;font:400 24px/1.1 "IM Fell English",Georgia,serif;color:var(--bone)}
+.sqcard header p{margin:0;color:#b9aec6;font-size:14px}
+.sqms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sqm{display:flex;flex-direction:column;gap:6px;min-width:0;padding-bottom:4px}
+.sqh{display:flex;flex-direction:column;gap:4px;padding:0 0 7px;border-radius:9px;overflow:hidden;cursor:pointer;text-align:left;color:var(--bone);background:#120c1d;border:1px solid #3a2a4a;transition:border-color .2s,box-shadow .25s}
+.sqh:hover{border-color:#8f63dd;box-shadow:0 0 0 1px rgba(166,107,255,.35),0 12px 26px -12px var(--vglow)}
+.sqh .ic.hero{width:100%;height:auto;aspect-ratio:2.4/1;border:0;border-radius:0;border-bottom:2px solid var(--sqc,#5c1120)}
+.sqh .ic.hero img{object-fit:cover;object-position:50% 25%}
+.sqh b{padding:0 8px;font:650 15px/1.2 Archivo,system-ui,sans-serif}
+.sqr{padding:0 8px;font:italic 400 14px/1.2 "IM Fell English",Georgia,serif;color:#d9b977}
+.sqp{margin:2px 0 0;font-size:13px;font-weight:600;color:#cfc3dc}
+.sqi{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.sqi li{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#d8cde6;min-width:0}
+.sqi li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sqw{margin:2px 0 0;font-size:12px;color:#968ba8}
+.sqopen{align-self:flex-start;margin-top:auto;padding:4px 10px;border-radius:999px;border:1px solid #5a4574;background:transparent;color:#cdb8f2;font-size:12.5px;cursor:pointer}
+.sqopen:hover{border-color:var(--violet);color:#fff}
+.sqnote{margin:12px 6px 0;padding-top:10px;border-top:1px dashed #3a2a4a;color:#cfc3dc;font-size:14px;max-width:90ch}
+.sqroles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.sqrole{padding:12px;border-radius:10px;background:rgba(20,13,30,.9);border:1px solid #3a2a4a}
+.sqrole h4{margin:0;font:400 19px "IM Fell English",Georgia,serif;color:var(--bone)}
+.sqrole>p{margin:2px 0 8px;font-size:12.5px;color:#968ba8}
+.sqrole ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.sqrole li button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"i n t" "i c c";align-items:center;gap:0 8px;padding:5px 6px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--bone);text-align:left;cursor:pointer}
+.sqrole li button:hover{border-color:#5a4574;background:rgba(166,107,255,.07)}
+.sqrole li .ic{grid-area:i}.sqrole li b{grid-area:n;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sqrole li small{grid-area:c;font-size:12px;color:#968ba8}
+.sqtier{grid-area:t;font:700 12px Archivo,system-ui,sans-serif;padding:1px 6px;border-radius:4px;background:#2a1f38;color:#d8c9b5}
+.sqtier.tSp,.sqtier.tS{background:#6e1420;color:#ffdede}.sqtier.tA{background:#5a4010;color:#ffe9b0}.sqtier.tB{background:#3b2766;color:#e5d8ff}
+.sqtips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:0 0 26px}
+.sqtips div{padding:10px 12px;border-radius:10px;background:rgba(20,13,30,.9);border:1px solid #3a2a4a}
+.sqtips dt{font:400 17px "IM Fell English",Georgia,serif;color:var(--bone)}.sqtips dt small{font:600 12px Archivo,system-ui,sans-serif;color:#968ba8;margin-left:4px}
+.sqtips dd{margin:4px 0 0;font-size:13.5px;color:#cfc3dc}
+.sqteams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:12px}
+.sqt{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m w" "m r";align-items:center;gap:0 10px;padding:7px 10px;margin-bottom:6px;border-radius:9px;background:rgba(20,13,30,.9);border:1px solid #3a2a4a}
+.sqtm{grid-area:m;display:flex;flex-wrap:wrap;gap:4px 10px}
+.sqtm button{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:none;color:var(--bone);font-size:13px;cursor:pointer}
+.sqtm button:hover b{text-decoration:underline}
+.sqt em{grid-area:w;font:700 16px Archivo,system-ui,sans-serif;font-style:normal;text-align:right}.sqt small{grid-area:r;font-size:11.5px;color:#968ba8;text-align:right}
+.sqt.good em{color:#9fd38a}.sqt.bad em{color:#ff8a8a}
+@media(max-width:900px){.sqms,.sqroles{grid-template-columns:repeat(2,minmax(0,1fr))}.sqteams{grid-template-columns:1fr}}
+@media(max-width:420px){.sqcard{padding:12px 10px}.sqcard h3{font-size:21px}.sqms{gap:8px}.sqroles{grid-template-columns:1fr}}
 </style>
 <script>
 {
@@ -1167,8 +1218,10 @@ const PERKS={
 };
 const LINES=['resources','fortune','power','attack','spells','survival','shop','discounts'];
 let ROSTER=[];
-const BEST=[[['Kunkka','Gyrocopter','Legion Commander','Muerta'],66,4978],[['Lina','Venomancer','Gyrocopter','Legion Commander'],64,4811],[['Sniper','Gyrocopter','Timbersaw','Legion Commander'],63,10567],[['Sniper','Gyrocopter','Legion Commander','Hoodwink'],61,6457],[['Sniper','Dark Seer','Gyrocopter','Legion Commander'],61,8861],[['Kunkka','Sniper','Gyrocopter','Legion Commander'],61,13014],[['Lina','Gyrocopter','Troll Warlord','Legion Commander'],60,5246],[['Lina','Gyrocopter','Legion Commander','Muerta'],60,7030]];
-const WORST=[[['Crystal Maiden','Kunkka','Lina','Hoodwink'],25,6854],[['Crystal Maiden','Lina','Gyrocopter','Hoodwink'],26,8234],[['Crystal Maiden','Kunkka','Lina','Dark Seer'],26,6209],[['Crystal Maiden','Kunkka','Lina','Legion Commander'],27,15689],[['Crystal Maiden','Kunkka','Lina','Timbersaw'],28,9816]];
+const BEST=[[['Kunkka','Sniper','Legion Commander','Hoodwink'],65,21233],[['Sniper','Gyrocopter','Legion Commander','Hoodwink'],64,24657],[['Kunkka','Sniper','Legion Commander','Muerta'],64,18009],[['Sniper','Venomancer','Gyrocopter','Legion Commander'],63,16080],[['Sniper','Gyrocopter','Timbersaw','Legion Commander'],63,29216],[['Kunkka','Sniper','Gyrocopter','Legion Commander'],62,43596],[['Sniper','Dark Seer','Gyrocopter','Legion Commander'],62,26470],[['Lina','Sniper','Legion Commander','Hoodwink'],61,23352]];
+const WORST=[[['Crystal Maiden','Kunkka','Lina','Legion Commander'],32,22701],[['Crystal Maiden','Kunkka','Lina','Gyrocopter'],34,36061],[['Crystal Maiden','Lina','Timbersaw','Legion Commander'],37,15884],[['Kunkka','Lina','Timbersaw','Legion Commander'],38,21650],[['Crystal Maiden','Kunkka','Gyrocopter','Timbersaw'],40,15912]];
+/* midwaymadness.org verified hard-difficulty squads and hero roles, written by tools/daily_update.py: list[n name, b badge, d difficulty (0 = starter), m [key, role]], heroes{key:{t tier, r roles, c D4-D6 clears, w verified wins}} */
+const SQUADS={"date":"2026-12-11","list":[{"n":"Free 0-Cog Squad (with Bex & Bogg)","b":"0 Cogs total · Starter to D4","d":0,"m":[["lc","Frontline"],["bex","AoE & Sustain"],["gyrocopter","Wave & Boss"],["timber","Off-Tank"]]},{"n":"Difficulty 4 Harlequin Speed Clear (25.63s Boss)","b":"D4 #1 Verified · Match 913127****","d":4,"m":[["lc","Frontline"],["dawnbreaker","Global Save"],["sniper","Boss Carry"],["muerta","Burst & Adds"]]},{"n":"Difficulty 5 Puppet King #1 Clear (1:27.07 Boss)","b":"D5 #1 Verified · Match 913134****","d":5,"m":[["mars","Control Tank"],["troll","Boss Shred"],["sniper","Captains"],["bex","Wave & Sustain"]]},{"n":"Difficulty 6 Insanity Verified Clear","b":"D6 Verified · Match 913149****","d":6,"m":[["lc","Frontline"],["troll","Boss Carry"],["sniper","Ranged DPS"],["bex","AoE & Utility"]]}],"heroes":{"lc":{"t":"S+","r":["frontline","wave"],"c":18,"w":162},"sniper":{"t":"S+","r":["boss"],"c":20,"w":218},"troll":{"t":"S+","r":["boss"],"c":11,"w":71},"muerta":{"t":"S+","r":["wave","boss"],"c":7,"w":83},"mars":{"t":"S","r":["frontline"],"c":4,"w":0},"gyrocopter":{"t":"S","r":["wave","boss"],"c":6,"w":129},"snapfire":{"t":"S","r":["wave","boss"],"c":2,"w":44},"axe":{"t":"S","r":["frontline","wave"],"c":7,"w":93},"lina":{"t":"S","r":["boss","wave"],"c":5,"w":124},"kunkka":{"t":"S","r":["frontline","wave"],"c":2,"w":92},"largo":{"t":"A","r":["support"],"c":2,"w":40},"wr":{"t":"A","r":["boss","support"],"c":2,"w":0},"hoodwink":{"t":"A","r":["wave"],"c":4,"w":92},"marci":{"t":"A","r":["support","frontline"],"c":2,"w":31},"dawnbreaker":{"t":"A","r":["frontline","support"],"c":3,"w":0},"arc":{"t":"A","r":["boss","wave"],"c":2,"w":0},"veno":{"t":"A","r":["wave"],"c":8,"w":81},"timber":{"t":"B","r":["frontline","wave"],"c":5,"w":58},"ursa":{"t":"B","r":["boss"],"c":1,"w":0},"bex":{"t":"B","r":["wave","support"],"c":10,"w":0},"dazzle":{"t":"B","r":["support"],"c":1,"w":0},"kez":{"t":"B","r":["boss"],"c":0,"w":25},"void":{"t":"C","r":["boss","wave"],"c":1,"w":49},"sb":{"t":"C","r":["frontline"],"c":1,"w":0},"kotl":{"t":"C","r":["support","wave"],"c":5,"w":0},"mirana":{"t":"C","r":["boss","wave"],"c":0,"w":29},"invoker":{"t":"C","r":["wave","boss"],"c":2,"w":0},"cm":{"t":"C","r":["support"],"c":3,"w":47},"techies":{"t":"C","r":["wave"],"c":0,"w":23},"ds":{"t":"C","r":["support","wave"],"c":1,"w":59},"oracle":{"t":"rising","r":["support"],"c":1,"w":0}}};
 const ROLE={front:['Legion Commander','Timbersaw','Axe','Kunkka','Marci'],heal:['Legion Commander','Largo'],boss:['Gyrocopter','Sniper','Muerta']};
 
 /* All 21 finished antiques: name, role, priority tier, parts [name,gold], scroll, total, what it does, heroes who can build it */
@@ -1426,7 +1479,7 @@ const ant=k=>{const id=ALIAS[k]||k,r=ANTS[id];return r?{id,n:r[0],role:r[1],tier
 /* dotacounterpick (OpenDota), 11 Dec - 9,515,163 runs: tier, strength vs average pick, win rate, pick rate */
 const STATS={largo:['A',7.9,58.7,7.6],lc:['A',7.1,55.2,33.8],marci:['A',3.5,54.8,4.9],veno:['B',2.8,54.0,13.1],mars:['B',2.6,33.3,1.8],wr:['B',2.0,34.2,2.6],mirana:['B',1.9,54.3,5.4],timber:['B',1.7,51.7,22.6],hoodwink:['B',1.6,52.7,22.3],sniper:['B',1.5,51.3,44.1],oracle:['B',1.5,33.2,0.4],ds:['B',1.2,52.2,19.3],kunkka:['B',-0.2,50.3,30.4],axe:['B',-0.3,49.4,23.0],muerta:['B',-0.3,51.7,18.5],gyrocopter:['B',-0.6,50.7,39.4],snapfire:['B',-0.7,50.4,7.5],lina:['C',-1.3,49.9,36.7],kotl:['C',-1.4,30.2,0.7],troll:['C',-1.5,48.2,15.4],dawnbreaker:['C',-1.7,29.1,1.2],bex:['C',-2.0,30.4,5.2],dazzle:['C',-2.0,29.6,0.9],void:['C',-2.8,49.1,8.4],techies:['C',-2.8,48.5,4.4],arc:['C',-3.6,28.3,0.9],cm:['D',-4.7,46.7,18.0],kez:['D',-5.0,47.3,5.7],ursa:['D',-6.9,25.0,1.8],invoker:['D',-7.3,25.0,2.0],sb:['D',-10.1,21.3,1.6]};
 /* Written by tools/daily_update.py: when the data was last refreshed and what changed. */
-const DATA={date:'2026-12-11',runs:9515163,build:'7026',changed:'2026-12-11',notes:['Needs a look: Win rates were not refreshed today (dotacounterpick could not be read). Yesterday\'s numbers are kept.','Needs a look: Game files were not checked today.']};
+const DATA={date:'2026-12-11',runs:9515163,build:'7026',changed:'2026-12-11',notes:['New Squads screen: teams that cleared Harlequin, Puppet King and Insanity, with every hero\'s build','Best team overall is now Kunkka, Sniper, Legion Commander, Hoodwink (65% won)']};
 /* dotacounterpick "best souvenirs to start with", best first. Written by tools/daily_update.py. */
 const SVBEST={axe:['shadow-priests-chasuble','raging-rotor','veil-of-avernus'],cm:['staff-of-the-scion','gorgons-gem','frogling-bell'],ds:['pocket-mirror','calming-mask','frostburn-skull'],gyrocopter:['gummy-vitamin','jaw-of-the-vile','napalm-array'],hoodwink:['seed-repeater','conifer-caltrops','olympian-gauntlets'],kez:['yurneros-katana','kraws-old-faithful','resonant-uchigatana'],kunkka:['captains-wheel','skeletal-grimoire','sea-legs'],largo:['stomping-metronome'],lc:['stonehall-gauntlet','bronze-legion-emblem','shadow-priests-chasuble'],lina:['side-gunner','gorgons-gem','splintered-bolt'],marci:['tempest-wraps','royal-escort-sash'],mirana:['moonstrider-saddle','sunburst-quiver'],muerta:['olympian-gauntlets','veilwalkers-shroud','jaw-of-the-vile'],snapfire:['spread-shooter','dragon-shells'],sniper:['zarukina-cape','gatling-core','training-scope'],techies:['spare-coil','bombastic-ordnance'],timber:['voodoo-staff','veil-of-avernus','rigwarls-backplate'],troll:['yurneros-katana','jaw-of-the-vile','trick-hatchets'],veno:['serpent-locket','spiteblood-gland'],void:['aether-echoes','dimensional-blade']};
 /* overworld tickets each hero gives when you play them, per act (t: tickets in game order, h: hero -> 3 tickets). Written by tools/daily_update.py from tools/build_tickets.py. */
@@ -2076,6 +2129,42 @@ function ticketsView(){const T=tkState(),A=TICKETS[T.act]||{t:[],h:{}},sel=T.sel
  return `<h2 class="rq">Overworld tickets</h2><p class="tintro">Which Midway of Madness heroes give each Dark Carnival ticket, locked or not. Each hero gives three. Pick the tickets your path needs; pick several to find heroes that cover more than one.</p>
  <div class="tbar">${acts.length>1?`<div class="tact" role="group" aria-label="Act">${acts.map(a=>`<button type="button" data-tact="${a}" aria-pressed="${a===T.act}">Act ${a}</button>`).join('')}</div>`:''}${sel.length?`<button type="button" class="rgh" data-tclear="1">Clear (${sel.length})</button>`:''}</div>
  <div class="tgrid">${cards}</div><div class="tres">${res}</div><p class="pksrc">From Valve's overworld files (Dark Carnival, Act ${T.act}). Checked daily. Ticket art © Valve.</p>`}
+/* Squads screen (st.step='squads'): verified hard-difficulty squads with each member's build, best heroes per role, most-won teams.
+   SQUADS comes from midwaymadness.org, BEST/WORST from dotacounterpick; both refreshed by tools/daily_update.py. Notes are ours. */
+const SQDIFF={4:'Harlequin',5:'Puppet King',6:'Insanity'};
+const SQROLES=[['boss','Boss killers','Kill Cogliacci and the act bosses'],['frontline','Frontline','Take first contact and hold the room'],['wave','Wave clear','Kill packs before they reach the back line'],['support','Support','Heal, shield and save']];
+const SQTIER={'S+':0,S:1,A:2,B:3,rising:3.5,C:4};
+const SQNOTE={
+ 'bex gyrocopter lc timber':'Legion Commander takes first contact with Timbersaw beside her. Gyrocopter clears the early packs, and Bex & Bogg adds area damage and lifesteal for the whole team.',
+ 'dawnbreaker lc muerta sniper':'Two bruisers up front soak the boss modifiers, and Dawnbreaker can fly across the map to save whoever is about to die. Sniper and Muerta do the boss damage.',
+ 'bex mars sniper troll':'Mars cuts Puppet King’s doubled Eldritch packs apart with his Arena. Sniper picks off the captains, Bex & Bogg keeps waves down and the team topped up, and Troll Warlord did 85% of the boss damage.',
+ 'bex lc sniper troll':'The heroes with the most hard clears, together: Legion Commander in front, Sniper at range, Troll Warlord on the boss, Bex & Bogg for area damage and lifesteal.'};
+const SQTIPS=[['Joker','D2','Cooldowns only reset after a boss, so bring a disable with a short cooldown.'],['Jester','D3','Eldritch augments show up with downsides built in. Read the downside before you socket one.'],['Harlequin','D4','Cogliacci comes back for a second phase. Keep a save or a burst cooldown for it.'],['Puppet King','D5','Twice as many Eldritch enemies. In the boss fight, stay in the light, stay out of purple circles and break the boxes that trap teammates. Black King Bar helps.'],['Insanity','D6','Endless. Lifesteal and builds that keep scaling matter more than a fast start.']];
+const sqKey=n=>ORDER.find(k=>H[k].n===n);
+function sqTitle(q){const rank=(q.b.match(/#(\d+)/)||[])[1],time=(q.n.match(/\(([\d:.]+s?) Boss\)/i)||[])[1],upto=(q.b.match(/to D(\d)/)||[])[1];
+ if(!q.d)return [`Free starter squad`,`All four cost 0 Cogs${upto?`. Good up to ${DIFFS[upto-1]} (D${upto})`:''}`];
+ return [`${SQDIFF[q.d]||DIFFS[q.d-1]||'Difficulty '+q.d} (D${q.d})`,[rank?`#${rank} verified clear`:'Verified clear',time?`boss down in ${time}`:''].filter(Boolean).join(', ')]}
+function sqItem(b){const a=ant(b),rid=a?a.id:recId(b),r=rid&&REC[rid],nm=a?a.n:(r?r[0]:b);return `<li>${ic(itemIcon(rid||slug(b)),nm,'xs')}<span>${nm}</span></li>`}
+function sqMember(k,role){const h=H[k];if(!h)return '';const P=(h.paths||[])[0],I=HINFO[k]||{};
+ const late=(I.lt||[]).slice(0,3).map(x=>REC[x[0]]?REC[x[0]][0]:x[0]).join(', ');
+ return `<div class="sqm"><button type="button" class="sqh" data-rhero="${k}" title="Open ${h.n}'s build in the run helper">${ic('heroes/'+HNPC[k],h.n,'hero')}<b>${h.n}</b><span class="sqr">${role}</span></button>
+ ${P?`<p class="sqp">${P.n}</p><ol class="sqi">${P.buy.slice(0,6).map(sqItem).join('')}</ol>`:''}${late?`<p class="sqw">Winners often finish with ${late}.</p>`:''}<button type="button" class="sqopen" data-rhero="${k}">Open full build</button></div>`}
+function sqTeam(t,cls){return `<div class="sqt ${cls}"><span class="sqtm">${t[0].map(n=>{const k=sqKey(n);return k?`<button type="button" data-rhero="${k}" title="${n}">${ic('heroes/icons/'+HNPC[k],n,'s')}<b>${/^(cm|ds|void|kotl|sb|arc)$/.test(k)?H[k].n:H[k].sh}</b></button>`:`<span>${n}</span>`}).join('')}</span><em>${t[1]}%</em><small>${fmt(t[2])} runs</small></div>`}
+function squadsView(){const S=typeof SQUADS==='object'?SQUADS:{list:[],heroes:{}},f=st.sq||'all';
+ const ds=[...new Set(S.list.map(q=>String(q.d)))].sort();
+ const list=S.list.filter(q=>f==='all'||String(q.d)===f);
+ const chip=(v,l)=>`<button type="button" data-sqd="${v}" aria-pressed="${f===v}">${l}</button>`;
+ const cards=list.map(q=>{const [h,sub]=sqTitle(q),note=SQNOTE[q.m.map(x=>x[0]).sort().join(' ')];
+  return `<article class="sqcard${q.d?' d'+q.d:' free'}"><header><h3>${h}</h3><p>${sub}</p></header><div class="sqms">${q.m.map(([k,r])=>sqMember(k,r)).join('')}</div>${note?`<p class="sqnote">${note}</p>`:''}</article>`}).join('')||'<p class="tnone">No verified squad for this difficulty yet.</p>';
+ const roles=SQROLES.map(([r,l,d])=>{const hs=Object.entries(S.heroes).filter(([k,v])=>H[k]&&v.r.includes(r)).sort((a,b)=>(SQTIER[a[1].t]??5)-(SQTIER[b[1].t]??5)||b[1].c-a[1].c).slice(0,6);
+  return `<section class="sqrole"><h4>${l}</h4><p>${d}</p><ol>${hs.map(([k,v])=>`<li><button type="button" data-rhero="${k}">${ic('heroes/icons/'+HNPC[k],H[k].n,'s')}<b>${H[k].n}</b><span class="sqtier t${(v.t||'').replace('+','p')}">${v.t==='rising'?'New':v.t}</span><small>${v.c?`${v.c} hard clear${v.c>1?'s':''}`:'No hard clears yet'}</small></button></li>`).join('')}</ol></section>`}).join('');
+ return `<h2 class="rq">Squads for the hard difficulties</h2><p class="tintro">Teams that have actually cleared Harlequin, Puppet King and Insanity, with each hero's build. The usual shape: one hero holding the front, two clearing packs and one killing the boss. Tap a hero to open their build.</p>
+ <div class="tbar"><div class="tact sqf" role="group" aria-label="Difficulty">${chip('all','All')}${ds.map(d=>chip(d,d==='0'?'Free':`${SQDIFF[d]||'D'+d}`)).join('')}</div></div>
+ <div class="sqcards">${cards}</div>
+ <h3 class="rh3">Best heroes per role <small>tier and verified clears on D4–D6</small></h3><div class="sqroles">${roles}</div>
+ <h3 class="rh3">What changes as it gets harder</h3><dl class="sqtips">${SQTIPS.map(([n,d,x])=>`<div><dt>${n} <small>${d}</small></dt><dd>${x}</dd></div>`).join('')}</dl>
+ <div class="sqteams"><section><h3 class="rh3">Teams that win most <small>all difficulties mixed</small></h3>${BEST.map(t=>sqTeam(t,'good')).join('')}</section><section><h3 class="rh3">Teams to avoid <small>mostly new players' free picks</small></h3>${WORST.map(t=>sqTeam(t,'bad')).join('')}</section></div>
+ <p class="pksrc">Squads, roles and clears: verified runs from midwaymadness.org${S.date?` (updated ${S.date})`:''}. Team win rates: dotacounterpick, every difficulty counted together, so easy runs dominate them. Builds are this app's own. Checked daily.</p>`}
 let RUNSIG='',NEXTKEY='';
 function renderRun(){
  const R=$('run');document.body.dataset.view=st.view;if(st.view!=='run'){R.innerHTML='';return}
@@ -2085,10 +2174,11 @@ function renderRun(){
  const live=LIVE.mode?`<span class="live rlive"></span>`:'';
  const top=`<header class="rtop"><span class="rlogo">Midway</span>
   <button type="button" class="rpill${step==='hero'?' cur':''}" data-rstep="hero">${ic('heroes/icons/'+HNPC[k],h.n,'s')}<b>${h.n}</b></button>
-  ${step!=='hero'&&step!=='tickets'?`<button type="button" class="rpill${step==='souv'?' cur':''}" data-rstep="souv">${pick?ic(svIcon(pick),SV[pick][0],'s')+`<b>${SV[pick][0]}</b>`:'<b>Pick souvenir</b>'}</button>`:''}
-  <span class="rsp"></span>${live}<button type="button" class="rgh" data-rnew="1" title="Clear ticks for ${h.n} and pick a hero">New run</button><button type="button" class="rgh${step==='tickets'?' cur':''}" data-rstep="tickets">Tickets</button><button type="button" class="rgh" data-view="full">Full planner</button></header>`;
+  ${step!=='hero'&&step!=='tickets'&&step!=='squads'?`<button type="button" class="rpill${step==='souv'?' cur':''}" data-rstep="souv">${pick?ic(svIcon(pick),SV[pick][0],'s')+`<b>${SV[pick][0]}</b>`:'<b>Pick souvenir</b>'}</button>`:''}
+  <span class="rsp"></span>${live}<button type="button" class="rgh" data-rnew="1" title="Clear ticks for ${h.n} and pick a hero">New run</button><button type="button" class="rgh${step==='squads'?' cur':''}" data-rstep="squads">Squads</button><button type="button" class="rgh${step==='tickets'?' cur':''}" data-rstep="tickets">Tickets</button><button type="button" class="rgh" data-view="full">Full planner</button></header>`;
  let body='';
  if(step==='tickets'){body=ticketsView()}
+ else if(step==='squads'){body=squadsView()}
  else if(step==='hero'){
   body=`${carnivalSign()}<h2 class="rq">Who are you playing?</h2><div class="rheroes">${ORDER.map((x,n)=>{const hh=H[x];return `<button type="button" class="rhero${x===k?' on':''}" data-rhero="${x}" style="--i:${n}">${ic('heroes/'+HNPC[x],hh.n,'hero')}<span class="rt ${hh.tier.toLowerCase()}">${hh.tier}</span>${hh.cost&&!cogSt().owned.includes(x)?'<span class="rlock">100 Cogs</span>':''}<b>${hh.n}</b></button>`}).join('')}${Object.entries(EXTRA).map(([x,e])=>`<div class="rhero soon" title="No site has ${e.n}'s Midway souvenirs or augments yet">${ic(e.icon?e.icon.replace('/icons',''):'',e.n,'hero')}<span class="rt ${e.st[0].toLowerCase()}">${e.st[0]}</span>${e.free||cogSt().owned.includes(x)?'':'<span class="rlock">100 Cogs</span>'}<b>${e.n}</b><small>Build data not out yet</small></div>`).join('')}</div>${dataCard()}${cogCard()}`;
  } else if(step==='souv'){
@@ -2146,6 +2236,7 @@ document.addEventListener('click',e=>{
  if(d.tact){tkState().act=d.tact;all(false);return}
  if(d.ttok){const T=tkState();T.sel=T.sel.includes(d.ttok)?T.sel.filter(x=>x!==d.ttok):T.sel.concat(d.ttok);all(false);return}
  if(d.tclear){tkState().sel=[];all(false);return}
+ if(d.sqd){st.sq=d.sqd;all(false);return}
  if(d.rhero){st.hero=d.rhero;st.step='souv';all(false);top0();return}
  if(d.rsouv){const ex=H[st.hero].exL;s.s=s.s.filter(x=>!ex.includes(x));s.s.push(d.rsouv);s.skip=false;st.step='items';all(false);top0();return}
  if(d.rskip){s.skip=true;st.step='items';all(false);top0();return}

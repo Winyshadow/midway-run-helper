@@ -1,12 +1,13 @@
 // Runs inside https://dotacounterpick.com/midway-of-madness (via Playwright's page.evaluate).
 // Returns per hero: tier, strength, win rate, pick rate, role, skill order, tips, win rate by medal, best teammates,
-// late-game items (name, % of 30+ min runs that have it, % of those won), plus each hero's recommended first souvenirs.
+// late-game items (name, % of 30+ min runs that have it, % of those won), each hero's recommended first souvenirs,
+// and the best teams / teams to avoid (four heroes, win rate, runs).
 // Everything is read from the visible page text, so a layout change makes it return fewer rows, not wrong ones.
 async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const main = () => document.querySelector('main').innerText;
   const num = s => s == null ? null : parseFloat(String(s).replace('−', '-').replace('±', ''));
-  const out = {runs: null, updated: null, heroes: {}, souvenirs: {}};
+  const out = {runs: null, updated: null, heroes: {}, souvenirs: {}, teams: {best: [], avoid: []}};
 
   let t = main();
   const runs = t.match(/([\d,]+)\nRuns counted/);
@@ -33,6 +34,21 @@ async () => {
     for (const m of t.slice(nh, nh + 3000).matchAll(/\n([^\n\t]+)\n\t([SABCD]) ([+−±-]?[\d.]+)\t([\d.]+)%\t/g)) {
       const h = out.heroes[m[1].trim()];
       if (h) h.wr = num(m[4]);
+    }
+  }
+
+  // 1b. Best teams / teams to avoid: four hero names, then "65%", then "21,233 runs"
+  const ta = t.indexOf('\nBest teams\n'), tb = t.indexOf('\nSOUVENIRS\n', ta);
+  if (ta >= 0) {
+    let list = out.teams.best, team = [];
+    for (const raw of t.slice(ta, tb > ta ? tb : ta + 3000).split('\n')) {
+      const l = raw.trim();
+      if (!l || l === 'Best teams') continue;
+      if (l === 'Teams to avoid') { list = out.teams.avoid; team = []; continue; }
+      const w = l.match(/^([\d.]+)%$/), r = l.match(/^([\d,]+) runs$/);
+      if (w) { team.wr = num(w[1]); continue; }
+      if (r) { if (team.length === 4 && team.wr != null) list.push([team.slice(), team.wr, num(r[1].replace(/,/g, ''))]); team = []; continue; }
+      if (l.length < 30 && !/[.%]/.test(l)) team.push(l); else team = [];
     }
   }
 
