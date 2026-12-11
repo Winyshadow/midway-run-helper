@@ -1,0 +1,137 @@
+# CLAUDE.md: Midway Run Helper
+
+## Who and what
+- The main users aren't programmers: explain changes in plain words and keep them out of the code where you can.
+- The app: a build helper for Dota 2's **Midway of Madness** co-op event (Dark Carnival Act II, patch 7.42a). The player ticks the souvenirs and augments they got; the app scores the builds for their hero and shows:
+  - the best build, with alternatives
+  - the buy order, with crafting routes
+  - an upgrade-point plan
+  - squad fit
+- Other Dota live-data tools often use port 3000; this one uses **3011** and its own cfg file name so they can run side by side. Never touch another tool's cfg.
+
+## Layout
+```
+Start Midway Helper.bat   -> powershell app\server.ps1
+app/index.html            the entire app (single file, ~190 KB)
+app/server.ps1            HttpListener on http://localhost:3011/
+dota-cfg/…midway_helper.cfg  GSI cfg (uri http://localhost:3011/gsi, token below)
+tools/build_from_game_files.py  PRIMARY SOURCE: reads Valve's Midway files (pools, souvenirs, antiques, augments)
+tools/build_shop_items.py recipes for shop-pool items (OpenDota constants -> REC/IMAP/GSIMAP/SHOP)
+tools/shop_pools.json     hero -> regular equipment keys (from midwaymadness.org)
+tests/mock_gsi.py         fake GSI on :3011 (Hoodwink, some Force Boots parts, 2,350 gold)
+tests/test_app.py         Playwright smoke test (errors, overflow, recipes, live mode)
+```
+
+## Hard constraints
+- **`app/index.html` must stay one self-contained file.** The same file is published as a Claude artifact.
+  - Artifact slug: `70ea2d22-105e-4dbb-84ad-ee36ea0336ac`.
+  - Its CSP blocks remote images and fetches. Only Google Fonts load.
+  - So: no build step, no external JS, no fetching data at runtime.
+- **Icons** come from Steam's CDN: `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/` with `items/…`, `abilities/…`, `heroes/<npc>` and `heroes/icons/<npc>`.
+  - They load in the local version.
+  - In the artifact they fail, and a capture-phase `error` listener removes the `<img>`, leaving the lettered badge `ic()` drew underneath. Keep that fallback.
+- **Live mode** turns on only when `location.hostname` is localhost or 127.0.0.1.
+  - The page then polls `/state` every second; data counts as fresh for 20s.
+  - The server stores a POST to `/gsi` only if its body contains the token. `Setup - run once.bat` (`app/setup.ps1`) makes a random token, saves it in `app/token.txt` (git-ignored) and writes the Dota cfg with it. Without token.txt, the server falls back to the old default token, which matches `dota-cfg/`.
+- **Don't copy midwaymadness.org's code or branding.** Their *data* is used; the look is our own, in a similar style (Cinzel caps, night-purple panels, gold edges, crafting-route chips).
+- **Saved state** lives in localStorage key `mwm-helper-v2`: `{hero,diff,stage,pts,mates,only,sel,tab,view,step,cog}`. `sel[hero]` is `{s,a,d,p,skip}`. Bump the key if the shape changes.
+
+## Two views (the helper is used mid-game, so the in-game view comes first)
+- **In-game view** (default, `st.view='run'`, rendered by `renderRun()` into `#run`).
+  - Three steps in `st.step`: `hero` → `souv` (the hero's exclusive souvenirs) → `items`.
+  - The items screen shows the next buy as a big card with its full crafting tree always open (`rLines`), then the rest of the order as compact rows with their parts inline (`rItem`), then "Take if offered" chips.
+  - "Then" rows are collapsed to a strip of part icons. Tap a row to open its full tree (`ROPEN`, kept in memory per hero and item).
+  - Rows open by themselves when a part is ticked or owned ("Started"), and so does the first unbought item after the next buy, so pressing Bought opens the following one.
+  - On desktop, "Take if offered" and the tips sit under the next-buy card in the left column, so everything fits on one screen.
+  - Keep it glanceable: icons, names and gold. Text-heavy content stays in the Full planner or the collapsed tips.
+  - User feedback: collapsed item recipes and walls of text are unusable mid-game.
+- **Full planner** (`st.view='full'`): the original two-pane UI with every souvenir, augment, upgrade and squad option.
+
+## Upgrade-point plan (`perkPlan`, `perkSteps`, `perkCard`; shown on the souvenir step and in Full planner > Upgrades)
+- **Up to 6 points:** Extra Life (Resources 1–4). Both dotacounterpick and esports.gg say this first.
+- **Up to 15 points:** + Power 4, Survival 2, Shop 1 (dotacounterpick).
+- **16–40 points:** dotacounterpick's 40-point role setups. The role comes from the hero's first favoured path (`h.prio`, midwaymadness.org's "recommended paths").
+  - Caster = Spells 8, Power 7, Resources 5.
+  - Tank = Resources 8, Power 7, Survival 6.
+  - Carry = Attack 8, Power 7, Fortune 2, plus Extra Life and Survival 2 instead of their Survival 5. We keep Extra Life for everyone.
+- **Past 40 points:** our own order. No guide covers it, and the card says so.
+- `st.pts` is shared with the Cog tracker.
+- **Max Fortune option** (`st.fortuneMax`, on by default at the user's request). Order becomes Extra Life → Fortune 8/8 (18 pts) → role setup → extras. Evidence on luck is thin: one player Q&A (nerdburglars) says max luck only shifts augment tiers a little (tier 1 61%→58%). The real value is the Legendary Augments node (2x legendary chance) and the capstone (+1 augmented component per shop roll).
+ (home screen of the in-game view: `cogCard()`, `cogCalc()`)
+- Valve's GSI feed has no Cog balance, so the player types their bank in. "+ Won a run" adds a perfect run.
+- **Spent** = perk points (`20n + n(n−1)`, shared with `st.pts`) + 100 per unlocked hero.
+- **Earned** = bank + spent. **Goal** = 80 points (7,920) + 22 paid heroes (2,200) = 10,120. Bex & Bogg is free.
+- **Rewards:** +1 per star, +16 for beating Cogliacci, +100 first clear. All are scaled +10% per difficulty above Clown (Valve patch, 7 Dec 2026). Perfect runs: Clown 49, Joker 54, Jester 59.
+- **Runs left** = (still to earn − unclaimed first clears) / perfect run at the farmed difficulty (`st.diff`, clamped to 1–3).
+- **State:** `st.cog = {bank, owned[], clears[]}`. Farm and first-clear choices cover difficulties 1–5.
+- The party bonus (+5% per teammate) is left out because players report it doesn't work.
+
+## Daily update (automatic)
+`.github/workflows/daily-update.yml` runs every day at 03:23 UTC and on demand (Actions tab, "Run workflow"):
+1. Sparse-clones SteamDatabase/GameTracking-Dota2 (the item-pool vdata, `npc_items_*.txt`, `addon_english.txt`, `abilities_english.txt`, `steam.inf` for the build number) and runs `tools/build_from_game_files.py gt gamefiles.json`. Downloads OpenDota `items.json`.
+2. `tools/scrape.py scrape.json` loads dotacounterpick in headless Chromium and runs `tools/scrape_dotacounterpick.js` (tier list, per-hero win/pick rate, the "Best souvenirs" tab). If the site's layout changes, fix that JS file; the step is `continue-on-error`, and the app then shows "Needs a look: Win rates were not refreshed".
+3. `tools/daily_update.py` writes `STATS`, `SVBEST`, `GPOOL`, `SV`/`SVIC` (new souvenirs get a category guessed from their text; changed texts are replaced), antique cost/scroll in `REC` and `ANTS`, `SHOP` (+ `REC`/`IMAP`/`GSIMAP` for new items), and `DATA` (date, runs, build, changed, notes). Notes go to the home-screen "Data checked" card and to `CHANGES.md`. On a quiet day only `DATA.date` moves and the last notes stay.
+4. `tests/test_app.py` must pass before the commit is pushed.
+- The hero-name map for dotacounterpick is `NAMES` in `daily_update.py`. New heroes, new antiques, changed antique parts and augment changes are only flagged ("Needs a look"), never added automatically.
+- `app/server.ps1` downloads `app/index.html` from the repo's `main` branch on every start (10s timeout, keeps the local copy on failure, backs up to `index.previous.html`; opt out with `app/no-auto-update.txt`). Only `index.html` updates this way; changes to the .ps1/.bat files need a new download.
+
+## Adding a new hero or antique by hand (after a "Needs a look" note)
+1. Run step 1 above locally (`python tools/build_from_game_files.py gt tools/gamefiles.json`).
+2. New hero: add it to `NEW` (key, name, cost, role, prio, abilities, main, flex, augs, tip), `HNPC`, `NPC`, `NAMES` in `daily_update.py`, `APP_KEYS` in `build_shop_items.py`. New antique: add to `ANTS` and `REC`.
+3. Not in the game files: each hero's recommended perk paths (`h.prio`, from midwaymadness.org).
+4. Run `python tests/test_app.py`.
+- Bex & Bogg's and Dawnbreaker's `prio` (perk paths) are our estimate. No site published theirs yet.
+
+## Where things are in `app/index.html` (single `<script>` block)
+| Table / function | What it holds |
+|---|---|
+| `SV` | souvenir slug → [name, category, effect, upgrade augment] (~140) |
+| `EXS` | set of the 80 hero-exclusive souvenirs |
+| `GEN`, `GEN_ID`, `PERKS` | general augments, upgrade-point perks |
+| `ANTS` | 21 antiques: [name, role, tier, parts, scroll, total, effect, heroes] |
+| `ALIAS`, `ANOTE`, `ant()` | short antique ids (`horn`, `ring`, `fboots`…), notes, lookup |
+| `REC` | every recipe: `id: [name, cost, [component ids], scroll]`; basic items have no components. The Midway tree comes first and keeps Midway prices. Normal Dota items come after, from OpenDota. |
+| `RALT` | alternate-recipe notes |
+| `IMAP`, `itemIcon()`, `SVIC`, `HAB`, `HNPC`, `ic()` | icon file names and the icon renderer |
+| `STATS` | dotacounterpick: tier, strength, win rate, pick rate per hero |
+| `H` | 5 hand-written heroes (lc, largo, timber, sniper, veno), each with `paths[]` = {id, n, b, w (weights), buy[], tips[]} |
+| `NEW` + `antFor()` | the 15 generated heroes; one path per exclusive souvenir |
+| `SITE` | midwaymadness.org featured exclusives (`fx`), key augment, main/flex pick, antique order, stage augments |
+| `SVSTAT` | early souvenir win-rate edges (7 Dec snapshot, not updated) |
+| `SVBEST` | dotacounterpick's most-picked first souvenirs per hero (daily) |
+| `DATA`, `dataCard()` | last check date, runs, game build, what changed (daily) |
+| `SHOP`, `NROLE`, `MELEE`, `normFor()` | per-hero regular shop pool. Generated paths interleave 3 antiques with 3 pool items picked by build style (attack / melee / spell / tank / support) |
+| `TG`/`TAGS`, `RULES`, `pairsFor()`, `augRecs()` | mechanic tags and pairing/clash rules. No pairing data exists anywhere, so these are reasoned, not sourced |
+| `LIVE`, `NPC`, `GSIMAP`, `gsiId()`, `liveSets()`, `poll()` | live mode. `gsiId` strips `item_`, `dc_`, `dark_carnival_`, `_dc` |
+| `score()`, `perkPlan()` | build scoring, upgrade plan |
+| `renderBuild()`, `buyItem()`, `chipFor()`, `route()`, `renderPerks()`, `renderTeam()` | rendering. Panels are switched by `body[data-tab]` |
+| `window.__mwm` | debug hook used by the tests |
+
+Buy-order entries can be antique ids, REC ids or item names. `buyItem` resolves them via `ant()` and then `recId()`.
+
+## Data sources (how to refresh)
+- **midwaymadness.org** (JS-rendered; WebFetch returns nothing, so use a real browser):
+  - Each page has `#mm-bootstrap-data` JSON. Pages: `/souvenirs`, `/heroes/<slug>`, `/antiques`, `/augments` (rows use a words table), `/best-heroes`.
+  - Hero shop pools are in `/_s/t-hero-detail.<hash>.js` as `const heroDossierData = {heroes:{<npc>:{equipment:[…]}}, items:{…}}`.
+- **OpenDota constants:** `https://raw.githubusercontent.com/odota/dotaconstants/master/build/items.json` (GitHub is reachable from scripts).
+- **dotacounterpick:** hero stats and top first souvenirs, read daily by `tools/scrape.py`.
+- **Liquipedia:** spot recipes.
+
+## Testing
+```
+pip install playwright && playwright install chromium
+python tests/test_app.py
+```
+- Test at 1300px and 390px wide; no sideways scroll at either.
+- Panes scroll independently on desktop (≥901px).
+- Mobile has a sticky bar and tabs.
+
+## Known gaps / open questions
+- **10 Dec 2026 update.** Added the 9 Summoning heroes (arc, dazzle, invoker, kotl, mars, oracle, sb, ursa, wr), plus Bex & Bogg and Dawnbreaker, and opened the Harlequin, Puppet King and Insanity difficulties.
+  - **Bex & Bogg and Dawnbreaker** are in `EXTRA` only: tracker and hero grid, no builds. midwaymadness.org's data was still from game build 7004 and doesn't have them. When it does, add them to `NEW` the same way as the other 9 (hero page bootstrap: `hero.mainSouvenirIds`/`flexSouvenirIds`, `souvenirs.items[].onlyHero`, `souvenirAugments`, `augments.items`; shop and antique pools from `/_d/midway/hero-dossier-<build>-p1`).
+  - **Balance changes in the update** (dotacounterpick, from the game files): basic-ability augments got stronger, souvenir augments weaker, stacking souvenirs are capped, and new antiques were added. The augment numbers and antique list here are still pre-update.
+  - **New heroes' win rates** come from their first ~187k runs, mostly quick losses, so they start low. Use the strength number.
+- Midway-specific GSI item names are unverified. Unknown names show in the Items tab; add them to `GSIMAP` when they're reported.
+- Nobody has confirmed whether augments on shop items survive combining. The app advises using an Augment Extractor first.
+- Some hand-written builds buy items outside that hero's shop pool, e.g. LC's Vladmir's Offering. Vladmir's is a part of Ristul's Devotion, which is in her pool.
+- Normal-item totals use OpenDota scroll costs on top of Midway component prices, so totals can be slightly off.

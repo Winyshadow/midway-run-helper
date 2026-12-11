@@ -1,0 +1,67 @@
+# Refreshes the helper's data once a day and commits it if the tests pass.
+# Run it by hand from the Actions tab: "Daily data update" -> "Run workflow".
+name: Daily data update
+
+on:
+  schedule:
+    - cron: "23 3 * * *"   # 05:23 South Africa time, every day
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the headless browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Read Dota's game files (souvenir pools, antique prices, shop items)
+        id: game
+        continue-on-error: true
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/SteamDatabase/GameTracking-Dota2 gt
+          git -C gt sparse-checkout set --no-cone \
+            /game/dota/steam.inf \
+            /game/dota/pak01_dir/scripts/dark_carnival_game_mode_item_pool.vdata \
+            /game/dota/pak01_dir/resource/localization/abilities_english.txt \
+            /game/dota_addons/dark_carnival/resource/addon_english.txt \
+            '/game/dota_addons/dark_carnival/scripts/npc/npc_items_*.txt'
+          echo "build=$(grep -oP '^ClientVersion=\K\d+' gt/game/dota/steam.inf)" >> "$GITHUB_OUTPUT"
+          python tools/build_from_game_files.py gt gamefiles.json
+          curl -fsSL https://raw.githubusercontent.com/odota/dotaconstants/master/build/items.json -o items.json
+
+      - name: Read win rates and top souvenirs (dotacounterpick)
+        continue-on-error: true
+        run: python tools/scrape.py scrape.json
+
+      - name: Apply the updates
+        run: |
+          python tools/daily_update.py --scrape scrape.json --gamefiles gamefiles.json --items items.json \
+            --build "${{ steps.game.outputs.build }}" --date "$(TZ=Africa/Johannesburg date +%F)"
+
+      - name: Test the app (nothing is saved if this fails)
+        run: python tests/test_app.py
+
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/index.html CHANGES.md tools/shop_pools.json
+          if git diff --cached --quiet; then echo "Nothing new today."; exit 0; fi
+          git commit -m "Daily data update $(TZ=Africa/Johannesburg date +%F)"
+          git push
