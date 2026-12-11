@@ -22,6 +22,13 @@ tests/mock_gsi.py         fake GSI on :3011 (Hoodwink, some Force Boots parts, 2
 tests/test_app.py         Playwright smoke test (errors, overflow, recipes, live mode)
 ```
 
+## Look (night-midway skin, 11 Dec 2026)
+- Tokens and the full skin are the last block of CSS ("Night-midway skin"); it overrides older layers above it, so change styles there.
+- Ink `#0c0f14`, panels `#141922`/`#1b212c`, rails `#29313f`. Amber `#f5b73b` only for "do this now" (next buy, Bought, selected); mint for owned/live; tier letters each have a colour (`--ts`…`--td`).
+- One typeface, Archivo (embedded as base64 woff2, variable width + weight): `font-stretch:125%` + 800 for headings, 100% for text, 87.5% for chips and numbers. No all-caps labels.
+- The next-buy card is a ticket: notches are `.rnh::before/::after` circles filled with `--bg`, tear line is `.rnh`'s dashed bottom border.
+- Inspired by the feel of dotacounterpick's dark UI, but no code, assets or branding copied from any site.
+
 ## Hard constraints
 - **`app/index.html` must stay one self-contained file.** The same file is published as a Claude artifact.
   - Artifact slug: `70ea2d22-105e-4dbb-84ad-ee36ea0336ac`.
