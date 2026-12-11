@@ -1,0 +1,159 @@
+{
+ "icons": {
+  "TheDevil": "the_devil",
+  "TheFool": "the_fool",
+  "TheMagician": "the_magician",
+  "TheHighPriestess": "the_high_priestess",
+  "TheEmpress": "the_empress",
+  "TheEmperor": "the_emperor",
+  "TheLovers": "the_lovers",
+  "Strength": "strength",
+  "TheHermit": "the_hermit",
+  "WheelOfFortune": "wheel_of_fortune",
+  "Death": "death",
+  "TheStar": "the_star",
+  "TheHierophant": "the_hierophant",
+  "TheChariot": "chariot",
+  "Justice": "justice",
+  "TheHangedMan": "the_hanged_man",
+  "Temperance": "temperance",
+  "TheTower": "the_tower",
+  "TheMoon": "the_moon",
+  "TheSun": "the_sun",
+  "Judgement": "judgement",
+  "TheWorld": "the_world",
+  "QuestBook": "book",
+  "QuestCandle": "candle",
+  "QuestDoor": "wound",
+  "QuestVessel": "vessel",
+  "TheMadness": "the_madness",
+  "Premium": "premium",
+  "Oracle": "oracle",
+  "Random": "random",
+  "NodeUnlock": "node_unlock",
+  "MinigameUnlock": "minigames",
+  "CarnivalScrap": "scrap"
+ },
+ "grads": {
+  "TheDevil": [
+   "#E54C2E",
+   "#801919",
+   "#74275A"
+  ],
+  "TheFool": [
+   "#59A4B2",
+   "#146666",
+   "#1A4D2B"
+  ],
+  "TheMagician": [
+   "#9559B2",
+   "#442680",
+   "#2E3973"
+  ],
+  "TheHighPriestess": [
+   "#E57A2E",
+   "#80200D",
+   "#802B2B"
+  ],
+  "TheEmpress": [
+   "#E52E8A",
+   "#80194D",
+   "#742774"
+  ],
+  "TheEmperor": [
+   "#74B236",
+   "#526629",
+   "#4D4D1A"
+  ],
+  "TheLovers": [
+   "#B2478F",
+   "#652273",
+   "#502E73"
+  ],
+  "Strength": [
+   "#32A67F",
+   "#1F591F",
+   "#3C4D1A"
+  ],
+  "TheHermit": [
+   "#735CE5",
+   "#2B3980",
+   "#274174"
+  ],
+  "WheelOfFortune": [
+   "#E5A82E",
+   "#8F4C1D",
+   "#742727"
+  ],
+  "TheStar": [
+   "#45BDE5",
+   "#2A6C8C",
+   "#273474"
+  ],
+  "MinigameUnlock": [
+   "#E55A45",
+   "#661D0A",
+   "#661D0A"
+  ],
+  "CarnivalScrap": [
+   "#755a35",
+   "#3f4236",
+   "#52482e"
+  ],
+  "TheHierophant": [
+   "#E54C2E",
+   "#801919",
+   "#74275A"
+  ],
+  "TheChariot": [
+   "#59A4B2",
+   "#146666",
+   "#1A4D2B"
+  ],
+  "Justice": [
+   "#9559B2",
+   "#442680",
+   "#2E3973"
+  ],
+  "TheHangedMan": [
+   "#E57A2E",
+   "#80200D",
+   "#802B2B"
+  ],
+  "Temperance": [
+   "#45BDE5",
+   "#2A6C8C",
+   "#273474"
+  ],
+  "TheTower": [
+   "#74B236",
+   "#526629",
+   "#4D4D1A"
+  ],
+  "TheMoon": [
+   "#B2478F",
+   "#652273",
+   "#502E73"
+  ],
+  "TheSun": [
+   "#E5A82E",
+   "#8F4C1D",
+   "#742727"
+  ],
+  "Judgement": [
+   "#32A67F",
+   "#1F591F",
+   "#3C4D1A"
+  ],
+  "TheWorld": [
+   "#735CE5",
+   "#2B3980",
+   "#274174"
+  ],
+  "Death": [
+   "#3b3148",
+   "#28223a",
+   "#161322"
+  ]
+ }
+}
