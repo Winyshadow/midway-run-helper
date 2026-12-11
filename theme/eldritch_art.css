@@ -1,0 +1,25 @@
+/* ===== Rendered art layer: sky, velvet, valance, curtains, tentacles ===== */
+body{background:radial-gradient(900px 500px at 50% 112%,rgba(150,20,35,.3),transparent 70%),linear-gradient(180deg,rgba(8,6,15,0) 0%,rgba(8,6,15,.35) 55%,rgba(7,5,13,.85) 100%),url("@@SKY@@") center top/cover fixed,#07050d}
+.rtop{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.05) 40%,rgba(0,0,0,.35)),url("@@VELVET@@") 0 0/256px 100% repeat-x!important;margin-bottom:76px!important;padding-bottom:10px}
+@supports (backdrop-filter:blur(1px)){.rtop{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.05) 40%,rgba(0,0,0,.35)),url("@@VELVET@@") 0 0/256px 100% repeat-x!important}}
+.rtop::before{bottom:-74px;height:76px;-webkit-mask:none;mask:none;background:url("@@VALANCE@@") 0 0/auto 100% repeat-x;filter:drop-shadow(0 8px 10px rgba(0,0,0,.7))}
+.rtop::after{display:none}
+.csign{margin-top:-76px;padding-top:86px}
+.cdrape{top:0;width:19%;background:url("@@CURTAIN@@") 0 0/100% 100% no-repeat;clip-path:none;border-radius:0;box-shadow:none;filter:drop-shadow(8px 0 16px rgba(0,0,0,.75))}
+.cdrape.l{left:0;clip-path:none}
+.cdrape.r{right:0;transform:scaleX(-1);clip-path:none}
+.cmoon{top:100px;right:max(17%,calc(50% - 440px));width:112px;height:112px;filter:drop-shadow(0 0 30px rgba(190,215,235,.35)) drop-shadow(0 0 70px rgba(150,110,230,.25))}
+.ctent{width:250px;height:366px;bottom:-12px;filter:drop-shadow(0 0 18px rgba(110,60,190,.25)) drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+.ctent .ctw{position:absolute;inset:0;background:url("@@TENTACLES@@") 50% 100%/contain no-repeat;transform-origin:50% 100%;animation:eSway 7s ease-in-out infinite alternate}
+.ctent.r .ctw{animation-delay:-3s;animation-duration:8.5s}
+.ctent.l{left:5%}.ctent.r{right:5%}
+.cboard{max-width:min(690px,100%)}
+.ctitle{font-size:clamp(32px,4.4vw,56px)}
+@media(max-width:760px){.cdrape{width:16%}.ctent{width:160px;height:234px}.ctent.l{left:-6%}.ctent.r{right:-6%}.rtop::before{height:56px;bottom:-54px}.rtop{margin-bottom:56px!important}.csign{margin-top:-56px;padding-top:62px}.cmoon{top:50px}}
+
+/* the stage spans the whole window, whatever the content width */
+#run{overflow-x:clip}
+.csign{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-left:max(2vw,12px);padding-right:max(2vw,12px)}
+.cdrape{width:min(19%,380px)}
+.ctent.l{left:max(5%,calc(50% - 760px))}.ctent.r{right:max(5%,calc(50% - 760px))}
+@media(max-width:760px){.cmoon{top:58px;right:3%;width:74px;height:74px}.ctent{display:none}}
