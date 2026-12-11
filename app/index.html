@@ -627,6 +627,112 @@ ul.sug b{color:var(--ink)}
 .bar{background:var(--gold);color:var(--onamber);font-stretch:87.5%}
 details.how>summary,details.pool>summary{font-size:14px;color:var(--ink)}
 @media(max-width:600px){.rheroes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.rhero{gap:6px;padding-bottom:7px}.rhero b{font-size:13px;line-height:1.15}.rhero .rt{top:5px;left:5px;font-size:11px;padding:3px 5px}.rlock{top:5px;right:5px;font-size:10px;padding:2px 6px}.rhero .ic.hero i{font-size:16px}.rnh::before{left:-32px}.rq{font-size:24px}}
+
+/* ===== Motion and glow (respects reduced-motion via the rule at the top) ===== */
+@keyframes mwIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mwGlow{0%,100%{box-shadow:inset 0 0 0 1px var(--gold),0 0 0 1px rgba(245,183,59,.3),0 0 16px -2px rgba(245,183,59,.35)}50%{box-shadow:inset 0 0 0 1px var(--gold),0 0 0 3px rgba(245,183,59,.16),0 0 30px 2px rgba(245,183,59,.5)}}
+@keyframes mwTicket{0%{opacity:0;transform:translateY(16px) scale(.97)}60%{opacity:1;transform:translateY(-2px) scale(1.005)}100%{opacity:1;transform:none}}
+@keyframes mwSheen{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(330%) skewX(-18deg)}}
+@keyframes mwBreathe{0%,100%{box-shadow:0 0 0 0 rgba(245,183,59,0),0 10px 30px -16px rgba(245,183,59,.35)}50%{box-shadow:0 0 0 3px rgba(245,183,59,.08),0 14px 40px -12px rgba(245,183,59,.5)}}
+@keyframes mwBulb{0%,100%{opacity:.18}50%{opacity:.95}}
+@keyframes mwBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* entrance when you change step or hero (not on every tick) */
+.rbody.enter>*{animation:mwIn .45s cubic-bezier(.2,.7,.2,1) both}
+.rbody.enter>*:nth-child(2){animation-delay:.05s}.rbody.enter>*:nth-child(3){animation-delay:.1s}.rbody.enter>*:nth-child(4){animation-delay:.15s}.rbody.enter>*:nth-child(n+5){animation-delay:.2s}
+.rbody.enter .rhero,.rbody.enter .rsouv{animation:mwIn .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*16ms + .05s)}
+.rbody.enter .rgrid .rlist>li{animation:mwIn .35s cubic-bezier(.2,.7,.2,1) both}
+.rbody.enter .rgrid .rlist>li:nth-child(2){animation-delay:.04s}.rbody.enter .rgrid .rlist>li:nth-child(3){animation-delay:.08s}.rbody.enter .rgrid .rlist>li:nth-child(n+4){animation-delay:.12s}
+/* marquee bulbs along the bottom of the top bar */
+.rtop::before,.rtop::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:5px;pointer-events:none;background:radial-gradient(circle,#ffd27a 0 1.3px,transparent 2.2px) 0 50%/22px 5px repeat-x;filter:drop-shadow(0 0 3px rgba(245,183,59,.9));animation:mwBulb 2.6s ease-in-out infinite}
+.rtop::after{background-position:11px 50%;animation-delay:-1.3s}
+.rlogo{text-shadow:0 0 18px rgba(245,183,59,.45)}
+/* cards that light up under the pointer */
+.rhero,.rsouv,.rnext,.ri,.rhcard,.cog,.tk{position:relative}
+.rhero::after,.rsouv::after,.ri::after,.rhcard::after,.cog::after,.tk::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(245,183,59,.13),transparent 62%)}
+.rhero:hover::after,.rsouv:hover::after,.ri:hover::after,.rhcard:hover::after,.cog:hover::after,.tk:hover::after{opacity:1}
+/* hero tiles */
+.rhero{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .2s}
+.rhero:hover{transform:translateY(-3px);border-color:rgba(245,183,59,.65);box-shadow:0 12px 30px -12px rgba(245,183,59,.5),0 0 0 1px rgba(245,183,59,.25)}
+.rhero .ic.hero img{transition:transform .4s cubic-bezier(.2,.7,.2,1),filter .3s}
+.rhero:hover .ic.hero img{transform:scale(1.08);filter:saturate(1.15) brightness(1.06)}
+.rhero .rt{transition:transform .2s}.rhero:hover .rt{transform:scale(1.1)}
+.rhero.on{animation:mwGlow 2.8s ease-in-out infinite;border-color:var(--gold)}
+.rbody.enter .rhero.on{animation:mwIn .4s cubic-bezier(.2,.7,.2,1) both,mwGlow 2.8s ease-in-out .5s infinite;animation-delay:calc(var(--i,0)*16ms + .05s),.5s}
+.tk{transition:transform .2s,box-shadow .25s,border-color .2s}.tk:hover{transform:translateY(-2px);border-color:rgba(245,183,59,.6);box-shadow:0 10px 26px -12px rgba(245,183,59,.5)}
+.tk[aria-pressed=true]{animation:mwGlow 2.8s ease-in-out infinite}
+/* souvenir tiles */
+.rsouv{overflow:hidden;transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .2s}
+.rsouv:hover{transform:translateY(-2px);border-color:rgba(245,183,59,.65);box-shadow:0 12px 30px -14px rgba(245,183,59,.55)}
+.rsouv.on{animation:mwGlow 2.8s ease-in-out infinite}
+.rsouv .ic.big{transition:transform .3s}.rsouv:hover .ic.big{transform:rotate(-4deg) scale(1.06)}
+.rbadge.top{overflow:hidden;box-shadow:0 0 14px rgba(245,183,59,.45)}
+.rbadge.top::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:mwSheen 3.2s ease-in-out infinite}
+.rrate{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:3px}
+.rstars{color:var(--gold);font-size:13px;letter-spacing:1px;text-shadow:0 0 8px rgba(245,183,59,.5)}.rstars i{font-style:normal;color:#2f3846;text-shadow:none}
+.rwhy{font-style:normal;font-size:12px;color:var(--mute);font-stretch:87.5%}
+.rsouv{align-items:flex-start}.rsouv .ic.big{margin-top:2px}
+/* buttons and chips */
+.rbuy{transition:transform .15s,box-shadow .25s,background .2s}
+.rbuy:hover{transform:translateY(-1px);box-shadow:0 0 0 4px rgba(245,183,59,.18),0 10px 28px -6px rgba(245,183,59,.65)}
+.rbuy:active{transform:scale(.96)}
+.rpill,.rgh,.rg,.rc,.hmate,.cwin,.cheroes button,.tabs button{transition:border-color .2s,box-shadow .2s,transform .15s,color .2s}
+.rpill:hover,.rg:hover,.hmate:hover{border-color:rgba(245,183,59,.7);box-shadow:0 0 16px -4px rgba(245,183,59,.5)}
+.rc:not(.scr):hover{transform:translateY(-1px);border-color:rgba(245,183,59,.55);box-shadow:0 4px 14px -6px rgba(245,183,59,.5)}
+.cwin:hover{box-shadow:0 0 0 4px rgba(245,183,59,.18),0 10px 28px -6px rgba(245,183,59,.65)}
+.rtk{transition:border-color .2s,box-shadow .2s,transform .15s}.rtk:hover{box-shadow:0 0 12px -2px rgba(245,183,59,.6);transform:scale(1.06)}
+/* the next-buy ticket breathes, and slides in with a shine when it changes */
+.rnext{animation:mwBreathe 4s ease-in-out infinite}
+.rnext::before{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,214,140,.16),transparent);transform:translateX(-130%) skewX(-18deg)}
+.rnext.fresh{animation:mwTicket .55s cubic-bezier(.2,.7,.2,1) both,mwBreathe 4s ease-in-out .6s infinite}
+.rnext.fresh::before{animation:mwSheen 1.2s .25s ease-out both}
+.rnext::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(245,183,59,.1),transparent 62%)}
+.rnext:hover::after{opacity:1}
+/* rows */
+.ri{transition:border-color .2s,background .2s,transform .2s}
+.ri:hover{border-color:#3b4557}
+.ri.open .rtree,.rtips[open] ul,.rdata[open] ul{animation:mwIn .3s cubic-bezier(.2,.7,.2,1) both}
+.ri.done{transition:opacity .3s}
+/* cog bar shimmer + bars grow in */
+.cbar u{overflow:hidden}
+.cbar u::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:mwSheen 3.5s ease-in-out infinite}
+.hm i u,.pkr .pips i.on{transform-origin:left;animation:mwBar .7s cubic-bezier(.2,.7,.2,1) both}
+.cog{overflow:hidden}
+/* hero card */
+.rsgrid{display:grid;gap:14px;margin-top:18px}
+.rsgrid>.rperk{margin-top:0}
+@media(min-width:980px){.rsgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.rhcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:hidden}
+.hhead{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.hhead .ic.hero{width:120px;height:auto;aspect-ratio:16/9;border-radius:8px;flex:none}
+.hhead h3{font:800 22px/1.05 Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:-.02em;margin:0}
+.hhead p{margin:2px 0 6px;color:var(--mute);font-size:14px}
+.hstats{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--mute)}
+.hstats b{color:var(--ink);font-stretch:87.5%;font-size:15px}
+.hstats .rt{position:static;font:900 12px/1 Archivo,system-ui,sans-serif;font-stretch:125%;border-radius:5px;padding:4px 7px;color:var(--onamber);background:var(--td)}
+.hstats .rt.s{background:var(--ts)}.hstats .rt.a{background:var(--ta)}.hstats .rt.b{background:var(--tb)}.hstats .rt.c{background:var(--tc)}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px}
+.hb h4{font:700 13px Archivo,system-ui,sans-serif;font-stretch:87.5%;color:var(--mute);margin:0 0 6px}
+.hwide{grid-column:1/-1}
+.hm{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px;margin-bottom:5px}
+.hm span{color:#b7bfcc;font-stretch:87.5%;white-space:nowrap}
+.hm i{height:8px;border-radius:4px;background:#232a36;overflow:hidden}.hm i u{display:block;height:100%;background:linear-gradient(90deg,#b98422,var(--gold));border-radius:4px}
+.hm em{font-style:normal;text-align:right;font-stretch:87.5%;font-weight:700}
+.hmates{display:grid;gap:5px}
+.hmate{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px;cursor:pointer;color:var(--ink);font:600 14px Archivo,system-ui,sans-serif;font-stretch:87.5%;text-align:left}
+.hmate .ic{border-radius:50%}.hmate b{flex:1;font-weight:600}.hmate em{font-style:normal;color:var(--green)}
+.hsk{margin:0;padding:0;list-style:none;counter-reset:sk;display:grid;gap:5px}
+.hsk li{counter-increment:sk;display:flex;align-items:center;gap:8px;font-size:14px}
+.hsk li::before{content:counter(sk);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1d1a12;border:1px solid rgba(245,183,59,.5);color:var(--gold);font:800 12px Archivo,system-ui,sans-serif}
+.hnote{font-size:13px;color:var(--mute);margin:6px 0 0}
+.htips{margin:0;padding-left:1.1em;display:grid;gap:5px;font-size:14px;line-height:1.45}
+/* also good */
+.ralso{margin-top:18px}
+.rboots{font-size:14px;color:#b7bfcc;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:8px 12px;margin:0 0 8px}
+.rboots b{color:var(--ink)}
+.ri.alt{grid-template-columns:40px minmax(0,1fr);color:var(--ink)}
+.rstat{display:block;font-size:12.5px;color:var(--mute);font-stretch:87.5%}
+.ri.alt .rhd{grid-template-areas:"h c" "t c" "s c"}.rhd .rstat{grid-area:t}
+@media(max-width:600px){.hhead .ic.hero{width:96px}.hhead h3{font-size:19px}}
 </style>
 <script>
 {
@@ -1108,6 +1214,8 @@ const STATS={largo:['A',7.9,58.7,7.6],lc:['A',7.1,55.2,33.8],marci:['A',3.5,54.8
 const DATA={date:'2026-12-11',runs:9515163,build:'7026',changed:'2026-12-11',notes:['Souvenir descriptions now come straight from Valve\'s game files (about 170 were reworded or had newer numbers, e.g. Attunement Core is now +3s, not +6s).','Each hero\'s top starting souvenirs from dotacounterpick are marked on the souvenir screen.','From now on this list shows what changed in each daily update.']};
 /* dotacounterpick "best souvenirs to start with", best first. Written by tools/daily_update.py. */
 const SVBEST={axe:['shadow-priests-chasuble','raging-rotor','veil-of-avernus'],cm:['staff-of-the-scion','gorgons-gem','frogling-bell'],ds:['pocket-mirror','calming-mask','frostburn-skull'],gyrocopter:['gummy-vitamin','jaw-of-the-vile','napalm-array'],hoodwink:['seed-repeater','conifer-caltrops','olympian-gauntlets'],kez:['yurneros-katana','kraws-old-faithful','resonant-uchigatana'],kunkka:['captains-wheel','skeletal-grimoire','sea-legs'],largo:['stomping-metronome'],lc:['stonehall-gauntlet','bronze-legion-emblem','shadow-priests-chasuble'],lina:['side-gunner','gorgons-gem','splintered-bolt'],marci:['tempest-wraps','royal-escort-sash'],mirana:['moonstrider-saddle','sunburst-quiver'],muerta:['olympian-gauntlets','veilwalkers-shroud','jaw-of-the-vile'],snapfire:['spread-shooter','dragon-shells'],sniper:['zarukina-cape','gatling-core','training-scope'],techies:['spare-coil','bombastic-ordnance'],timber:['voodoo-staff','veil-of-avernus','rigwarls-backplate'],troll:['yurneros-katana','jaw-of-the-vile','trick-hatchets'],veno:['serpent-locket','spiteblood-gland'],void:['aether-echoes','dimensional-blade']};
+/* dotacounterpick hero cards, written by tools/daily_update.py: r role, sk skill order, skn note, tp tips, md win rate by medal, mt best teammates [key, win rate, runs], lr late-game runs counted, lt late-game items [id, % have it, % won]. */
+const HINFO={"largo":{"r":"","sk":["Frogstomp","Croak of Genius","Catchy Lick"],"skn":"Croak of Genius first is just as good.","tp":["Stomping Metronome lets you skill Amphibian Rhapsody at level 1. Every time you hit a song on the beat, you also get a Frogstomp.","With Frogling Flippers, Frogstomp does more damage the more Strength you have."],"md":[["Herald – Archon",53],["Legend – Ancient",61.2],["Divine – Immortal",69.6]],"mt":[["timber",64.6,95965],["lc",64,159057],["hoodwink",62.8,124247]],"lr":273,"lt":[["aghanims-scepter",88,78.8],["kaya-and-sange",64,81.1],["guardian-greaves",48,76.2],["ristuls-devotion",44,83.2],["shivas-guard",40,75.2],["bloodstone",40,79.8],["octarine-core",25,77.9],["boots-of-bearing",17,82.6]]},"lc":{"r":"Boss fighter","sk":["Overwhelming Odds","Moment of Courage","Press The Attack"],"skn":"","tp":["Commander's Warhorn lets you skill Gladiators, Unite! at level 1. It summons troopers that can't die.","Rigwarl's Backplate is really good on her. Teams get to Cogliacci more often with it."],"md":[["Herald – Archon",50.1],["Legend – Ancient",60.4],["Divine – Immortal",69.4]],"mt":[["largo",64,159057],["mirana",62.2,135255],["marci",62.2,108790]],"lr":1483,"lt":[["assault-cuirass",54,72.6],["daedalus",40,67.5],["sabatons-of-mordiggian",38,75.5],["satanic",35,70.5],["ristuls-devotion",33,73.6],["aghanims-scepter",30,73.1],["radiance",27,64.9],["power-treads",26,61.6]]},"marci":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"veno":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"mars":{"r":"","sk":[],"skn":"","tp":[],"md":[["Herald – Archon",30.8],["Legend – Ancient",33],["Divine – Immortal",39.8]],"mt":[["lc",45.1,26359],["wr",36.3,24975],["lina",34.1,33973]],"lr":null,"lt":[]},"wr":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"mirana":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"timber":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"hoodwink":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"sniper":{"r":"Late game damage","sk":["Shrapnel","Take Aim","Headshot"],"skn":"","tp":["Training Scope lets you skill Assassinate at level 1, and it hits everything in a cone behind the target. Every captain you kill with it gives you agility and damage for the rest of the run.","The fastest Cogliacci kills are almost all Snipers with Training Scope. Without it he does a lot less.","Really weak early on, so you need teammates who can clear the first arenas."],"md":[["Herald – Archon",47],["Legend – Ancient",54.2],["Divine – Immortal",62.5]],"mt":[["largo",58.2,294086],["lc",57.9,1292295],["marci",55,186542]],"lr":1289,"lt":[["hydras-breath",69,72.2],["daedalus",59,74.3],["mjollnir",54,67.5],["satanic",47,74.7],["power-treads",47,68.4],["butterfly",43,70.3],["moon-shard",34,65.2],["monkey-king-bar",19,67.9]]},"oracle":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"ds":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"kunkka":{"r":"Waveclear caster","sk":["Torrent","Tidebringer","X Marks the Spot"],"skn":"Most people max Tidebringer first, but Torrent first wins more. It goes really well with Tiny Boat.","tp":["With Tiny Boat, every Torrent sends out a small Ghostship. Since 5 December you can also skill Ghostship at level 1 with it.","Captain's Wheel lets you skill Ghostship at level 1 too, and Torrents go off where it crashes.","Claddish Cutlass gives Tidebringer charges."],"md":[["Herald – Archon",45.1],["Legend – Ancient",55.1],["Divine – Immortal",64.1]],"mt":[["largo",61.2,141484],["marci",56.8,97684],["mirana",56.2,122433]],"lr":1219,"lt":[["daedalus",55,57.4],["aghanims-scepter",53,67.6],["assault-cuirass",37,58.3],["shivas-guard",30,62],["satanic",30,57.3],["ristuls-devotion",29,64],["sabatons-of-mordiggian",29,65.3],["phase-boots",26,52.2]]},"axe":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"muerta":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"gyrocopter":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"snapfire":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"lina":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"kotl":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"troll":{"r":"Melee damage","sk":["Whirling Axes (Ranged)","Fervor","Berserker's Rage"],"skn":"","tp":["Hypnotic Salts lets you skill Battle Trance at level 1, and it lasts longer with every kill.","With Berserker's Kit, ranged Whirling Axes always Maim and melee ones always Ensnare."],"md":[["Herald – Archon",43.9],["Legend – Ancient",50.7],["Divine – Immortal",59]],"mt":[["lc",56.4,374351],["largo",55.1,95520],["mirana",51.9,65649]],"lr":432,"lt":[["satanic",63,75.2],["daedalus",58,72.2],["butterfly",51,71.4],["mjollnir",36,73.5],["sange-and-yasha",34,75.7],["power-treads",29,65.3],["sabatons-of-mordiggian",25,74.1],["battle-fury",23,65.3]]},"dawnbreaker":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"bex":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"dazzle":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"void":{"r":"Melee damage","sk":["Aether Remnant","Resonant Pulse","Dissimilate"],"skn":"","tp":["Dimensional Blade lets you skill Astral Step at level 1, and your next attack cleaves far in front of you.","With Aether Echoes, every teleport leaves Aether Remnants on both ends."],"md":[["Herald – Archon",44],["Legend – Ancient",50.9],["Divine – Immortal",59.2]],"mt":[["largo",56.9,51473],["lc",55.2,185570],["hoodwink",53.4,141875]],"lr":217,"lt":[["aghanims-scepter",59,70.3],["octarine-core",52,67.9],["power-treads",39,58.8],["daedalus",31,73.1],["parasma",27,74.1],["trident",24,78.8],["phase-boots",22,64.6],["kaya-and-sange",22,58.3]]},"techies":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"arc":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"cm":{"r":"Waveclear caster","sk":[],"skn":"","tp":["Frosty Locket makes Crystal Nova global, and allies inside it get a shield.","Arctic Coat lets you skill Freezing Field at level 1 and steer it around.","Gorgon's Gem turns her mana into a shield, and her spells refill it."],"md":[["Herald – Archon",41.5],["Legend – Ancient",52],["Divine – Immortal",61.1]],"mt":[["largo",59.5,78856],["veno",52.5,128461],["marci",52.1,55726]],"lr":861,"lt":[["aghanims-scepter",73,60.9],["octarine-core",40,66.6],["shivas-guard",37,58.9],["kaya-and-sange",31,64.5],["boots-of-bearing",27,65.7],["guardian-greaves",23,60.8],["tranquil-boots",20,41.8],["black-king-bar",20,54.2]]},"kez":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"ursa":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"invoker":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]},"sb":{"r":"","sk":[],"skn":"","tp":[],"md":[],"mt":[],"lr":null,"lt":[]}};
 const W=s=>Object.fromEntries(s.trim().split(/\s+/).map(x=>{const [k,v]=x.split(':');return [k,+v]}));
 const H={
  lc:{n:'Legion Commander',sh:'Legion',cost:0,tier:'A',str:6.6,wr:50.8,role:'Frontline healer',prio:['survival','power','attack'],
@@ -1702,6 +1810,31 @@ function rItem(b,i,s,nextIdx,autoKey){
  const parts=open?`<div class="rtree sm">${rLines(rid,rid,s.p,0)}</div>`:'';
  const head=`<div class="rin"><b>${nm}</b>${inv?'<span class="lv">Have it</span>':started?'<span class="lv wip">Started</span>':''}<em>${done?'bought':r?fmt(left)+' g':''}</em></div>`;
  return `<li class="ri${done?' done':''}${open?' open':''}"><button type="button" class="rtk" data-done="${key}" aria-pressed="${done}" aria-label="Mark ${nm} bought">${done?'✓':i+1}</button>${ic(itemIcon(rid||slug(b)),nm,'m')}<div class="rib">${hasTree?`<button type="button" class="rhd" data-rexp="${ok}" aria-expanded="${open}" title="${open?'Hide':'Show'} what ${nm} is made of">${head}${strip}<span class="rchev">${open?'▾':'▸'}</span></button>`:head}${parts}</div></li>`}
+/* Souvenir rating: how many guides back it. No site publishes souvenir win rates, so this counts sources. */
+function svRate(k,id){const nm=SV[id]?SV[id][0]:'',why=[];let sc=0;
+ const b=(SVBEST[k]||[]).indexOf(id);if(b>=0){sc+=[3,2,1][b]||1;why.push(`dotacounterpick start pick #${b+1}`)}
+ const tp=((HINFO[k]||{}).tp||[]).find(x=>nm&&x.includes(nm));if(tp){sc+=2;why.push('dotacounterpick tip')}
+ if(new Set((SITE[k]||{}).fxL||[]).has(id)){sc+=2;why.push('midwaymadness.org pick')}
+ const x=(SVSTAT[k]||{})[id];if(x&&x[0]>=3){sc+=1;why.push(`early win rate +${x[0]}`)}else if(x&&x[0]<=-3){sc-=1;why.push(`early win rate ${x[0]}`)}
+ return {sc,stars:sc>=5?3:sc>=3?2:sc>=1?1:0,why,tip:tp||''}}
+const BOOTS=/boots|treads|greaves|sabatons|slippers|travel/;
+function bootsName(id){const a=ant(id),r=REC[recId(id)];return a?a.n:r?r[0]:id}
+/* hero card from dotacounterpick: medal win rates, teammates, skill order, tips */
+function heroCard(k){const h=H[k],I=HINFO[k];if(!I)return '';const S=STATS[k]||[];
+ const md=(I.md||[]).map(([l,v])=>`<div class="hm"><span>${l.replace(' – ','–')}</span><i><u style="width:${Math.max(4,Math.min(100,v))}%"></u></i><em>${v}%</em></div>`).join('');
+ const mt=(I.mt||[]).filter(m=>H[m[0]]).map(([x,v,n])=>`<button type="button" class="hmate" data-rhero="${x}" title="${fmt(n)} runs together">${ic('heroes/icons/'+HNPC[x],H[x].n,'s')}<b>${H[x].n}</b><em>${v}%</em></button>`).join('');
+ const sk=(I.sk||[]).length?`<div class="hb"><h4>Skill order</h4><ol class="hsk">${I.sk.map(x=>`<li>${x}</li>`).join('')}</ol>${I.skn?`<p class="hnote">${I.skn}</p>`:''}</div>`:'';
+ const tp=(I.tp||[]).length?`<div class="hb hwide"><h4>Good to know</h4><ul class="htips">${I.tp.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+ return `<section class="rhcard"><div class="hhead">${ic('heroes/'+HNPC[k],h.n,'hero')}<div><h3>${h.n}</h3><p>${I.r||h.role||''}</p><div class="hstats"><span class="rt ${(S[0]||'c').toLowerCase()}">${S[0]||'?'}</span><span><b>${S[2]!=null?S[2]+'%':'–'}</b> win rate</span><span><b>${S[3]!=null?S[3]+'%':'–'}</b> of runs pick ${h.sh||h.n}</span></div></div></div>
+  <div class="hgrid">${md?`<div class="hb"><h4>Win rate by medal</h4>${md}</div>`:''}${mt?`<div class="hb"><h4>Best teammates</h4><div class="hmates">${mt}</div></div>`:''}${sk}${tp}</div>
+  <p class="pksrc">From dotacounterpick (OpenDota runs, all difficulties).</p></section>`}
+/* items players finish with in long runs, not in this build */
+function rAlt(id,stat,s,boot){const a=ant(id),rid=a?a.id:recId(id),r=rid&&REC[rid],nm=a?a.n:(r?r[0]:id),key='alt:'+id,ok=st.hero+'|'+key;
+ const hasTree=r&&r[2],open=hasTree&&!!ROPEN[ok];
+ const strip=hasTree&&!open?`<div class="rstrip">${r[2].map((c,j)=>{const cr=REC[c];return `<span class="rsi" title="${cr?cr[0]:c}">${ic(itemIcon(c),cr?cr[0]:c,'xs')}</span>`}).join('')}${r[3]?'<span class="rsi scr" title="Recipe">R</span>':''}</div>`:'';
+ const head=`<div class="rin"><b>${nm}</b>${boot?'<span class="lv wip">Boots</span>':''}<em>${r?fmt(r[1])+' g':''}</em></div><small class="rstat">${stat}</small>`;
+ return `<li class="ri alt${open?' open':''}">${ic(itemIcon(rid||slug(id)),nm,'m')}<div class="rib">${hasTree?`<button type="button" class="rhd" data-rexp="${ok}" aria-expanded="${open}" title="${open?'Hide':'Show'} what ${nm} is made of">${head}${strip}<span class="rchev">${open?'▾':'▸'}</span></button>`:head}${open?`<div class="rtree sm">${rLines(rid,rid,s.p,0)}</div>`:''}</div></li>`}
+let RUNSIG='',NEXTKEY='';
 function renderRun(){
  const R=$('run');document.body.dataset.view=st.view;if(st.view!=='run'){R.innerHTML='';return}
  const k=st.hero,h=H[k],s0=sel();let step=st.step||'hero';
@@ -1714,14 +1847,14 @@ function renderRun(){
   <span class="rsp"></span>${live}<button type="button" class="rgh" data-rnew="1" title="Clear ticks for ${h.n} and start over">New run</button><button type="button" class="rgh" data-view="full">Full planner</button></header>`;
  let body='';
  if(step==='hero'){
-  body=`<h2 class="rq">Who are you playing?</h2><div class="rheroes">${ORDER.map(x=>{const hh=H[x];return `<button type="button" class="rhero${x===k?' on':''}" data-rhero="${x}">${ic('heroes/'+HNPC[x],hh.n,'hero')}<span class="rt ${hh.tier.toLowerCase()}">${hh.tier}</span>${hh.cost&&!cogSt().owned.includes(x)?'<span class="rlock">100 Cogs</span>':''}<b>${hh.n}</b></button>`}).join('')}${Object.entries(EXTRA).map(([x,e])=>`<div class="rhero soon" title="No site has ${e.n}'s Midway souvenirs or augments yet">${ic(e.icon?e.icon.replace('/icons',''):'',e.n,'hero')}<span class="rt ${e.st[0].toLowerCase()}">${e.st[0]}</span>${e.free||cogSt().owned.includes(x)?'':'<span class="rlock">100 Cogs</span>'}<b>${e.n}</b><small>Build data not out yet</small></div>`).join('')}</div>${dataCard()}${cogCard()}`;
+  body=`<h2 class="rq">Who are you playing?</h2><div class="rheroes">${ORDER.map((x,n)=>{const hh=H[x];return `<button type="button" class="rhero${x===k?' on':''}" data-rhero="${x}" style="--i:${n}">${ic('heroes/'+HNPC[x],hh.n,'hero')}<span class="rt ${hh.tier.toLowerCase()}">${hh.tier}</span>${hh.cost&&!cogSt().owned.includes(x)?'<span class="rlock">100 Cogs</span>':''}<b>${hh.n}</b></button>`}).join('')}${Object.entries(EXTRA).map(([x,e])=>`<div class="rhero soon" title="No site has ${e.n}'s Midway souvenirs or augments yet">${ic(e.icon?e.icon.replace('/icons',''):'',e.n,'hero')}<span class="rt ${e.st[0].toLowerCase()}">${e.st[0]}</span>${e.free||cogSt().owned.includes(x)?'':'<span class="rlock">100 Cogs</span>'}<b>${e.n}</b><small>Build data not out yet</small></div>`).join('')}</div>${dataCard()}${cogCard()}`;
  } else if(step==='souv'){
-  const stat=SVSTAT[k]||{},si=SITE[k]||{},fx=new Set(si.fxL||[]),best=SVBEST[k]||[],bestEx=best.find(id=>h.exL.includes(id));
-  body=`<h2 class="rq">Which ${h.n} souvenir did you take?</h2><div class="rsouvs">${h.exL.filter(id=>SV[id]).map(id=>{const v=SV[id],b=score(k,{s:[id],a:s0.a})[0].p,x=stat[id];
-   return `<button type="button" class="rsouv${pick===id?' on':''}" data-rsouv="${id}" title="${v[2].replace(/"/g,'&quot;')}">${ic(svIcon(id),v[0],'big')}<span class="rsn"><b>${v[0]}</b><small>${b.n.startsWith(v[0])?v[1]+' build':b.n}</small></span>${id===bestEx?'<span class="rbadge top">Top pick</span>':best.includes(id)?'<span class="rbadge">Popular</span>':x&&x[0]>=3?`<span class="rbadge">+${x[0]}%</span>`:fx.has(id)?'<span class="rbadge site">★</span>':''}</button>`}).join('')}</div>
-   ${best.length?`<p class="rbest">Most-picked first souvenirs for ${h.n} right now: ${best.filter(id=>SV[id]).map((id,i)=>i?SV[id][0]:`<b>${SV[id][0]}</b>`).join(', ')}</p>`:''}
+  const best=SVBEST[k]||[],R=Object.fromEntries(h.exL.map(id=>[id,svRate(k,id)])),list=h.exL.filter(id=>SV[id]).sort((a,b)=>R[b].sc-R[a].sc),top=list.find(id=>R[id].sc>0);
+  body=`<h2 class="rq">Which ${h.n} souvenir did you take?</h2><div class="rsouvs">${list.map((id,n)=>{const v=SV[id],b=score(k,{s:[id],a:s0.a})[0].p,rr=R[id];
+   return `<button type="button" class="rsouv${pick===id?' on':''}" data-rsouv="${id}" style="--i:${n}" title="${v[2].replace(/"/g,'&quot;')}">${ic(svIcon(id),v[0],'big')}<span class="rsn"><b>${v[0]}</b><small>${b.n.startsWith(v[0])?v[1]+' build':b.n}</small><span class="rrate"><span class="rstars" aria-label="${rr.stars} of 3 stars">${'★'.repeat(rr.stars)}<i>${'★'.repeat(3-rr.stars)}</i></span>${rr.why.length?`<i class="rwhy">${rr.why.join(' · ')}</i>`:'<i class="rwhy">No guide mentions it yet</i>'}</span></span>${id===top?'<span class="rbadge top">Top pick</span>':''}</button>`}).join('')}</div>
+   <p class="rbest">Stars count how many guides back a souvenir: dotacounterpick's start picks and hero tips, and midwaymadness.org's picks. No site publishes souvenir win rates yet.${best.length?` dotacounterpick's recommended first souvenirs for ${h.n} (any pool): ${best.filter(id=>SV[id]).map((id,i)=>i?SV[id][0]:`<b>${SV[id][0]}</b>`).join(', ')}.`:''}</p>
    <button type="button" class="rskip" data-rskip="1">None yet, show the default build</button>
-   <section class="rperk"><div class="pktop"><h3 class="rh3">Upgrade points</h3><label class="cf"><span>Points you own</span><input type="number" min="0" max="146" inputmode="numeric" data-cog="pts" value="${Math.max(0,st.pts|0)}"></label></div><div id="perkout">${perkCard(k)}</div><p class="pksrc">General plan from dotacounterpick and esports.gg guides (Extra Life first, then a role setup at 40 points). Favoured rows per hero from midwaymadness.org. Order past 40 points is our suggestion. Respec is free between runs.</p></section>`;
+   <div class="rsgrid">${heroCard(k)}<section class="rperk"><div class="pktop"><h3 class="rh3">Upgrade points</h3><label class="cf"><span>Points you own</span><input type="number" min="0" max="146" inputmode="numeric" data-cog="pts" value="${Math.max(0,st.pts|0)}"></label></div><div id="perkout">${perkCard(k)}</div><p class="pksrc">General plan from dotacounterpick and esports.gg guides (Extra Life first, then a role setup at 40 points). Favoured rows per hero from midwaymadness.org. Order past 40 points is our suggestion. Respec is free between runs.</p></section></div>`;
  } else {
   const sc=score(k,s0),P=sc[0].p,L=liveSets(P);LIVEDONE=L.done;LIVEOWN=L.own;
   const s={s:s0.s,a:s0.a,d:s0.d.concat([...L.done]),p:s0.p.concat([...L.own])};
@@ -1737,18 +1870,30 @@ function renderRun(){
   const grab=lookS.map(id=>gchip('souv',id,SV[id][0],svIcon(id),PR[id].why[0]||'',false)).concat(lookA.map(id=>gchip('aug',id,augName(id),augIcon(id),AR[id].why[0],false))).join('');
   const got=gotS.map(id=>gchip('souv',id,SV[id][0],svIcon(id),'',true)).concat(gotA.map(id=>gchip('aug',id,augName(id),augIcon(id),'',true))).join('');
   const tips=P.tips.concat(h.tips).slice(0,4);
+  const inBuy=new Set(P.buy.map(b=>{const a=ant(b);return a?a.id:(recId(b)||slug(b))})),I=HINFO[k]||{},lt=(I.lt||[]).filter(x=>!inBuy.has((ant(x[0])||{}).id||recId(x[0])||x[0]));
+  const hasBoots=[...inBuy].some(x=>BOOTS.test(x)),bootLate=(I.lt||[]).find(x=>BOOTS.test(x[0]));
+  const pool=(SHOP[k]||'').split(' ').filter(x=>x&&!inBuy.has(x)&&!lt.some(y=>y[0]===x));
+  const bootPick=hasBoots?null:bootLate?bootLate[0]:(pool.find(x=>BOOTS.test(x))||(/attack/.test((h.prio||[])[0]||'')||MELEE.has(k)?'power-treads':'arcane-boots'));
+  let alts=lt.map(([id,hv,wn])=>rAlt(id,`${hv}% of long runs have it · ${wn}% of those won`,s,BOOTS.test(id)));
+  if(bootPick&&!lt.some(x=>x[0]===bootPick))alts.unshift(rAlt(bootPick,'Suggested boots for this kind of hero',s,true));
+  if(!lt.length)alts=alts.concat(pool.slice(0,6).map(id=>rAlt(id,`In ${h.n}'s Midway shop pool`,s,BOOTS.test(id))));
+  const bootNote=hasBoots?'':`<p class="rboots"><b>No boots in this build.</b> ${bootLate?`${bootLate[1]}% of ${h.n} players who last 30+ minutes finish with ${bootsName(bootLate[0])}, so it's a fine extra.`:`Boots aren't required in the Midway, but ${bootsName(bootPick)} is a solid extra if you have spare gold.`}</p>`;
+  const alsoHtml=alts.length?`<div class="ralso"><h3 class="rh3">Also good <small>${lt.length?`what ${h.n} players finish with in ${fmt(I.lr||0)} runs of 30+ minutes`:`more from ${h.n}'s shop pool`}</small></h3>${bootNote}<ul class="rlist">${alts.join('')}</ul></div>`:'';
   body=`<div class="rbuild"><span>Build</span><b>${P.n}</b>${sc[1]&&sc[1].v>0&&sc[1].v>=sc[0].v-1?`<small>close call with ${sc[1].p.n}</small>`:''}</div>
   <div class="rgrid"><div class="rlc">${nextHtml}
   <div class="rgrab"><h3 class="rh3">Take if offered <small>tap when you get one</small></h3><div class="rgs">${grab||'<span class="rmute">You have the key pieces. Take survival or extra lives.</span>'}</div>${got?`<h3 class="rh3">You have</h3><div class="rgs">${got}</div>`:''}</div>
   <details class="rtips"><summary>How to play ${P.n}</summary><ul>${tips.map(t=>`<li>${t}</li>`).join('')}</ul></details></div>
-  <div class="rcol"><h3 class="rh3">Then <small>tap an item to see its recipe</small></h3><ol class="rlist">${rest||'<li class="ri done"><div class="rib">Nothing else in this order.</div></li>'}</ol></div></div>
+  <div class="rcol"><h3 class="rh3">Then <small>tap an item to see its recipe</small></h3><ol class="rlist">${rest||'<li class="ri done"><div class="rib">Nothing else in this order.</div></li>'}</ol>${alsoHtml}</div></div>
   ${LIVE.on&&LIVE.unknown.length?`<p class="unk">Not recognised in your inventory: ${LIVE.unknown.join(', ')}.</p>`:''}`;
  }
- const tipOpen=!!(R.querySelector('.rtips')||{}).open;R.innerHTML=top+`<div class="rbody">${body}</div>`;if(tipOpen&&R.querySelector('.rtips'))R.querySelector('.rtips').open=true;paintGold();
+ const sig=step+'|'+k,enter=sig!==RUNSIG;RUNSIG=sig;
+ const tipOpen=!!(R.querySelector('.rtips')||{}).open;R.innerHTML=top+`<div class="rbody${enter?' enter':''}">${body}</div>`;
+ const nx=R.querySelector('.rnext .rbuy'),nk=nx?nx.dataset.done:'';if(nx&&(nk!==NEXTKEY||enter))R.querySelector('.rnext').classList.add('fresh');NEXTKEY=nk;if(tipOpen&&R.querySelector('.rtips'))R.querySelector('.rtips').open=true;paintGold();
 }
 function keepOpen(fn){const op=[...document.querySelectorAll('details.grp')].map(d=>d.open);const hw={};document.querySelectorAll('details.how').forEach(d=>{hw[d.dataset.how]=d.open});const y=window.scrollY;fn();const ds=[...document.querySelectorAll('details.grp')];if(op.length===ds.length)ds.forEach((d,i)=>{if(!q&&!st.only)d.open=op[i]});document.querySelectorAll('details.how').forEach(d=>{if(d.dataset.how in hw)d.open=hw[d.dataset.how]});window.scrollTo(0,y)}
 function setTab(){document.body.dataset.tab=st.tab;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===st.tab||(st.tab==='picks'&&b.dataset.tab==='build'&&innerWidth>900))));save()}
 function all(keep){const go=()=>{renderHeroes();renderControls();renderBuild();renderPerks();renderTeam();setTab();renderRun();paintGold()};keep?keepOpen(go):go();save()}
+document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('.rhero,.rsouv,.rnext,.ri,.rhcard,.cog,.tk');if(!el)return;const b=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-b.left)+'px');el.style.setProperty('--my',(e.clientY-b.top)+'px')},{passive:true});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset,s=sel();let keep=true;
  const top0=()=>{const r=$('run');if(r)r.scrollTop=0;window.scrollTo(0,0)};
@@ -1780,7 +1925,7 @@ $('diff').addEventListener('change',e=>{st.diff=+e.target.value;all(true)});
 $('pts').addEventListener('input',e=>{const v=parseInt(e.target.value,10);st.pts=isNaN(v)?0:Math.max(0,Math.min(146,v));renderPerks();save()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderControls()});
 all(false);
-window.__mwm={H,SV,GEN,score,slug,ant,ORDER,SITE,GEN_ID,REC,recId};
+window.__mwm={H,SV,GEN,score,slug,ant,ORDER,SITE,GEN_ID,REC,recId,HINFO,svRate};
 }
 </script>
 </body>

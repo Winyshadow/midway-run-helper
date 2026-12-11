@@ -27,6 +27,7 @@ tests/test_app.py         Playwright smoke test (errors, overflow, recipes, live
 - Ink `#0c0f14`, panels `#141922`/`#1b212c`, rails `#29313f`. Amber `#f5b73b` only for "do this now" (next buy, Bought, selected); mint for owned/live; tier letters each have a colour (`--ts`…`--td`).
 - One typeface, Archivo (embedded as base64 woff2, variable width + weight): `font-stretch:125%` + 800 for headings, 100% for text, 87.5% for chips and numbers. No all-caps labels.
 - The next-buy card is a ticket: notches are `.rnh::before/::after` circles filled with `--bg`, tear line is `.rnh`'s dashed bottom border.
+- Motion block ("Motion and glow") after the skin: entrance stagger only when step or hero changes (`.rbody.enter`, via `RUNSIG`), the next-buy ticket slides in with a shine when the next item changes (`.fresh`, via `NEXTKEY`), pulsing glow on the selected hero/souvenir, pointer spotlight (`--mx/--my`, set by one `pointermove` listener), marquee bulbs on `.rtop`. All of it switches off under prefers-reduced-motion.
 - Inspired by the feel of dotacounterpick's dark UI, but no code, assets or branding copied from any site.
 
 ## Hard constraints
@@ -106,6 +107,9 @@ tests/test_app.py         Playwright smoke test (errors, overflow, recipes, live
 | `SITE` | midwaymadness.org featured exclusives (`fx`), key augment, main/flex pick, antique order, stage augments |
 | `SVSTAT` | early souvenir win-rate edges (7 Dec snapshot, not updated) |
 | `SVBEST` | dotacounterpick's most-picked first souvenirs per hero (daily) |
+| `HINFO`, `heroCard()` | dotacounterpick hero cards (daily): role, skill order, tips, win rate by medal, best teammates, late-game items with % have it / % won |
+| `svRate()` | souvenir rating = how many guides back it (dotacounterpick start pick rank and tips, midwaymadness.org pick, early win rate). No site publishes souvenir win rates; OpenDota match data has final items but not souvenirs |
+| `rAlt()`, `BOOTS` | "Also good" list on the items step: late-game items not in the build (fallback: hero's shop pool), plus a boots suggestion when the build has none |
 | `DATA`, `dataCard()` | last check date, runs, game build, what changed (daily) |
 | `SHOP`, `NROLE`, `MELEE`, `normFor()` | per-hero regular shop pool. Generated paths interleave 3 antiques with 3 pool items picked by build style (attack / melee / spell / tank / support) |
 | `TG`/`TAGS`, `RULES`, `pairsFor()`, `augRecs()` | mechanic tags and pairing/clash rules. No pairing data exists anywhere, so these are reasoned, not sourced |

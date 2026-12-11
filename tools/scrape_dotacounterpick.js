@@ -1,5 +1,6 @@
 // Runs inside https://dotacounterpick.com/midway-of-madness (via Playwright's page.evaluate).
-// Returns hero tiers/strength/win rate/pick rate and each hero's best starting souvenirs (best first).
+// Returns per hero: tier, strength, win rate, pick rate, role, skill order, tips, win rate by medal, best teammates,
+// late-game items (name, % of 30+ min runs that have it, % of those won), plus each hero's recommended first souvenirs.
 // Everything is read from the visible page text, so a layout change makes it return fewer rows, not wrong ones.
 async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -45,10 +46,25 @@ async () => {
     const tt = main();
     const i = tt.indexOf('\n' + name + '\n', tt.indexOf('Which hero to unlock first'));
     if (i < 0) continue;
-    const seg = tt.slice(i, i + 500);
+    let e = tt.indexOf('counters in regular Dota', i);
+    if (e < 0 || e - i > 5000) e = tt.indexOf('\nTEAMS\n', i);
+    const seg = tt.slice(i, e > i ? e : i + 3000);
     const wr = seg.match(/Win rate\n([\d.]+)%/), pk = seg.match(/Picked in\n([\d.]+)%/);
-    if (wr) out.heroes[name].wr = num(wr[1]);
-    if (pk) out.heroes[name].pick = num(pk[1]);
+    const H = out.heroes[name];
+    if (wr) H.wr = num(wr[1]);
+    if (pk) H.pick = num(pk[1]);
+    // the rest of the hero card: role, skill order, tips, win rate by medal, best teammates, late-game items
+    const part = (a, b) => { const x = seg.indexOf(a); if (x < 0) return ''; const y = b ? seg.indexOf(b, x + a.length) : -1; return seg.slice(x + a.length, y > x ? y : undefined); };
+    const role = seg.split('\n').map(s => s.trim()).filter(Boolean)[1] || '';
+    H.role = /·/.test(role) ? role.split('·')[0].trim() : '';
+    const sk = part('SKILL ORDER\n', 'GOOD TO KNOW').split('\n').map(s => s.trim()).filter(Boolean);
+    H.skills = sk.slice(0, 3); H.skillNote = sk.slice(3).join(' ');
+    H.tips = part('GOOD TO KNOW\n', '\nWIN RATE BY MEDAL').split('\n').map(s => s.trim()).filter(Boolean);
+    H.medal = [...part('WIN RATE BY MEDAL\n', '\nBEST TEAMMATES').matchAll(/([^\n]+)\n([\d.]+)%/g)].map(m => [m[1].trim(), num(m[2])]);
+    H.mates = [...part('BEST TEAMMATES\n', '\nLATE GAME ITEMS').matchAll(/([^\n]+)\n([\d.]+)% · ([\d,]+)/g)].map(m => [m[1].trim(), num(m[2]), num(m[3].replace(/,/g, ''))]);
+    const li = part('LATE GAME ITEMS\n'), lr = li.match(/From ([\d,]+) runs/);
+    H.lateRuns = lr ? num(lr[1].replace(/,/g, '')) : null;
+    H.late = [...li.matchAll(/\n([^\n]+?)(EVENT)?\n(\d+)% have it\n([\d.]+)% won/g)].map(m => [m[1].trim(), num(m[3]), num(m[4])]);
   }
 
   // 3. "Best souvenirs to start with": up to 3 souvenir names per hero, best first ("TBD" for heroes too new to call)

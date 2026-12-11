@@ -5,6 +5,7 @@ A build helper for Dota 2's **Midway of Madness** co-op mode (Dark Carnival Act 
 1. Pick your hero.
 2. Tap the exclusive souvenir you took.
 3. Get a buy order with every item's full recipe, the souvenirs and augments worth taking, and an upgrade-point plan.
+4. See more: souvenirs rated by how many guides back them, a hero card (win rate by medal, best teammates, skill order, tips) and an "Also good" list of items players finish long runs with, including boots.
 
 **Live mode:** while Dota runs, the helper reads your hero, gold and inventory, then ticks off what you already own, so you don't have to Alt-Tab and tick things yourself.
 

@@ -56,6 +56,19 @@ with sync_playwright() as p:
         pg.click('[data-rhero="sniper"]')
         check("Top pick" in pg.inner_text('[data-rsouv="training-scope"]') and "Zaru'Kina Cape" in pg.inner_text('.rbest'),
               f"top starting souvenirs are shown at {w}px")
+        check(pg.locator('.rsouv').first.get_attribute('data-rsouv') == 'training-scope' and pg.locator('.rstars').count() == 4,
+              f"souvenirs are sorted by rating, with stars, at {w}px")
+        check('Win rate by medal' in pg.inner_text('.rhcard') and 'Shrapnel' in pg.inner_text('.rhcard'),
+              f"hero card shows medal win rates and skill order at {w}px")
+        pg.click('[data-rsouv="training-scope"]')
+        check('No boots in this build' in pg.inner_text('.ralso') and 'Power Treads' in pg.inner_text('.ralso') and pg.locator('.ri.alt').count() >= 5,
+              f"'Also good' list with a boots suggestion at {w}px")
+        pg.click('.ri.alt .rhd >> nth=0')
+        check(pg.locator('.ri.alt.open .rtree').count() == 1, f"an 'Also good' item opens its recipe at {w}px")
+        pg.click('[data-rstep="hero"]'); pg.click('[data-rhero="mars"]'); pg.click('.rsouv >> nth=0')
+        check(pg.locator('.ri.alt').count() >= 1, f"heroes without late-game data still get 'Also good' items at {w}px")
+        pg.click('[data-rstep="hero"]')
+        pg.click('[data-rhero="sniper"]')
         pg.click('[data-rstep="hero"]')
         pg.click('[data-rhero="wr"]')
         pg.fill('.rperk [data-cog=pts]', '40')

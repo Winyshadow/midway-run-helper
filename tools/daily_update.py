@@ -157,6 +157,81 @@ def apply_svbest(app, scrape, sv, notes):
     app.set_line("SVBEST", "{" + ",".join(f"{k}:[{','.join(js_str(x) for x in v)}]" for k, v in new.items()) + "}")
 
 
+def add_recipes(app, items, dota_keys):
+    """Add REC/IMAP/GSIMAP entries for Dota items the app doesn't know yet. Returns {dota key: app id}."""
+    rec = app.parse_block("REC")
+    new, imap, gsimap, heroes = build_shop_items.plan(items, rec, {"_": dota_keys})
+    if new:
+        rec.update(new)
+        app.set_block("REC", dict(sorted(rec.items())), ",\n")
+    if imap:
+        im = app.get_json("IMAP")
+        im.update({k: v for k, v in imap.items() if k not in im})
+        app.set_json("IMAP", im)
+    if gsimap:
+        gi, gj = app.line("GSIMAP")
+        gs = dict(re.findall(r"(\w+):'([^']+)'", app.t[gi:gj]))
+        gs.update({k: v for k, v in gsimap.items() if k not in gs})
+        app.set_line("GSIMAP", "{" + ",".join(f"{k}:{js_str(v)}" for k, v in gs.items()) + "}")
+    return dict(zip(dota_keys, heroes.get("_", []))), [v[0] for v in new.values()]
+
+
+def apply_hinfo(app, scrape, items, notes):
+    """HINFO: each hero's card from dotacounterpick (role, skill order, tips, win rate by medal, teammates, late-game items)."""
+    try:
+        old = app.get_json("HINFO")
+    except KeyError:
+        old = {}
+    rec = app.parse_block("REC")
+    ai, aj = app.block("ANTS")
+    ants = set(re.findall(r'^"([a-z0-9-]+)":\[', app.t[ai:aj], flags=re.M))
+    by_name = {}
+    if items:
+        for k, v in items.items():
+            if v.get("dname") and not k.startswith("recipe_"):
+                by_name.setdefault(slug(v["dname"]), k)
+    want, out = [], {}
+    for name, h in scrape["heroes"].items():
+        k = NAMES.get(name)
+        if not k:
+            continue
+        lt = []
+        for nm, have, won in h.get("late") or []:
+            i = slug(nm)
+            if i not in rec and i not in ants:
+                if i in by_name:
+                    want.append(by_name[i])
+                else:
+                    continue
+            lt.append([i, have, won])
+        mt = [[NAMES[m[0]], m[1], m[2]] for m in h.get("mates") or [] if m[0] in NAMES]
+        e = {"r": h.get("role") or "", "sk": h.get("skills") or [], "skn": h.get("skillNote") or "", "tp": h.get("tips") or [],
+             "md": h.get("medal") or [], "mt": mt, "lr": h.get("lateRuns"), "lt": lt}
+        # keep yesterday's values for anything the page didn't show today
+        for f in ("sk", "tp", "md", "mt", "lt"):
+            if not e[f] and old.get(k, {}).get(f):
+                e[f] = old[k][f]
+        if not e["lr"] and old.get(k, {}).get("lr"):
+            e["lr"] = old[k]["lr"]
+        out[k] = e
+    for k, v in old.items():
+        out.setdefault(k, v)
+    if want and items:
+        mapped, added = add_recipes(app, items, sorted(set(want)))
+        if added:
+            notes.append("Recipes added for late-game items: " + ", ".join(added))
+    for k, e in out.items():
+        o = old.get(k)
+        if o and o.get("lt") and e["lt"] and o["lt"][0][0] != e["lt"][0][0]:
+            notes.append(f"{SHORT.get(k, k)}: most common late-game item is now {e['lt'][0][0].replace('-', ' ').title()}")
+    body = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+    try:
+        app.set_line("HINFO", body)
+    except KeyError:
+        i, j = app.line("SVBEST")
+        app.t = app.t[:j + 1] + "/* dotacounterpick hero cards, written by tools/daily_update.py: r role, sk skill order, skn note, tp tips, md win rate by medal, mt best teammates [key, win rate, runs], lr late-game runs counted, lt late-game items [id, % have it, % won]. */\nconst HINFO=" + body + ";" + app.t[j:]
+
+
 def guess_cat(desc):
     d = desc.lower()
     rules = [("Summon", r"summon|turret|\bward\b|spirits?\b|creature|minion|horror"),
@@ -306,6 +381,7 @@ def main():
         runs = apply_stats(app, scrape, notes, look) or runs
         sv = app.parse_block("SV")
         apply_svbest(app, scrape, sv, notes)
+        apply_hinfo(app, scrape, items, notes)
     else:
         look.append("Win rates were not refreshed today (dotacounterpick could not be read). Yesterday's numbers are kept.")
     if gf:
