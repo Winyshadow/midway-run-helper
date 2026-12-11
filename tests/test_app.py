@@ -61,6 +61,9 @@ with sync_playwright() as p:
         check('Win rate by medal' in pg.inner_text('.rhcard') and 'Shrapnel' in pg.inner_text('.rhcard'),
               f"hero card shows medal win rates and skill order at {w}px")
         check('Overworld tickets' in pg.inner_text('.rhcard'), f"hero card lists the hero's overworld tickets at {w}px")
+        pg.click('[data-rnew="1"]')
+        check(pg.locator('.rhero').count() >= 25 and pg.locator('.rsouv').count() == 0, f"New run goes back to hero selection at {w}px")
+        pg.click('[data-rhero="sniper"]', force=True)   # the selected tile sways on its strings
         pg.click('[data-rstep="tickets"]')
         n_cards = pg.locator('.tcard').count()
         check(n_cards >= 8 and pg.locator('.thero').count() >= 25, f"Tickets screen lists tickets and every hero at {w}px")

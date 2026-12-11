@@ -2086,7 +2086,7 @@ function renderRun(){
  const top=`<header class="rtop"><span class="rlogo">Midway</span>
   <button type="button" class="rpill${step==='hero'?' cur':''}" data-rstep="hero">${ic('heroes/icons/'+HNPC[k],h.n,'s')}<b>${h.n}</b></button>
   ${step!=='hero'&&step!=='tickets'?`<button type="button" class="rpill${step==='souv'?' cur':''}" data-rstep="souv">${pick?ic(svIcon(pick),SV[pick][0],'s')+`<b>${SV[pick][0]}</b>`:'<b>Pick souvenir</b>'}</button>`:''}
-  <span class="rsp"></span>${live}<button type="button" class="rgh" data-rnew="1" title="Clear ticks for ${h.n} and start over">New run</button><button type="button" class="rgh${step==='tickets'?' cur':''}" data-rstep="tickets">Tickets</button><button type="button" class="rgh" data-view="full">Full planner</button></header>`;
+  <span class="rsp"></span>${live}<button type="button" class="rgh" data-rnew="1" title="Clear ticks for ${h.n} and pick a hero">New run</button><button type="button" class="rgh${step==='tickets'?' cur':''}" data-rstep="tickets">Tickets</button><button type="button" class="rgh" data-view="full">Full planner</button></header>`;
  let body='';
  if(step==='tickets'){body=ticketsView()}
  else if(step==='hero'){
@@ -2154,7 +2154,7 @@ document.addEventListener('click',e=>{
  if(d.cown){tog(cogSt().owned,d.cown);all(false);return}
  if(d.cwin){const c=cogSt();c.bank+=perRun(Math.min(Math.max(1,st.diff|0),5));all(false);return}
  if(d.rexp){ROPEN[d.rexp]=t.getAttribute('aria-expanded')!=='true';all(false);return}
- if(d.rnew){st.sel[st.hero]=BLANK();st.step='souv';all(false);top0();return}
+ if(d.rnew){st.sel[st.hero]=BLANK();st.step='hero';all(false);top0();return}
  if(d.tab){st.tab=d.tab;setTab();const pr=document.querySelector('.pane.r');if(pr)pr.scrollTop=0;window.scrollTo(0,0);return}
  else if(d.hero){st.hero=d.hero;keep=false}
  else if(d.stage){st.stage=d.stage}
