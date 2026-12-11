@@ -60,6 +60,21 @@ with sync_playwright() as p:
               f"souvenirs are sorted by rating, with stars, at {w}px")
         check('Win rate by medal' in pg.inner_text('.rhcard') and 'Shrapnel' in pg.inner_text('.rhcard'),
               f"hero card shows medal win rates and skill order at {w}px")
+        check('Overworld tickets' in pg.inner_text('.rhcard'), f"hero card lists the hero's overworld tickets at {w}px")
+        pg.click('[data-rstep="tickets"]')
+        n_cards = pg.locator('.tcard').count()
+        check(n_cards >= 8 and pg.locator('.thero').count() >= 25, f"Tickets screen lists tickets and every hero at {w}px")
+        first = pg.locator('.tcard').first.get_attribute('data-ttok')
+        pg.click(f'[data-ttok="{first}"]')
+        shown = pg.locator('.thero')
+        check(shown.count() >= 1 and all(shown.nth(i).locator('.tchip.on').count() >= 1 for i in range(shown.count())),
+              f"picking a ticket shows only heroes that give it at {w}px")
+        pg.click('[data-tclear="1"]')
+        if pg.locator('[data-tact="1"]').count():
+            pg.click('[data-tact="1"]')
+            check(pg.locator('.tcard').count() >= 8, f"Act 1 tickets at {w}px")
+            pg.click('[data-tact="2"]')
+        pg.click('[data-rhero="sniper"]')
         pg.click('[data-rsouv="training-scope"]')
         check('No boots in this build' in pg.inner_text('.ralso') and 'Power Treads' in pg.inner_text('.ralso') and pg.locator('.ri.alt').count() >= 5,
               f"'Also good' list with a boots suggestion at {w}px")

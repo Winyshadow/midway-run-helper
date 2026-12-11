@@ -10,6 +10,7 @@ Inputs (any can be missing; that part is just skipped and noted):
 
 What it changes in app/index.html:
   STATS    tier / strength / win rate / pick rate per hero
+  TICKETS  overworld tickets each hero gives, per act (--tickets, from tools/build_tickets.py)
   SVBEST   each hero's top starting souvenirs
   GPOOL    each hero's souvenir pools
   SV/SVIC  new souvenirs (name, text, icon; category guessed from the text)
@@ -232,6 +233,31 @@ def apply_hinfo(app, scrape, items, notes):
         app.t = app.t[:j + 1] + "/* dotacounterpick hero cards, written by tools/daily_update.py: r role, sk skill order, skn note, tp tips, md win rate by medal, mt best teammates [key, win rate, runs], lr late-game runs counted, lt late-game items [id, % have it, % won]. */\nconst HINFO=" + body + ";" + app.t[j:]
 
 
+def apply_tickets(app, tk, notes):
+    """TICKETS: overworld tickets each Midway hero gives, per act (from tools/build_tickets.py)."""
+    npc = dict(re.findall(r"(\w+):'(\w+)'", app.t[slice(*app.line("HNPC"))]))
+    try:
+        old = app.get_json("TICKETS")
+    except KeyError:
+        old = {}
+    out = {}
+    for act, d in tk.items():
+        hs = {k: d["heroes"][n] for k, n in npc.items() if n in d["heroes"]}
+        out[act] = {"t": d["tokens"], "h": hs}
+        for k, v in hs.items():
+            o = old.get(act, {}).get("h", {}).get(k)
+            if o and sorted(o) != sorted(v):
+                notes.append(f"{SHORT.get(k, k)} now gives different Act {act} tickets")
+        if act not in old and old:
+            notes.append(f"Act {act} overworld tickets added")
+    body = json.dumps(out, separators=(",", ":"))
+    try:
+        app.set_line("TICKETS", body)
+    except KeyError:
+        i, j = app.line("SVBEST")
+        app.t = app.t[:j + 1] + "/* overworld tickets each hero gives when you play them, per act (t: tickets in game order, h: hero -> 3 tickets). Written by tools/daily_update.py from tools/build_tickets.py. */\nconst TICKETS=" + body + ";" + app.t[j:]
+
+
 def guess_cat(desc):
     d = desc.lower()
     rules = [("Summon", r"summon|turret|\bward\b|spirits?\b|creature|minion|horror"),
@@ -363,12 +389,13 @@ def main():
     ap.add_argument("--scrape")
     ap.add_argument("--gamefiles")
     ap.add_argument("--items")
+    ap.add_argument("--tickets")
     ap.add_argument("--build", default="")
     ap.add_argument("--date", default=dt.date.today().isoformat())
     a = ap.parse_args()
 
     load = lambda p: json.loads(Path(p).read_text(encoding="utf-8")) if p and Path(p).exists() else None
-    scrape, gf, items = load(a.scrape), load(a.gamefiles), load(a.items)
+    scrape, gf, items, tk = load(a.scrape), load(a.gamefiles), load(a.items), load(a.tickets)
     app = App(APP.read_text(encoding="utf-8"))
     before = app.t
     notes, look = [], []
@@ -390,6 +417,8 @@ def main():
             notes.insert(0, f"New Dota game build {a.build} (was {old_data.group(3)})")
     else:
         look.append("Game files were not checked today.")
+    if tk:
+        apply_tickets(app, tk, notes)
 
     shown = notes + ["Needs a look: " + x for x in look]
     if shown:

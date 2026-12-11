@@ -40,9 +40,12 @@ jobs:
             /game/dota/pak01_dir/scripts/dark_carnival_game_mode_item_pool.vdata \
             /game/dota/pak01_dir/resource/localization/abilities_english.txt \
             /game/dota_addons/dark_carnival/resource/addon_english.txt \
-            '/game/dota_addons/dark_carnival/scripts/npc/npc_items_*.txt'
+            '/game/dota_addons/dark_carnival/scripts/npc/npc_items_*.txt' \
+            '/game/dota/pak01_dir/scripts/events/dark_carnival/darkcarnival_act*.vdata' \
+            '/game/dota/pak01_dir/scripts/npc/heroes/'
           echo "build=$(grep -oP '^ClientVersion=\K\d+' gt/game/dota/steam.inf)" >> "$GITHUB_OUTPUT"
           python tools/build_from_game_files.py gt gamefiles.json
+          python tools/build_tickets.py gt tickets.json
           curl -fsSL https://raw.githubusercontent.com/odota/dotaconstants/master/build/items.json -o items.json
 
       - name: Read win rates and top souvenirs (dotacounterpick)
@@ -51,7 +54,7 @@ jobs:
 
       - name: Apply the updates
         run: |
-          python tools/daily_update.py --scrape scrape.json --gamefiles gamefiles.json --items items.json \
+          python tools/daily_update.py --scrape scrape.json --gamefiles gamefiles.json --items items.json --tickets tickets.json \
             --build "${{ steps.game.outputs.build }}" --date "$(TZ=Africa/Johannesburg date +%F)"
 
       - name: Test the app (nothing is saved if this fails)
