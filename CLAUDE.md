@@ -22,13 +22,14 @@ tests/mock_gsi.py         fake GSI on :3011 (Hoodwink, some Force Boots parts, 2
 tests/test_app.py         Playwright smoke test (errors, overflow, recipes, live mode)
 ```
 
-## Look (night-midway skin, 11 Dec 2026)
-- Tokens and the full skin are the last block of CSS ("Night-midway skin"); it overrides older layers above it, so change styles there.
-- Ink `#0c0f14`, panels `#141922`/`#1b212c`, rails `#29313f`. Amber `#f5b73b` only for "do this now" (next buy, Bought, selected); mint for owned/live; tier letters each have a colour (`--ts`…`--td`).
-- One typeface, Archivo (embedded as base64 woff2, variable width + weight): `font-stretch:125%` + 800 for headings, 100% for text, 87.5% for chips and numbers. No all-caps labels.
-- The next-buy card is a ticket: notches are `.rnh::before/::after` circles filled with `--bg`, tear line is `.rnh`'s dashed bottom border.
-- Motion block ("Motion and glow") after the skin: entrance stagger only when step or hero changes (`.rbody.enter`, via `RUNSIG`), the next-buy ticket slides in with a shine when the next item changes (`.fresh`, via `NEXTKEY`), pulsing glow on the selected hero/souvenir, pointer spotlight (`--mx/--my`, set by one `pointermove` listener), marquee bulbs on `.rtop`. All of it switches off under prefers-reduced-motion.
-- Inspired by the feel of dotacounterpick's dark UI, but no code, assets or branding copied from any site.
+## Look (eldritch carnival theme, 11 Dec 2026)
+- Layers, last wins: the older base styles, the "Night-midway skin" (layout, Archivo, tokens), "Motion and glow", then the **eldritch theme** (`theme/eldritch.css`) and its **rendered art** layer (`theme/eldritch_art.css`), which sit at the end of the last `<style>` before `<script>`. Change looks there.
+- Palette: indigo night `#08060f`/`#120e22`, plum-black panels, oxblood velvet, candle gold (`--candle`, `--gold`) only for "do this now" (next buy, Bought, bulbs), violet `--violet` for selection and things that watch, cracked bone `--bone` for text and the ticket. Tiers: S crimson, A gold, B violet, C bone, D ash.
+- Type: Archivo (text, numbers), IM Fell English (headings, ticket, buttons), Sancreek (marquee title and logo only). All embedded as base64 woff2 (SIL OFL).
+- Home screen: `carnivalSign()` builds the stage: velvet curtains (`.cdrape`), swag valance with gold fringe (`.rtop::before`), tentacles (`.ctent`), the moon-eye (`.cmoon`; its iris follows the pointer in the `pointermove` listener, `.clid` blinks) and the gilded sign with a skull crest. The selected hero hangs from violet puppet strings (`.rhero.on::before`) and sways.
+- Art is procedural (`theme/art/render.py`, numpy + OpenCV, no outside images), embedded as base64 WebP (~100 KB). Re-render from the repo root with `python theme/art/render.py [curtain|valance|velvet_tile|tentacles|moon|iris|sky]`, then swap the base64 in `app/index.html`. `theme/apply_theme.py` records how the theme was applied to an unthemed page; don't run it on the current app.
+- Next buy is an "Admit one" bone ticket: the notches are `.rnh::before/::after` circles filled with `--bg`, the tear line is `.rnh`'s dashed border.
+- Motion respects prefers-reduced-motion. Colours inspired by dark-carnival artwork the owner shared; no outside images, code or branding copied.
 
 ## Hard constraints
 - **`app/index.html` must stay one self-contained file.** The same file is published as a Claude artifact.

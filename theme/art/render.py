@@ -4,7 +4,7 @@ import math, sys
 import numpy as np, cv2
 from PIL import Image
 
-OUT = '/home/claude/carnival/art/'
+OUT = 'theme/art/'  # run from the repo root
 rng = np.random.default_rng(13)
 
 

@@ -75,6 +75,6 @@ Some changes need a person and are listed as **Needs a look** instead of being m
 
 To turn the auto-download off on your PC, create an empty file `app\no-auto-update.txt`. The previous version is kept as `app\index.previous.html`.
 
-The page uses the Archivo typeface (Omnibus-Type, SIL Open Font License), built into the page so it works offline.
+The page uses the Archivo, IM Fell English and Sancreek typefaces (SIL Open Font License), built into the page so it works offline. The curtains, tentacles, moon and sky are rendered in code (`theme/art/render.py`), no outside images.
 
 Fan-made and not affiliated with Valve. Dota 2 and its art belong to Valve.
