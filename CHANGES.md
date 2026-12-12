@@ -2,6 +2,39 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-12
+
+- New Dota game build 7029 (was 7026)
+- Largo up to S tier (was A), win rate 54.5%
+- Legion Commander win rate down 3.0 points to 52.2%
+- Marci win rate down 3.1 points to 51.7%
+- Dark Seer win rate down 2.1 points to 50.1%
+- Venomancer win rate down 3.6 points to 50.4%
+- Timbersaw win rate down 2.5 points to 49.2%
+- Mirana win rate down 3.6 points to 50.7%
+- Hoodwink win rate down 3.4 points to 49.3%
+- Sniper win rate down 3.5 points to 47.8%
+- Muerta win rate down 4.0 points to 47.7%
+- Gyrocopter win rate down 2.7 points to 48.0%
+- Kunkka win rate down 2.8 points to 47.5%
+- Axe win rate down 3.3 points to 46.1%
+- Lina up to B tier (was C), win rate 47.3%
+- Snapfire down to C tier (was B), win rate 46.5%
+- Techies win rate down 2.4 points to 46.1%
+- Troll Warlord win rate down 5.3 points to 42.9%
+- Void Spirit win rate down 3.5 points to 45.6%
+- Crystal Maiden up to C tier (was D), win rate 44.7%
+- Kez up to C tier (was D), win rate 44.9%
+- Souvenir text changed (Valve balance update?): Attunement Core, Double Bubble, Fatespinner's Threads, Flameweaver's Spark, Flux Capacitor, Sunbreeze Twine, Wheel of Fortune
+- Arc Warden souvenir pool: added Frogling Bell, Gummy Vitamin; removed Loomkeeper's Chausses, Unicycle
+- Dawnbreaker souvenir pool: removed Frogling Bell
+- Bex & Bogg shop items: removed Radiance
+- Dawnbreaker shop items: removed Desolator
+- Gyrocopter shop items: removed Desolator
+- Troll Warlord shop items: removed Falcon Blade
+- Ursa shop items: removed Falcon Blade
+- Venomancer shop items: removed Falcon Blade
+
 ## 2026-12-11
 
 - Needs a look: Win rates were not refreshed today (dotacounterpick could not be read). Yesterday's numbers are kept.

@@ -46,8 +46,7 @@
 "aghanims_shard",
 "dc_boots_of_bearing",
 "ristuls_devotion",
-"starforge",
-"radiance"
+"starforge"
 ],
 "crystal_maiden": [
 "dc_boots_of_bearing",
@@ -85,7 +84,6 @@
 "starforge"
 ],
 "dawnbreaker": [
-"desolator",
 "black_king_bar",
 "greater_crit",
 "assault",
@@ -118,7 +116,6 @@
 "gyrocopter": [
 "hurricane_pike",
 "mjollnir",
-"desolator",
 "greater_crit",
 "butterfly",
 "satanic",
@@ -460,7 +457,6 @@
 "aghanims_shard",
 "berserkers_sabatons",
 "hydras_breath",
-"falcon_blade",
 "wind_waker",
 "ristuls_devotion"
 ],
@@ -479,7 +475,6 @@
 "ultimate_scepter",
 "aghanims_shard",
 "berserkers_sabatons",
-"falcon_blade",
 "wind_waker",
 "ristuls_devotion"
 ],
@@ -496,7 +491,6 @@
 "ultimate_scepter",
 "black_king_bar",
 "aghanims_shard",
-"falcon_blade",
 "devastator",
 "starforge"
 ],
