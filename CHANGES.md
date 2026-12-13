@@ -2,6 +2,27 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-13
+
+- New Dota game build 7030 (was 7029)
+- Legion Commander up to S tier (was A), win rate 52.2%
+- Largo down to A tier (was S), win rate 54.5%
+- Dark Seer up to A tier (was B), win rate 50.1%
+- Keeper of the Light up to B tier (was C), win rate 31.2%
+- Snapfire up to B tier (was C), win rate 46.5%
+- Arc Warden: first souvenir data, top pick Blastfire Wraith
+- Bex & Bogg: first souvenir data, top pick Engorger's Orb
+- Dawnbreaker: first souvenir data, top pick Solar Battery
+- Dazzle: first souvenir data, top pick Hexbloom Orchid
+- Invoker: first souvenir data, top pick Tarak's Triune Orb
+- Keeper of the Light: first souvenir data, top pick Wizard's Staff
+- Mars: first souvenir data, top pick Colosseum
+- Oracle: first souvenir data, top pick False Prophet's Manuscripts
+- Spirit Breaker: first souvenir data, top pick Planeshifting Gauntlets
+- Ursa: first souvenir data, top pick Rampage Paws
+- Windranger: first souvenir data, top pick Olympian Gauntlets
+- Souvenir text changed (Valve balance update?): Deadeye Flintlocks
+
 ## 2026-12-12
 
 - New Dota game build 7029 (was 7026)
