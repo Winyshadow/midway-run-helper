@@ -2,6 +2,18 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-14
+
+- New Dota game build 7031 (was 7030)
+- Oracle up to A tier (was B), win rate 36.5%
+- Timbersaw up to A tier (was B), win rate 49.2%
+- Keeper of the Light win rate up 1.8 points to 33.0%
+- Dawnbreaker up to B tier (was C), win rate 31.1%
+- Arc Warden win rate up 1.9 points to 32.0%
+- Snapfire down to C tier (was B), win rate 46.5%
+- Invoker win rate up 2.7 points to 28.4%
+- Souvenir text changed (Valve balance update?): Deadeye Flintlocks
+
 ## 2026-12-13
 
 - New Dota game build 7030 (was 7029)
