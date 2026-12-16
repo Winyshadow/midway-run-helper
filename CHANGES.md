@@ -4,6 +4,14 @@ Written by the daily update. Newest first.
 
 ## 2026-12-16
 
+- New Dota game build 7035 (was 7034)
+- Mirana down to B tier (was A), win rate 50.7%
+- Techies down to C tier (was B), win rate 46.1%
+- Best team overall is now Sniper, Gyrocopter, Legion Commander, Hoodwink (59% won)
+- Souvenir text changed (Valve balance update?): Deadeye Flintlocks
+
+## 2026-12-16
+
 - New Dota game build 7034 (was 7031)
 - Venomancer up to A tier (was B), win rate 50.4%
 - Mirana up to A tier (was B), win rate 50.7%
