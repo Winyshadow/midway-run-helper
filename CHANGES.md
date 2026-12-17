@@ -2,6 +2,14 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-17
+
+- New Dota game build 7037 (was 7035)
+- Techies up to B tier (was C), win rate 46.1%
+- Void Spirit up to B tier (was C), win rate 45.6%
+- Muerta down to C tier (was B), win rate 47.7%
+- Ursa up to C tier (was D), win rate 29.3%
+
 ## 2026-12-16
 
 - New Dota game build 7035 (was 7034)
