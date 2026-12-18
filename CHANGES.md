@@ -2,6 +2,32 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-18
+
+- New Dota game build 7041 (was 7037)
+- Legion Commander win rate down 3.9 points to 48.3%
+- Largo win rate down 4.9 points to 49.6%
+- Marci win rate down 4.8 points to 46.9%
+- Dark Seer win rate down 3.7 points to 46.4%
+- Timbersaw win rate down 3.9 points to 45.3%
+- Venomancer win rate down 4.9 points to 45.5%
+- Mirana win rate down 5.5 points to 45.2%
+- Hoodwink win rate down 4.6 points to 44.7%
+- Sniper win rate down 4.7 points to 43.1%
+- Gyrocopter win rate down 4.0 points to 44.0%
+- Kunkka win rate down 4.1 points to 43.4%
+- Axe win rate down 4.3 points to 41.8%
+- Techies win rate down 4.0 points to 42.1%
+- Muerta up to B tier (was C), win rate 42.5%
+- Lina win rate down 4.7 points to 42.6%
+- Void Spirit win rate down 3.6 points to 42.0%
+- Dazzle up to B tier (was C), win rate 33.4%
+- Snapfire win rate down 6.4 points to 40.1%
+- Kez win rate down 2.8 points to 42.1%
+- Crystal Maiden win rate down 3.7 points to 41.0%
+- Troll Warlord win rate down 4.2 points to 38.7%
+- Souvenir text changed (Valve balance update?): Autocannon, Aviator's Radio, Berserker's Kit, Bottomless Gullet, Brightest Core, Dirty Claws, Executioner's Whetstone, False Prophet's Manuscripts, Fertile Wraps, Frosty Locket, Heavy Dice, Imperator's Regalia and 19 more
+
 ## 2026-12-17
 
 - New Dota game build 7037 (was 7035)
