@@ -2,6 +2,13 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-19
+
+- New Dota game build 7045 (was 7041)
+- Venomancer down to B tier (was A), win rate 45.3%
+- Kez up to B tier (was C), win rate 42.4%
+- Lina down to C tier (was B), win rate 42.3%
+
 ## 2026-12-18
 
 - New Dota game build 7041 (was 7037)
