@@ -2,6 +2,10 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-20
+
+- Snapfire up to B tier (was C), win rate 40.1%
+
 ## 2026-12-19
 
 - New Dota game build 7045 (was 7041)
