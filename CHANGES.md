@@ -2,6 +2,12 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-21
+
+- Venomancer up to A tier (was B), win rate 44.9%
+- Muerta down to C tier (was B), win rate 41.9%
+- Snapfire down to C tier (was B), win rate 40.3%
+
 ## 2026-12-20
 
 - Snapfire up to B tier (was C), win rate 40.1%
