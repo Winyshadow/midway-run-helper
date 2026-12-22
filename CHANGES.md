@@ -2,6 +2,13 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-22
+
+- New Dota game build 7046 (was 7045)
+- Venomancer down to B tier (was A), win rate 44.7%
+- Muerta up to B tier (was C), win rate 41.8%
+- Techies down to C tier (was B), win rate 42.1%
+
 ## 2026-12-21
 
 - Venomancer up to A tier (was B), win rate 44.9%
