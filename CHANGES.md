@@ -2,6 +2,12 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-23
+
+- New Dota game build 7049 (was 7046)
+- Techies up to B tier (was C), win rate 42.0%
+- Muerta down to C tier (was B), win rate 41.7%
+
 ## 2026-12-22
 
 - New Dota game build 7046 (was 7045)
