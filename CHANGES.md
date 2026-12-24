@@ -2,6 +2,10 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-24
+
+- New Dota game build 7052 (was 7049)
+
 ## 2026-12-23
 
 - New Dota game build 7049 (was 7046)
