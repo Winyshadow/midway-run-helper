@@ -2,6 +2,10 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-26
+
+- Sniper down to C tier (was B), win rate 42.3%
+
 ## 2026-12-24
 
 - New Dota game build 7052 (was 7049)
