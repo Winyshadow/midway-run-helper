@@ -2,6 +2,11 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-27
+
+- Sniper up to B tier (was C), win rate 42.3%
+- Techies down to C tier (was B), win rate 41.8%
+
 ## 2026-12-26
 
 - Sniper down to C tier (was B), win rate 42.3%
