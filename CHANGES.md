@@ -2,6 +2,11 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-28
+
+- Techies up to B tier (was C), win rate 41.8%
+- Needs a look: Hard-difficulty squads were not refreshed today (midwaymadness.org data looked incomplete).
+
 ## 2026-12-27
 
 - Sniper up to B tier (was C), win rate 42.3%
