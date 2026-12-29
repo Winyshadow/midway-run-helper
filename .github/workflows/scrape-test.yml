@@ -2,6 +2,8 @@ name: Scrape test
 on:
   push:
     branches: [scrape-test]
+permissions:
+  contents: write
 jobs:
   scrape:
     runs-on: ubuntu-latest
@@ -15,7 +17,6 @@ jobs:
           pip install playwright
           python -m playwright install --with-deps chromium
       - run: python tools/scrape.py scrape.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: scrape
-          path: scrape.json
+      - run: |
+          git config user.name Winyshadow; git config user.email Winyshadow@users.noreply.github.com
+          mkdir -p out && cp scrape.json out/ && git add -f out/scrape.json && git commit -m "scrape result [skip ci]" && git push
