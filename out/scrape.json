@@ -1,0 +1,3988 @@
+{
+ "runs": 32379771,
+ "updated": "29 Dec",
+ "heroes": {
+  "Legion Commander": {
+   "tier": "S",
+   "str": 9.6,
+   "wr": 48.9,
+   "pick": 30.2,
+   "role": "Boss fighter",
+   "skills": [
+    "Overwhelming Odds",
+    "Moment of Courage",
+    "Press The Attack"
+   ],
+   "skillNote": "",
+   "tips": [
+    "Commander's Warhorn lets you skill Gladiators, Unite! at level 1. It summons troopers that can't die.",
+    "Stonehall Gauntlet is her best souvenir, at the start and later too. Skip Rigwarl's Backplate, she wins less with it."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     44.2
+    ],
+    [
+     "Legend – Ancient",
+     53
+    ],
+    [
+     "Divine – Immortal",
+     61.6
+    ]
+   ],
+   "mates": [
+    [
+     "Largo",
+     56,
+     412744
+    ],
+    [
+     "Marci",
+     55.8,
+     473008
+    ],
+    [
+     "Mirana",
+     53.5,
+     512272
+    ]
+   ],
+   "lateRuns": 6544,
+   "late": [
+    [
+     "Daedalus",
+     68.8
+    ],
+    [
+     "Sabatons of Mordiggian",
+     38.4
+    ],
+    [
+     "Ristul's Devotion",
+     35.9
+    ],
+    [
+     "Satanic",
+     32
+    ],
+    [
+     "Assault Cuirass",
+     29.4
+    ],
+    [
+     "Watcher's Gaze",
+     24.7
+    ]
+   ],
+   "lateBest": [
+    [
+     "Spell Prism",
+     9.8
+    ],
+    [
+     "Vindicator's Axe",
+     8.7
+    ],
+    [
+     "Arcanist's Armor",
+     7.9
+    ],
+    [
+     "Watcher's Gaze",
+     6.4
+    ],
+    [
+     "Apex",
+     6.2
+    ],
+    [
+     "Paladin Sword",
+     6.1
+    ]
+   ]
+  },
+  "Largo": {
+   "tier": "A",
+   "str": 5.8,
+   "wr": 48,
+   "pick": 6.8,
+   "role": "Healer and support",
+   "skills": [
+    "Frogstomp",
+    "Croak of Genius",
+    "Catchy Lick"
+   ],
+   "skillNote": "Croak of Genius first is just as good.",
+   "tips": [
+    "Stomping Metronome lets you skill Amphibian Rhapsody at level 1. Every time you hit a song on the beat, you also get a Frogstomp. It got weaker on 5 December, so it's not the best one to start with any more.",
+    "With Frogling Flippers, Frogstomp does more damage the more Strength you have. Of his own souvenirs, this is the best one to start with.",
+    "Circlet of the Omniscience turns 75% of your healing into magic damage to every enemy nearby. Take it if you build for healing, with Island Elixir augments and Guardian Greaves. If you don't heal much, it won't do much."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     42.4
+    ],
+    [
+     "Legend – Ancient",
+     50
+    ],
+    [
+     "Divine – Immortal",
+     58.2
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     56,
+     412744
+    ],
+    [
+     "Timbersaw",
+     54.6,
+     228024
+    ],
+    [
+     "Marci",
+     52.3,
+     129614
+    ]
+   ],
+   "lateRuns": 1663,
+   "late": [
+    [
+     "Aghanim's Scepter",
+     55
+    ],
+    [
+     "Ristul's Devotion",
+     52.1
+    ],
+    [
+     "Guardian Greaves",
+     41.6
+    ],
+    [
+     "Wind Waker",
+     35.6
+    ],
+    [
+     "Kaya and Sange",
+     33.9
+    ],
+    [
+     "Arcanist's Armor",
+     29.7
+    ]
+   ],
+   "lateBest": [
+    [
+     "Arcanist's Armor",
+     9.1
+    ],
+    [
+     "Spell Prism",
+     9
+    ],
+    [
+     "Assault Cuirass",
+     8.1
+    ],
+    [
+     "Timeless Relic",
+     7.1
+    ],
+    [
+     "Trickster Cloak",
+     6
+    ],
+    [
+     "Havoc Hammer",
+     6
+    ]
+   ]
+  },
+  "Marci": {
+   "tier": "A",
+   "str": 5.5,
+   "wr": 47.4,
+   "pick": 6.7,
+   "role": "Melee damage",
+   "skills": [
+    "Bodyguard",
+    "Rebound",
+    "Dispose"
+   ],
+   "skillNote": "",
+   "tips": [
+    "Springstep Boots lets you skill Unleash at level 1, and Rebound ends with a Fury combo.",
+    "Royal Escort Sash turns Bodyguard into an aura that shields everyone around you."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     41.7
+    ],
+    [
+     "Legend – Ancient",
+     50.1
+    ],
+    [
+     "Divine – Immortal",
+     58.6
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     55.8,
+     473008
+    ],
+    [
+     "Largo",
+     52.3,
+     129614
+    ],
+    [
+     "Oracle",
+     50.9,
+     105629
+    ]
+   ],
+   "lateRuns": 2142,
+   "late": [
+    [
+     "Daedalus",
+     86
+    ],
+    [
+     "Aghanim's Scepter",
+     58
+    ],
+    [
+     "Satanic",
+     43.5
+    ],
+    [
+     "Sabatons of Mordiggian",
+     38.2
+    ],
+    [
+     "Treads of Ermacor",
+     22.2
+    ],
+    [
+     "Ristul's Devotion",
+     21.7
+    ]
+   ],
+   "lateBest": [
+    [
+     "Apex",
+     8.8
+    ],
+    [
+     "Arcanist's Armor",
+     6.8
+    ],
+    [
+     "Penta-Edged Sword",
+     6.8
+    ],
+    [
+     "Prince's Knife",
+     5.8
+    ],
+    [
+     "Wind Waker",
+     5.7
+    ],
+    [
+     "Slippers of the Abyss",
+     5.6
+    ]
+   ]
+  },
+  "Oracle": {
+   "tier": "A",
+   "str": 4.1,
+   "wr": 43.9,
+   "pick": 5.5,
+   "role": "",
+   "skills": [],
+   "skillNote": "",
+   "tips": [],
+   "medal": [
+    [
+     "Herald – Archon",
+     38.3
+    ],
+    [
+     "Legend – Ancient",
+     45.8
+    ],
+    [
+     "Divine – Immortal",
+     53.1
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     52.9,
+     277041
+    ],
+    [
+     "Marci",
+     50.9,
+     105629
+    ],
+    [
+     "Windranger",
+     47.8,
+     157013
+    ]
+   ],
+   "lateRuns": 1679,
+   "late": [
+    [
+     "Octarine Core",
+     59.6
+    ],
+    [
+     "Wind Waker",
+     45.4
+    ],
+    [
+     "Guardian Greaves",
+     37.8
+    ],
+    [
+     "Spell Prism",
+     37.2
+    ],
+    [
+     "Aghanim's Scepter",
+     29.4
+    ],
+    [
+     "Trident",
+     23.5
+    ]
+   ],
+   "lateBest": [
+    [
+     "Arcanist's Armor",
+     8.9
+    ],
+    [
+     "Telescope",
+     8.5
+    ],
+    [
+     "Spell Prism",
+     8.5
+    ],
+    [
+     "Trickster Cloak",
+     8.2
+    ],
+    [
+     "Khanda",
+     7.7
+    ],
+    [
+     "Ristul's Devotion",
+     7.6
+    ]
+   ]
+  },
+  "Dark Seer": {
+   "tier": "A",
+   "str": 3.7,
+   "wr": 45.3,
+   "pick": 13.4,
+   "role": "Control support",
+   "skills": [
+    "Ion Shell",
+    "Surge",
+    "Vacuum"
+   ],
+   "skillNote": "Some guides say Vacuum first, but that one wins the least.",
+   "tips": [
+    "His souvenirs let you put Ion Shell on the ground, cleave during Vacuum and get illusions from Wall of Replica.",
+    "Not great on his own. Put Ion Shell on Book of the Dead summons."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     41.2
+    ],
+    [
+     "Legend – Ancient",
+     48
+    ],
+    [
+     "Divine – Immortal",
+     55.7
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     51.3,
+     978245
+    ],
+    [
+     "Largo",
+     50.9,
+     191364
+    ],
+    [
+     "Marci",
+     49.7,
+     201735
+    ]
+   ],
+   "lateRuns": 2361,
+   "late": [
+    [
+     "Aghanim's Scepter",
+     48
+    ],
+    [
+     "Ristul's Devotion",
+     46.4
+    ],
+    [
+     "Octarine Core",
+     38.6
+    ],
+    [
+     "Wind Waker",
+     33.9
+    ],
+    [
+     "Guardian Greaves",
+     25.2
+    ],
+    [
+     "Arcanist's Armor",
+     23.8
+    ]
+   ],
+   "lateBest": [
+    [
+     "Arcanist's Armor",
+     9.9
+    ],
+    [
+     "Spell Prism",
+     9
+    ],
+    [
+     "Timeless Relic",
+     6.1
+    ],
+    [
+     "Force Boots",
+     5.2
+    ],
+    [
+     "Boots of Bearing",
+     5.1
+    ],
+    [
+     "Apex",
+     4.9
+    ]
+   ]
+  },
+  "Timbersaw": {
+   "tier": "A",
+   "str": 3.7,
+   "wr": 44.9,
+   "pick": 17.7,
+   "role": "Frontliner",
+   "skills": [],
+   "skillNote": "",
+   "tips": [
+    "Lifeline Chain gives your allies a barrier and full Reactive Armor.",
+    "Warped Saw lets you skill Chakram at level 1, and you get a second one that curves.",
+    "Take Voodoo Staff if you see it. Timbersaws who have it get to Cogliacci a lot more often."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     40.7
+    ],
+    [
+     "Legend – Ancient",
+     48.2
+    ],
+    [
+     "Divine – Immortal",
+     56.5
+    ]
+   ],
+   "mates": [
+    [
+     "Largo",
+     54.6,
+     228024
+    ],
+    [
+     "Legion Commander",
+     50.1,
+     1163261
+    ],
+    [
+     "Marci",
+     49.7,
+     260510
+    ]
+   ],
+   "lateRuns": 3487,
+   "late": [
+    [
+     "Guardian Greaves",
+     45.6
+    ],
+    [
+     "Kaya and Sange",
+     44.4
+    ],
+    [
+     "Octarine Core",
+     37.7
+    ],
+    [
+     "Aghanim's Scepter",
+     34.2
+    ],
+    [
+     "Wind Waker",
+     32.3
+    ],
+    [
+     "Bloodstone",
+     22
+    ]
+   ],
+   "lateBest": [
+    [
+     "Arcanist's Armor",
+     12.2
+    ],
+    [
+     "Timeless Relic",
+     11.8
+    ],
+    [
+     "Spell Prism",
+     8
+    ],
+    [
+     "Trickster Cloak",
+     7.5
+    ],
+    [
+     "Vermillion Robe",
+     7
+    ],
+    [
+     "Boots of Bearing",
+     6.6
+    ]
+   ]
+  },
+  "Windranger": {
+   "tier": "B",
+   "str": 2.6,
+   "wr": 41.9,
+   "pick": 13.9,
+   "role": "",
+   "skills": [],
+   "skillNote": "",
+   "tips": [],
+   "medal": [
+    [
+     "Herald – Archon",
+     37
+    ],
+    [
+     "Legend – Ancient",
+     44.7
+    ],
+    [
+     "Divine – Immortal",
+     52.9
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     49.5,
+     927406
+    ],
+    [
+     "Marci",
+     48.6,
+     191073
+    ],
+    [
+     "Oracle",
+     47.8,
+     157013
+    ]
+   ],
+   "lateRuns": 3568,
+   "late": [
+    [
+     "Daedalus",
+     83.8
+    ],
+    [
+     "Hydra's Breath",
+     49.4
+    ],
+    [
+     "Satanic",
+     45
+    ],
+    [
+     "Mjollnir",
+     33.4
+    ],
+    [
+     "Treads of Ermacor",
+     30.5
+    ],
+    [
+     "Ballista",
+     29.1
+    ]
+   ],
+   "lateBest": [
+    [
+     "Ballista",
+     11.4
+    ],
+    [
+     "Apex",
+     8.5
+    ],
+    [
+     "Vindicator's Axe",
+     8.2
+    ],
+    [
+     "Treads of Ermacor",
+     8.2
+    ],
+    [
+     "Watcher's Gaze",
+     8.2
+    ],
+    [
+     "Trident",
+     8
+    ]
+   ]
+  },
+  "Keeper of the Light": {
+   "tier": "B",
+   "str": 2.3,
+   "wr": 41.8,
+   "pick": 6,
+   "role": "",
+   "skills": [],
+   "skillNote": "",
+   "tips": [],
+   "medal": [
+    [
+     "Herald – Archon",
+     36
+    ],
+    [
+     "Legend – Ancient",
+     43.8
+    ],
+    [
+     "Divine – Immortal",
+     51.4
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     50.3,
+     291061
+    ],
+    [
+     "Marci",
+     49.3,
+     109396
+    ],
+    [
+     "Kez",
+     46.7,
+     143477
+    ]
+   ],
+   "lateRuns": 1840,
+   "late": [
+    [
+     "Octarine Core",
+     53.5
+    ],
+    [
+     "Wind Waker",
+     44.6
+    ],
+    [
+     "Boots of Bearing",
+     36.8
+    ],
+    [
+     "Aghanim's Scepter",
+     36.8
+    ],
+    [
+     "Ristul's Devotion",
+     33.2
+    ],
+    [
+     "Spell Prism",
+     29.5
+    ]
+   ],
+   "lateBest": [
+    [
+     "Timeless Relic",
+     9.7
+    ],
+    [
+     "Arcanist's Armor",
+     9.1
+    ],
+    [
+     "Spell Prism",
+     6.8
+    ],
+    [
+     "Ristul's Devotion",
+     6.7
+    ],
+    [
+     "Arcane Blink",
+     5.9
+    ],
+    [
+     "Apex",
+     5.8
+    ]
+   ]
+  },
+  "Venomancer": {
+   "tier": "B",
+   "str": 2,
+   "wr": 44.4,
+   "pick": 11.2,
+   "role": "Damage over time",
+   "skills": [],
+   "skillNote": "",
+   "tips": [
+    "Nesting Urn turns Plague Wards that are close together into one big ward.",
+    "With Serpent Locket, allies under Snakekiss burst Poison Sting when they attack, so pick him with heroes that attack fast.",
+    "Careful with Noxious Plague on big groups. Players say it can crash the game for everyone."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     40
+    ],
+    [
+     "Legend – Ancient",
+     46.9
+    ],
+    [
+     "Divine – Immortal",
+     55.3
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     50.9,
+     891292
+    ],
+    [
+     "Marci",
+     49.1,
+     201987
+    ],
+    [
+     "Timbersaw",
+     48.4,
+     527157
+    ]
+   ],
+   "lateRuns": 2497,
+   "late": [
+    [
+     "Octarine Core",
+     46.9
+    ],
+    [
+     "Aghanim's Scepter",
+     41.2
+    ],
+    [
+     "Wind Waker",
+     33.7
+    ],
+    [
+     "Trident",
+     31.7
+    ],
+    [
+     "Boots of Bearing",
+     28
+    ],
+    [
+     "Guardian Greaves",
+     22.9
+    ]
+   ],
+   "lateBest": [
+    [
+     "Trident",
+     9.7
+    ],
+    [
+     "Trickster Cloak",
+     8.9
+    ],
+    [
+     "Prince's Knife",
+     8.8
+    ],
+    [
+     "Spell Prism",
+     7.7
+    ],
+    [
+     "Arcanist's Armor",
+     7.5
+    ],
+    [
+     "Hydra's Breath",
+     7.3
+    ]
+   ]
+  },
+  "Arc Warden": {
+   "tier": "B",
+   "str": 1.5,
+   "wr": 41.3,
+   "pick": 6.5,
+   "role": "",
+   "skills": [],
+   "skillNote": "",
+   "tips": [],
+   "medal": [
+    [
+     "Herald – Archon",
+     35.9
+    ],
+    [
+     "Legend – Ancient",
+     43.2
+    ],
+    [
+     "Divine – Immortal",
+     50.2
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     51.6,
+     327526
+    ],
+    [
+     "Marci",
+     47.7,
+     103102
+    ],
+    [
+     "Largo",
+     44.7,
+     114072
+    ]
+   ],
+   "lateRuns": 1808,
+   "late": [
+    [
+     "Daedalus",
+     77.7
+    ],
+    [
+     "Hydra's Breath",
+     48.3
+    ],
+    [
+     "Satanic",
+     42.9
+    ],
+    [
+     "Mjollnir",
+     38.2
+    ],
+    [
+     "Trident",
+     33.1
+    ],
+    [
+     "Ballista",
+     26.8
+    ]
+   ],
+   "lateBest": [
+    [
+     "Ballista",
+     8.6
+    ],
+    [
+     "Trident",
+     8
+    ],
+    [
+     "Satanic",
+     7.6
+    ],
+    [
+     "Watcher's Gaze",
+     6.8
+    ],
+    [
+     "Wind Waker",
+     6.2
+    ],
+    [
+     "Paladin Sword",
+     5.5
+    ]
+   ]
+  },
+  "Dawnbreaker": {
+   "tier": "B",
+   "str": 1.4,
+   "wr": 39,
+   "pick": 9.2,
+   "role": "",
+   "skills": [],
+   "skillNote": "",
+   "tips": [],
+   "medal": [
+    [
+     "Herald – Archon",
+     34.6
+    ],
+    [
+     "Legend – Ancient",
+     41.2
+    ],
+    [
+     "Divine – Immortal",
+     49
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     48.7,
+     324294
+    ],
+    [
+     "Marci",
+     46.1,
+     134248
+    ],
+    [
+     "Oracle",
+     45.6,
+     127558
+    ]
+   ],
+   "lateRuns": 2406,
+   "late": [
+    [
+     "Daedalus",
+     61.4
+    ],
+    [
+     "Ristul's Devotion",
+     38.7
+    ],
+    [
+     "Sabatons of Mordiggian",
+     38.3
+    ],
+    [
+     "Assault Cuirass",
+     25.8
+    ],
+    [
+     "Watcher's Gaze",
+     25.8
+    ],
+    [
+     "Satanic",
+     25.5
+    ]
+   ],
+   "lateBest": [
+    [
+     "Watcher's Gaze",
+     9.3
+    ],
+    [
+     "Satanic",
+     8.2
+    ],
+    [
+     "Vindicator's Axe",
+     7.8
+    ],
+    [
+     "Apex",
+     7.2
+    ],
+    [
+     "Arcanist's Armor",
+     7.2
+    ],
+    [
+     "Spell Prism",
+     6.9
+    ]
+   ]
+  },
+  "Axe": {
+   "tier": "B",
+   "str": 1.2,
+   "wr": 41.6,
+   "pick": 19,
+   "role": "Frontliner",
+   "skills": [
+    "Counter Helix",
+    "Battle Hunger",
+    "Berserker's Call"
+   ],
+   "skillNote": "",
+   "tips": [
+    "Raging Rotor lets you cast Counter Helix yourself, with no cooldown. Do it five times in two seconds and he goes flying and spinning.",
+    "Don't start with Rigwarl's Backplate. It looks made for him, but he wins less with it.",
+    "Bloody Banner makes Berserker's Call last 7 seconds, and taunted enemies trigger Counter Helix twice as fast."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     37.7
+    ],
+    [
+     "Legend – Ancient",
+     44.4
+    ],
+    [
+     "Divine – Immortal",
+     52.8
+    ]
+   ],
+   "mates": [
+    [
+     "Largo",
+     48.3,
+     269501
+    ],
+    [
+     "Legion Commander",
+     47.9,
+     1116889
+    ],
+    [
+     "Marci",
+     45.7,
+     289315
+    ]
+   ],
+   "lateRuns": 3702,
+   "late": [
+    [
+     "Aghanim's Scepter",
+     52.5
+    ],
+    [
+     "Ristul's Devotion",
+     46.5
+    ],
+    [
+     "Sabatons of Mordiggian",
+     34.1
+    ],
+    [
+     "Assault Cuirass",
+     25
+    ],
+    [
+     "Arcanist's Armor",
+     24.7
+    ],
+    [
+     "Treads of Ermacor",
+     23
+    ]
+   ],
+   "lateBest": [
+    [
+     "Timeless Relic",
+     11.7
+    ],
+    [
+     "Arcanist's Armor",
+     11.4
+    ],
+    [
+     "Wind Waker",
+     8.7
+    ],
+    [
+     "Penta-Edged Sword",
+     7.1
+    ],
+    [
+     "Spell Prism",
+     6.8
+    ],
+    [
+     "Apex",
+     6.4
+    ]
+   ]
+  },
+  "Mirana": {
+   "tier": "B",
+   "str": 1.2,
+   "wr": 44.2,
+   "pick": 6.9,
+   "role": "Ranged damage",
+   "skills": [
+    "Starstorm",
+    "Sacred Arrow",
+    "Leap"
+   ],
+   "skillNote": "",
+   "tips": [
+    "Starcaller's Sight turns Starstorm into a meteor shower you channel on an area.",
+    "With Moonstrider Saddle you can't be hurt during Leap, and allies where you land get its bonuses too."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     39.6
+    ],
+    [
+     "Legend – Ancient",
+     45.9
+    ],
+    [
+     "Divine – Immortal",
+     53.8
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     53.5,
+     512272
+    ],
+    [
+     "Marci",
+     49.5,
+     141911
+    ],
+    [
+     "Largo",
+     48.1,
+     142690
+    ]
+   ],
+   "lateRuns": 1976,
+   "late": [
+    [
+     "Daedalus",
+     69
+    ],
+    [
+     "Hydra's Breath",
+     43.8
+    ],
+    [
+     "Treads of Ermacor",
+     35.2
+    ],
+    [
+     "Satanic",
+     32.9
+    ],
+    [
+     "Mjollnir",
+     29.8
+    ],
+    [
+     "Trident",
+     25.5
+    ]
+   ],
+   "lateBest": [
+    [
+     "Vindicator's Axe",
+     7.3
+    ],
+    [
+     "Ballista",
+     6.9
+    ],
+    [
+     "Moon Shard",
+     6.8
+    ],
+    [
+     "Apex",
+     6.5
+    ],
+    [
+     "Paladin Sword",
+     6.5
+    ],
+    [
+     "Ristul's Devotion",
+     6.3
+    ]
+   ]
+  },
+  "Hoodwink": {
+   "tier": "B",
+   "str": 1,
+   "wr": 43.8,
+   "pick": 17.5,
+   "role": "Boss damage",
+   "skills": [],
+   "skillNote": "",
+   "tips": [
+    "Squirrel Scope lets you skill Sharpshooter at level 1. Killing a captain refreshes it, and you get more and more spell amp.",
+    "With Conifer Caltrops, running with Scurry plants trees that fire Acorn Shots."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     39.5
+    ],
+    [
+     "Legend – Ancient",
+     46.5
+    ],
+    [
+     "Divine – Immortal",
+     55.1
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     51.4,
+     1534535
+    ],
+    [
+     "Largo",
+     50.7,
+     312612
+    ],
+    [
+     "Marci",
+     49.1,
+     272842
+    ]
+   ],
+   "lateRuns": 3020,
+   "late": [
+    [
+     "Daedalus",
+     77.1
+    ],
+    [
+     "Hydra's Breath",
+     49.4
+    ],
+    [
+     "Mjollnir",
+     42.5
+    ],
+    [
+     "Treads of Ermacor",
+     39.2
+    ],
+    [
+     "Watcher's Gaze",
+     30.5
+    ],
+    [
+     "Ballista",
+     23.4
+    ]
+   ],
+   "lateBest": [
+    [
+     "Swift Blink",
+     8.6
+    ],
+    [
+     "Watcher's Gaze",
+     8.5
+    ],
+    [
+     "Ballista",
+     8.5
+    ],
+    [
+     "Treads of Ermacor",
+     7
+    ],
+    [
+     "Apex",
+     6.5
+    ],
+    [
+     "Timeless Relic",
+     5.8
+    ]
+   ]
+  },
+  "Mars": {
+   "tier": "B",
+   "str": 0.9,
+   "wr": 38.1,
+   "pick": 13.1,
+   "role": "",
+   "skills": [],
+   "skillNote": "",
+   "tips": [],
+   "medal": [
+    [
+     "Herald – Archon",
+     33.5
+    ],
+    [
+     "Legend – Ancient",
+     40.1
+    ],
+    [
+     "Divine – Immortal",
+     48.2
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     45.8,
+     555438
+    ],
+    [
+     "Marci",
+     45.6,
+     179329
+    ],
+    [
+     "Oracle",
+     44.5,
+     141757
+    ]
+   ],
+   "lateRuns": 2844,
+   "late": [
+    [
+     "Aghanim's Scepter",
+     62.8
+    ],
+    [
+     "Ristul's Devotion",
+     58.9
+    ],
+    [
+     "Sabatons of Mordiggian",
+     32.9
+    ],
+    [
+     "Spell Prism",
+     28.4
+    ],
+    [
+     "Arcanist's Armor",
+     26.5
+    ],
+    [
+     "Wind Waker",
+     26
+    ]
+   ],
+   "lateBest": [
+    [
+     "Overwhelming Blink",
+     9.5
+    ],
+    [
+     "Arcanist's Armor",
+     9.4
+    ],
+    [
+     "Apex",
+     8.8
+    ],
+    [
+     "Octarine Core",
+     7.7
+    ],
+    [
+     "Spell Prism",
+     7.6
+    ],
+    [
+     "Minotaur Horn",
+     5.9
+    ]
+   ]
+  },
+  "Kunkka": {
+   "tier": "B",
+   "str": 0.6,
+   "wr": 42.5,
+   "pick": 22.4,
+   "role": "Waveclear caster",
+   "skills": [
+    "Torrent",
+    "Tidebringer",
+    "X Marks the Spot"
+   ],
+   "skillNote": "Most people max Tidebringer first, but Torrent first wins more. It goes really well with Tiny Boat.",
+   "tips": [
+    "With Tiny Boat, every Torrent sends out a small Ghostship. Since 5 December you can also skill Ghostship at level 1 with it.",
+    "Captain's Wheel lets you skill Ghostship at level 1 too, and Torrents go off where it crashes.",
+    "Claddish Cutlass gives Tidebringer charges."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     38.4
+    ],
+    [
+     "Legend – Ancient",
+     45.7
+    ],
+    [
+     "Divine – Immortal",
+     54.2
+    ]
+   ],
+   "mates": [
+    [
+     "Largo",
+     50,
+     314780
+    ],
+    [
+     "Legion Commander",
+     49.2,
+     1694043
+    ],
+    [
+     "Marci",
+     47.7,
+     321399
+    ]
+   ],
+   "lateRuns": 4039,
+   "late": [
+    [
+     "Aghanim's Scepter",
+     50.2
+    ],
+    [
+     "Daedalus",
+     47.7
+    ],
+    [
+     "Ristul's Devotion",
+     37.8
+    ],
+    [
+     "Octarine Core",
+     34.3
+    ],
+    [
+     "Sabatons of Mordiggian",
+     33.5
+    ],
+    [
+     "Assault Cuirass",
+     19
+    ]
+   ],
+   "lateBest": [
+    [
+     "Spell Prism",
+     10.2
+    ],
+    [
+     "Timeless Relic",
+     7.7
+    ],
+    [
+     "Eye of Skadi",
+     7.3
+    ],
+    [
+     "Minotaur Horn",
+     6.8
+    ],
+    [
+     "Vermillion Robe",
+     6.7
+    ],
+    [
+     "Apex",
+     6.7
+    ]
+   ]
+  },
+  "Void Spirit": {
+   "tier": "B",
+   "str": 0.6,
+   "wr": 43.2,
+   "pick": 9.2,
+   "role": "Melee damage",
+   "skills": [
+    "Aether Remnant",
+    "Resonant Pulse",
+    "Dissimilate"
+   ],
+   "skillNote": "",
+   "tips": [
+    "Dimensional Blade lets you skill Astral Step at level 1, and your next attack cleaves far in front of you.",
+    "With Aether Echoes, every teleport leaves Aether Remnants on both ends."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     38.4
+    ],
+    [
+     "Legend – Ancient",
+     45.3
+    ],
+    [
+     "Divine – Immortal",
+     53.4
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     50.6,
+     628999
+    ],
+    [
+     "Largo",
+     49.8,
+     169054
+    ],
+    [
+     "Marci",
+     48.6,
+     156959
+    ]
+   ],
+   "lateRuns": 2609,
+   "late": [
+    [
+     "Daedalus",
+     64.7
+    ],
+    [
+     "Trident",
+     62.3
+    ],
+    [
+     "Aghanim's Scepter",
+     40.1
+    ],
+    [
+     "Treads of Ermacor",
+     35.7
+    ],
+    [
+     "Octarine Core",
+     31.4
+    ],
+    [
+     "Satanic",
+     23.7
+    ]
+   ],
+   "lateBest": [
+    [
+     "Apex",
+     10.9
+    ],
+    [
+     "Satanic",
+     9.2
+    ],
+    [
+     "Treads of Ermacor",
+     8.7
+    ],
+    [
+     "Trident",
+     8
+    ],
+    [
+     "Moon Shard",
+     7.9
+    ],
+    [
+     "Vindicator's Axe",
+     7.4
+    ]
+   ]
+  },
+  "Techies": {
+   "tier": "B",
+   "str": 0.2,
+   "wr": 41.7,
+   "pick": 5.9,
+   "role": "AoE damage",
+   "skills": [],
+   "skillNote": "",
+   "tips": [
+    "Spare Coil makes Reactive Tazer keep shocking everything nearby. You can also drop it on the ground as a Tesla Coil.",
+    "With Cluster Charge, each Sticky Bomb splits into two more.",
+    "Detonate M.A.D. before you leave a stage. Players say you can lose it for the rest of the run if you don't."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     37
+    ],
+    [
+     "Legend – Ancient",
+     43.6
+    ],
+    [
+     "Divine – Immortal",
+     51
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     50.1,
+     389148
+    ],
+    [
+     "Marci",
+     47.3,
+     129132
+    ],
+    [
+     "Largo",
+     46,
+     114958
+    ]
+   ],
+   "lateRuns": 1931,
+   "late": [
+    [
+     "Octarine Core",
+     60.4
+    ],
+    [
+     "Wind Waker",
+     38.4
+    ],
+    [
+     "Trident",
+     37.3
+    ],
+    [
+     "Spell Prism",
+     35.4
+    ],
+    [
+     "Aghanim's Scepter",
+     29.6
+    ],
+    [
+     "Guardian Greaves",
+     29.6
+    ]
+   ],
+   "lateBest": [
+    [
+     "Trickster Cloak",
+     12.3
+    ],
+    [
+     "Arcanist's Armor",
+     11.2
+    ],
+    [
+     "Telescope",
+     10.9
+    ],
+    [
+     "Spell Prism",
+     8.3
+    ],
+    [
+     "Timeless Relic",
+     8.3
+    ],
+    [
+     "Wind Waker",
+     7.4
+    ]
+   ]
+  },
+  "Kez": {
+   "tier": "B",
+   "str": 0.1,
+   "wr": 44,
+   "pick": 8.1,
+   "role": "Melee damage",
+   "skills": [
+    "Echo Slash",
+    "Kazurai Katana",
+    "Grappling Claw"
+   ],
+   "skillNote": "",
+   "tips": [
+    "Shadowhawk's Charm lets you skill Raven's Veil at level 1, and your allies get it too. Popping its marks lowers your cooldowns.",
+    "With Resonant Uchigatana, Echo Slash also hits behind you."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     38.7
+    ],
+    [
+     "Legend – Ancient",
+     46.1
+    ],
+    [
+     "Divine – Immortal",
+     53.9
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     53,
+     606823
+    ],
+    [
+     "Largo",
+     49,
+     176491
+    ],
+    [
+     "Marci",
+     48.7,
+     141532
+    ]
+   ],
+   "lateRuns": 3053,
+   "late": [
+    [
+     "Daedalus",
+     86.9
+    ],
+    [
+     "Satanic",
+     49.1
+    ],
+    [
+     "Trident",
+     36.8
+    ],
+    [
+     "Watcher's Gaze",
+     35.3
+    ],
+    [
+     "Treads of Ermacor",
+     29.4
+    ],
+    [
+     "Moon Shard",
+     24.1
+    ]
+   ],
+   "lateBest": [
+    [
+     "Apex",
+     8.5
+    ],
+    [
+     "Vindicator's Axe",
+     7.9
+    ],
+    [
+     "Watcher's Gaze",
+     7.2
+    ],
+    [
+     "Penta-Edged Sword",
+     6.7
+    ],
+    [
+     "Trident",
+     6.7
+    ],
+    [
+     "Swift Blink",
+     6.6
+    ]
+   ]
+  },
+  "Sniper": {
+   "tier": "B",
+   "str": -0.9,
+   "wr": 42.3,
+   "pick": 33.1,
+   "role": "Late game damage",
+   "skills": [
+    "Shrapnel",
+    "Take Aim",
+    "Headshot"
+   ],
+   "skillNote": "",
+   "tips": [
+    "Training Scope lets you skill Assassinate at level 1, and it hits everything in a cone behind the target. Every captain you kill with it gives you agility and damage for the rest of the run.",
+    "The fastest Cogliacci kills are almost all Snipers with Training Scope. Without it he does a lot less.",
+    "Really weak early on, so you need teammates who can clear the first arenas."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     38.5
+    ],
+    [
+     "Legend – Ancient",
+     45.1
+    ],
+    [
+     "Divine – Immortal",
+     53.9
+    ]
+   ],
+   "mates": [
+    [
+     "Largo",
+     48.8,
+     623993
+    ],
+    [
+     "Legion Commander",
+     48.7,
+     3328268
+    ],
+    [
+     "Dark Seer",
+     46.7,
+     1321713
+    ]
+   ],
+   "lateRuns": 5561,
+   "late": [
+    [
+     "Daedalus",
+     75.9
+    ],
+    [
+     "Hydra's Breath",
+     57.9
+    ],
+    [
+     "Moon Shard",
+     36.5
+    ],
+    [
+     "Satanic",
+     35.2
+    ],
+    [
+     "Mjollnir",
+     32.8
+    ],
+    [
+     "Treads of Ermacor",
+     29.6
+    ]
+   ],
+   "lateBest": [
+    [
+     "Ballista",
+     12.6
+    ],
+    [
+     "Vindicator's Axe",
+     11.5
+    ],
+    [
+     "Swift Blink",
+     9.8
+    ],
+    [
+     "Khanda",
+     9
+    ],
+    [
+     "Apex",
+     8.6
+    ],
+    [
+     "Treads of Ermacor",
+     8.4
+    ]
+   ]
+  },
+  "Dazzle": {
+   "tier": "B",
+   "str": -0.9,
+   "wr": 38.4,
+   "pick": 7,
+   "role": "",
+   "skills": [],
+   "skillNote": "",
+   "tips": [],
+   "medal": [
+    [
+     "Herald – Archon",
+     33
+    ],
+    [
+     "Legend – Ancient",
+     40.4
+    ],
+    [
+     "Divine – Immortal",
+     48.3
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     48,
+     375110
+    ],
+    [
+     "Marci",
+     46.5,
+     127576
+    ],
+    [
+     "Kez",
+     42.8,
+     163709
+    ]
+   ],
+   "lateRuns": 1939,
+   "late": [
+    [
+     "Octarine Core",
+     57.5
+    ],
+    [
+     "Aghanim's Scepter",
+     52.3
+    ],
+    [
+     "Wind Waker",
+     39.9
+    ],
+    [
+     "Spell Prism",
+     35.2
+    ],
+    [
+     "Guardian Greaves",
+     33.8
+    ],
+    [
+     "Trident",
+     26.3
+    ]
+   ],
+   "lateBest": [
+    [
+     "Moon Shard",
+     8.7
+    ],
+    [
+     "Trident",
+     8.6
+    ],
+    [
+     "Spell Prism",
+     8
+    ],
+    [
+     "Arcanist's Armor",
+     7.8
+    ],
+    [
+     "Ristul's Devotion",
+     7.3
+    ],
+    [
+     "Watcher's Gaze",
+     7.1
+    ]
+   ]
+  },
+  "Gyrocopter": {
+   "tier": "C",
+   "str": -1.1,
+   "wr": 42.7,
+   "pick": 26.1,
+   "role": "Waveclear and sustained damage",
+   "skills": [],
+   "skillNote": "",
+   "tips": [
+    "Wingman's Badge lets you skill Call Down at level 1, and you get wingmen that fire Rocket Barrage.",
+    "Rocket Rig turns Rocket Barrage into a turret that can't be killed.",
+    "With Napalm Array, your Flak Cannon shots leave trails of fire."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     38.7
+    ],
+    [
+     "Legend – Ancient",
+     45.3
+    ],
+    [
+     "Divine – Immortal",
+     53.7
+    ]
+   ],
+   "mates": [
+    [
+     "Largo",
+     50.3,
+     462692
+    ],
+    [
+     "Legion Commander",
+     49.9,
+     2521557
+    ],
+    [
+     "Marci",
+     46.8,
+     366442
+    ]
+   ],
+   "lateRuns": 3592,
+   "late": [
+    [
+     "Daedalus",
+     59.5
+    ],
+    [
+     "Satanic",
+     40.2
+    ],
+    [
+     "Hydra's Breath",
+     37.5
+    ],
+    [
+     "Aghanim's Scepter",
+     27.9
+    ],
+    [
+     "Treads of Ermacor",
+     24.7
+    ],
+    [
+     "Mjollnir",
+     21.2
+    ]
+   ],
+   "lateBest": [
+    [
+     "Spell Prism",
+     11.8
+    ],
+    [
+     "Watcher's Gaze",
+     9.7
+    ],
+    [
+     "Ballista",
+     9.4
+    ],
+    [
+     "Paladin Sword",
+     8.6
+    ],
+    [
+     "Shiva's Guard",
+     8.6
+    ],
+    [
+     "Timeless Relic",
+     8.4
+    ]
+   ]
+  },
+  "Troll Warlord": {
+   "tier": "C",
+   "str": -1.6,
+   "wr": 40.3,
+   "pick": 16.7,
+   "role": "Melee damage",
+   "skills": [
+    "Whirling Axes (Ranged)",
+    "Fervor",
+    "Berserker's Rage"
+   ],
+   "skillNote": "",
+   "tips": [
+    "Hypnotic Salts lets you skill Battle Trance at level 1, and it lasts longer with every kill.",
+    "With Berserker's Kit, ranged Whirling Axes always Maim and melee ones always Ensnare."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     36.1
+    ],
+    [
+     "Legend – Ancient",
+     43
+    ],
+    [
+     "Divine – Immortal",
+     51.4
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     48,
+     1365786
+    ],
+    [
+     "Largo",
+     46.6,
+     306131
+    ],
+    [
+     "Oracle",
+     46.1,
+     182883
+    ]
+   ],
+   "lateRuns": 3195,
+   "late": [
+    [
+     "Daedalus",
+     80.7
+    ],
+    [
+     "Satanic",
+     51.8
+    ],
+    [
+     "Watcher's Gaze",
+     31.5
+    ],
+    [
+     "Treads of Ermacor",
+     25.7
+    ],
+    [
+     "Sange and Yasha",
+     22.5
+    ],
+    [
+     "Sabatons of Mordiggian",
+     21.2
+    ]
+   ],
+   "lateBest": [
+    [
+     "Apex",
+     11.4
+    ],
+    [
+     "Penta-Edged Sword",
+     10.5
+    ],
+    [
+     "Watcher's Gaze",
+     9.9
+    ],
+    [
+     "Vindicator's Axe",
+     8.5
+    ],
+    [
+     "Swift Blink",
+     7.3
+    ],
+    [
+     "Slippers of the Abyss",
+     6.3
+    ]
+   ]
+  },
+  "Ursa": {
+   "tier": "C",
+   "str": -1.6,
+   "wr": 37,
+   "pick": 9.2,
+   "role": "",
+   "skills": [],
+   "skillNote": "",
+   "tips": [],
+   "medal": [
+    [
+     "Herald – Archon",
+     32.5
+    ],
+    [
+     "Legend – Ancient",
+     39.1
+    ],
+    [
+     "Divine – Immortal",
+     46.3
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     44.9,
+     430957
+    ],
+    [
+     "Oracle",
+     43.6,
+     134332
+    ],
+    [
+     "Marci",
+     42.9,
+     113578
+    ]
+   ],
+   "lateRuns": 2332,
+   "late": [
+    [
+     "Daedalus",
+     70.5
+    ],
+    [
+     "Satanic",
+     46.5
+    ],
+    [
+     "Battle Fury",
+     26.5
+    ],
+    [
+     "Watcher's Gaze",
+     24.6
+    ],
+    [
+     "Treads of Ermacor",
+     23.3
+    ],
+    [
+     "Aghanim's Scepter",
+     23.1
+    ]
+   ],
+   "lateBest": [
+    [
+     "Watcher's Gaze",
+     8.5
+    ],
+    [
+     "Wind Waker",
+     8
+    ],
+    [
+     "Vindicator's Axe",
+     7.8
+    ],
+    [
+     "Harpoon",
+     7.6
+    ],
+    [
+     "Mjollnir",
+     6.6
+    ],
+    [
+     "Sabatons of Mordiggian",
+     6.4
+    ]
+   ]
+  },
+  "Lina": {
+   "tier": "C",
+   "str": -2.1,
+   "wr": 41.3,
+   "pick": 27.3,
+   "role": "Boss damage",
+   "skills": [],
+   "skillNote": "",
+   "tips": [
+    "Splintered Bolt lets you skill Laguna Blade at level 1. It also shoots extra bolts at the enemies with the most health.",
+    "Dragon Wings gives Dragon Slave 100 more range, and you can ride it. Nothing can hurt you while you do."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     37.7
+    ],
+    [
+     "Legend – Ancient",
+     44.5
+    ],
+    [
+     "Divine – Immortal",
+     52.9
+    ]
+   ],
+   "mates": [
+    [
+     "Largo",
+     48.8,
+     462413
+    ],
+    [
+     "Legion Commander",
+     47.2,
+     2650668
+    ],
+    [
+     "Dark Seer",
+     45.2,
+     1128372
+    ]
+   ],
+   "lateRuns": 4215,
+   "late": [
+    [
+     "Daedalus",
+     50.4
+    ],
+    [
+     "Hydra's Breath",
+     36.1
+    ],
+    [
+     "Satanic",
+     27.6
+    ],
+    [
+     "Mjollnir",
+     26.4
+    ],
+    [
+     "Octarine Core",
+     23.5
+    ],
+    [
+     "Aghanim's Scepter",
+     23.3
+    ]
+   ],
+   "lateBest": [
+    [
+     "Spell Prism",
+     11.2
+    ],
+    [
+     "Timeless Relic",
+     9.3
+    ],
+    [
+     "Ballista",
+     9.1
+    ],
+    [
+     "Wand of the Brine",
+     9
+    ],
+    [
+     "Telescope",
+     8.9
+    ],
+    [
+     "Treads of Ermacor",
+     8.6
+    ]
+   ]
+  },
+  "Snapfire": {
+   "tier": "C",
+   "str": -2.2,
+   "wr": 41.6,
+   "pick": 13.7,
+   "role": "AoE damage",
+   "skills": [
+    "Lil' Shredder",
+    "Scatterblast",
+    "Firesnap Cookie"
+   ],
+   "skillNote": "",
+   "tips": [
+    "With Spread Shooter, Lil' Shredder hits two more enemies.",
+    "Autocannon lets you skill Mortimer Kisses at level 1, and it shoots Scatterblast at anything that gets close."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     36.2
+    ],
+    [
+     "Legend – Ancient",
+     44.1
+    ],
+    [
+     "Divine – Immortal",
+     52.9
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     48.7,
+     1318730
+    ],
+    [
+     "Marci",
+     47.6,
+     275883
+    ],
+    [
+     "Largo",
+     47.6,
+     248406
+    ]
+   ],
+   "lateRuns": 4695,
+   "late": [
+    [
+     "Daedalus",
+     83.7
+    ],
+    [
+     "Satanic",
+     42.3
+    ],
+    [
+     "Hydra's Breath",
+     41.4
+    ],
+    [
+     "Watcher's Gaze",
+     37.2
+    ],
+    [
+     "Ballista",
+     35.5
+    ],
+    [
+     "Treads of Ermacor",
+     28.1
+    ]
+   ],
+   "lateBest": [
+    [
+     "Ballista",
+     9.5
+    ],
+    [
+     "Watcher's Gaze",
+     8.5
+    ],
+    [
+     "Vindicator's Axe",
+     7.7
+    ],
+    [
+     "Sange and Yasha",
+     7.6
+    ],
+    [
+     "Apex",
+     7.3
+    ],
+    [
+     "Yasha and Kaya",
+     7
+    ]
+   ]
+  },
+  "Muerta": {
+   "tier": "C",
+   "str": -2.3,
+   "wr": 41.3,
+   "pick": 15.9,
+   "role": "Ranged damage",
+   "skills": [
+    "Gunslinger",
+    "Dead Shot",
+    "The Calling"
+   ],
+   "skillNote": "",
+   "tips": [
+    "Veilwalker's Shroud lets you skill Pierce the Veil at level 1, and it lasts longer with every kill.",
+    "With Deadeye Flintlocks, every Gunslinger hit fires off a Dead Shot at half damage."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     37
+    ],
+    [
+     "Legend – Ancient",
+     43.4
+    ],
+    [
+     "Divine – Immortal",
+     51.9
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     48.8,
+     1430897
+    ],
+    [
+     "Largo",
+     48.6,
+     362007
+    ],
+    [
+     "Dark Seer",
+     47.3,
+     604272
+    ]
+   ],
+   "lateRuns": 2968,
+   "late": [
+    [
+     "Daedalus",
+     87.3
+    ],
+    [
+     "Hydra's Breath",
+     57.5
+    ],
+    [
+     "Mjollnir",
+     50.7
+    ],
+    [
+     "Ballista",
+     36.2
+    ],
+    [
+     "Treads of Ermacor",
+     27.5
+    ],
+    [
+     "Slippers of the Abyss",
+     25.2
+    ]
+   ],
+   "lateBest": [
+    [
+     "Ballista",
+     10.5
+    ],
+    [
+     "Paladin Sword",
+     8.6
+    ],
+    [
+     "Vindicator's Axe",
+     8.5
+    ],
+    [
+     "Parasma",
+     8.3
+    ],
+    [
+     "Wand of the Brine",
+     7.9
+    ],
+    [
+     "Slippers of the Abyss",
+     7.5
+    ]
+   ]
+  },
+  "Bex & Bogg": {
+   "tier": "C",
+   "str": -2.6,
+   "wr": 35.9,
+   "pick": 12,
+   "role": "",
+   "skills": [],
+   "skillNote": "",
+   "tips": [],
+   "medal": [
+    [
+     "Herald – Archon",
+     33
+    ],
+    [
+     "Legend – Ancient",
+     37.4
+    ],
+    [
+     "Divine – Immortal",
+     43.5
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     43.7,
+     656178
+    ],
+    [
+     "Marci",
+     42.4,
+     163363
+    ],
+    [
+     "Kez",
+     40.5,
+     203498
+    ]
+   ],
+   "lateRuns": 2325,
+   "late": [
+    [
+     "Octarine Core",
+     42.8
+    ],
+    [
+     "Aghanim's Scepter",
+     41
+    ],
+    [
+     "Wind Waker",
+     35.3
+    ],
+    [
+     "Ristul's Devotion",
+     32.6
+    ],
+    [
+     "Boots of Bearing",
+     25.7
+    ],
+    [
+     "Trident",
+     22.7
+    ]
+   ],
+   "lateBest": [
+    [
+     "Arcanist's Armor",
+     10.9
+    ],
+    [
+     "Wand of the Brine",
+     9.9
+    ],
+    [
+     "Vermillion Robe",
+     8.7
+    ],
+    [
+     "Trickster Cloak",
+     8.2
+    ],
+    [
+     "Assault Cuirass",
+     8
+    ],
+    [
+     "Wind Waker",
+     7.9
+    ]
+   ]
+  },
+  "Crystal Maiden": {
+   "tier": "C",
+   "str": -2.7,
+   "wr": 40.5,
+   "pick": 14,
+   "role": "Waveclear caster",
+   "skills": [],
+   "skillNote": "",
+   "tips": [
+    "Frosty Locket makes Crystal Nova global, and allies inside it get a shield.",
+    "Arctic Coat lets you skill Freezing Field at level 1 and steer it around.",
+    "Gorgon's Gem turns her mana into a shield, and her spells refill it."
+   ],
+   "medal": [
+    [
+     "Herald – Archon",
+     36.6
+    ],
+    [
+     "Legend – Ancient",
+     43.1
+    ],
+    [
+     "Divine – Immortal",
+     50.7
+    ]
+   ],
+   "mates": [
+    [
+     "Largo",
+     47.3,
+     210154
+    ],
+    [
+     "Legion Commander",
+     46.1,
+     1170011
+    ],
+    [
+     "Marci",
+     45.1,
+     228280
+    ]
+   ],
+   "lateRuns": 2626,
+   "late": [
+    [
+     "Aghanim's Scepter",
+     62.8
+    ],
+    [
+     "Octarine Core",
+     49.6
+    ],
+    [
+     "Wind Waker",
+     39.7
+    ],
+    [
+     "Boots of Bearing",
+     38.3
+    ],
+    [
+     "Spell Prism",
+     27.3
+    ],
+    [
+     "Guardian Greaves",
+     20.6
+    ]
+   ],
+   "lateBest": [
+    [
+     "Arcanist's Armor",
+     11.3
+    ],
+    [
+     "Ristul's Devotion",
+     8.3
+    ],
+    [
+     "Timeless Relic",
+     7.7
+    ],
+    [
+     "Trickster Cloak",
+     7.2
+    ],
+    [
+     "Devil's Will",
+     7.1
+    ],
+    [
+     "Telescope",
+     6.8
+    ]
+   ]
+  },
+  "Invoker": {
+   "tier": "D",
+   "str": -6,
+   "wr": 33.5,
+   "pick": 9.6,
+   "role": "",
+   "skills": [],
+   "skillNote": "",
+   "tips": [],
+   "medal": [
+    [
+     "Herald – Archon",
+     29.2
+    ],
+    [
+     "Legend – Ancient",
+     35
+    ],
+    [
+     "Divine – Immortal",
+     41.6
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     41.7,
+     493922
+    ],
+    [
+     "Marci",
+     40.3,
+     150803
+    ],
+    [
+     "Windranger",
+     37.4,
+     248633
+    ]
+   ],
+   "lateRuns": 2199,
+   "late": [
+    [
+     "Octarine Core",
+     56.4
+    ],
+    [
+     "Aghanim's Scepter",
+     47
+    ],
+    [
+     "Trident",
+     39.4
+    ],
+    [
+     "Wind Waker",
+     37.3
+    ],
+    [
+     "Spell Prism",
+     32.3
+    ],
+    [
+     "Treads of Ermacor",
+     24.8
+    ]
+   ],
+   "lateBest": [
+    [
+     "Apex",
+     6.6
+    ],
+    [
+     "Wind Waker",
+     6.4
+    ],
+    [
+     "Bloodthorn",
+     6.2
+    ],
+    [
+     "Spell Prism",
+     6.1
+    ],
+    [
+     "Telescope",
+     6
+    ],
+    [
+     "Paladin Sword",
+     5.5
+    ]
+   ]
+  },
+  "Spirit Breaker": {
+   "tier": "D",
+   "str": -7.2,
+   "wr": 31.3,
+   "pick": 10.6,
+   "role": "",
+   "skills": [],
+   "skillNote": "",
+   "tips": [],
+   "medal": [
+    [
+     "Herald – Archon",
+     27.3
+    ],
+    [
+     "Legend – Ancient",
+     32.8
+    ],
+    [
+     "Divine – Immortal",
+     40
+    ]
+   ],
+   "mates": [
+    [
+     "Legion Commander",
+     39,
+     458550
+    ],
+    [
+     "Marci",
+     38,
+     160275
+    ],
+    [
+     "Windranger",
+     36.1,
+     321493
+    ]
+   ],
+   "lateRuns": 2702,
+   "late": [
+    [
+     "Aghanim's Scepter",
+     55.1
+    ],
+    [
+     "Trident",
+     47.2
+    ],
+    [
+     "Octarine Core",
+     42.3
+    ],
+    [
+     "Sabatons of Mordiggian",
+     41.5
+    ],
+    [
+     "Ristul's Devotion",
+     33.5
+    ],
+    [
+     "Wind Waker",
+     31.1
+    ]
+   ],
+   "lateBest": [
+    [
+     "Arcanist's Armor",
+     9.6
+    ],
+    [
+     "Spell Prism",
+     8
+    ],
+    [
+     "Slippers of the Abyss",
+     7.2
+    ],
+    [
+     "Timeless Relic",
+     7
+    ],
+    [
+     "Wind Waker",
+     6.7
+    ],
+    [
+     "Trickster Cloak",
+     6.5
+    ]
+   ]
+  }
+ },
+ "souvenirs": {
+  "Legion Commander": [
+   "Stonehall Gauntlet",
+   "Commander's Warhorn",
+   "Zaru'Kina Cape"
+  ],
+  "Marci": [
+   "Snowball from Cobalt",
+   "Tempest Wraps"
+  ],
+  "Oracle": [
+   "False Prophet's Manuscripts",
+   "Keen Beacon"
+  ],
+  "Dark Seer": [
+   "Pocket Mirror",
+   "Stormcrafter's Armor",
+   "Veil of Avernus"
+  ],
+  "Timbersaw": [
+   "Keen Beacon",
+   "Gorgon's Gem",
+   "Veil of Avernus"
+  ],
+  "Windranger": [
+   "Bladed Fletchettes",
+   "Side Gunner",
+   "Scattering Prism"
+  ],
+  "Keeper of the Light": [
+   "Keen Beacon",
+   "Staff of the Scion",
+   "Stormcrafter's Armor"
+  ],
+  "Venomancer": [
+   "Keen Beacon",
+   "Side Gunner",
+   "Serpent Locket"
+  ],
+  "Arc Warden": [
+   "Blastfire Wraith",
+   "Side Gunner"
+  ],
+  "Dawnbreaker": [
+   "Sunward Armor",
+   "Solar Battery"
+  ],
+  "Axe": [
+   "Raging Rotor",
+   "Slom Whistle",
+   "Veil of Avernus"
+  ],
+  "Mirana": [
+   "Side Gunner",
+   "Sunburst Quiver",
+   "Moonstrider Saddle"
+  ],
+  "Hoodwink": [
+   "Seed Repeater",
+   "Side Gunner",
+   "Keen Beacon"
+  ],
+  "Mars": [
+   "Colosseum"
+  ],
+  "Kunkka": [
+   "Captain's Wheel",
+   "Yurnero's Katana",
+   "Ball of Light"
+  ],
+  "Void Spirit": [
+   "Dimensional Blade"
+  ],
+  "Techies": [
+   "Keen Beacon",
+   "Voodoo Staff",
+   "Spare Coil"
+  ],
+  "Kez": [
+   "Yurnero's Katana",
+   "Snowball from Cobalt",
+   "Zaru'Kina Cape"
+  ],
+  "Sniper": [
+   "Training Scope",
+   "Side Gunner",
+   "Gatling Core"
+  ],
+  "Dazzle": [
+   "Keen Beacon",
+   "Stormcrafter's Armor",
+   "Frogling Bell"
+  ],
+  "Gyrocopter": [
+   "Napalm Array",
+   "Gatling Core",
+   "Olympian Gauntlets"
+  ],
+  "Troll Warlord": [
+   "Yurnero's Katana",
+   "Side Gunner",
+   "Flightless Tachi"
+  ],
+  "Ursa": [
+   "Sharp Shredders"
+  ],
+  "Lina": [
+   "Side Gunner",
+   "Splintered Bolt",
+   "Staff of the Scion"
+  ],
+  "Snapfire": [
+   "Side Gunner",
+   "Spread Shooter",
+   "Nothl Spear"
+  ],
+  "Muerta": [
+   "Gorgon's Gem",
+   "Side Gunner",
+   "Paragon's Hammer"
+  ],
+  "Bex & Bogg": [
+   "Keen Beacon",
+   "Curse Whistle",
+   "Staff of the Scion"
+  ],
+  "Crystal Maiden": [
+   "Miniature Igloo",
+   "Keen Beacon",
+   "Stormcrafter's Armor"
+  ],
+  "Invoker": [
+   "Buluphont's Aureal Halo",
+   "Sol Apex Mirror",
+   "Staff of the Scion"
+  ],
+  "Spirit Breaker": [
+   "Frenzied Whistle"
+  ]
+ },
+ "later": {
+  "Legion Commander": [
+   "Stonehall Gauntlet",
+   "Snowball from Cobalt",
+   "Commander's Warhorn"
+  ],
+  "Largo": [
+   "Bottomless Gullet",
+   "Fundamental Threads",
+   "Staff of the Scion"
+  ],
+  "Marci": [
+   "Tempest Wraps",
+   "Porter's Gauntlets"
+  ],
+  "Oracle": [
+   "Fundamental Threads",
+   "False Prophet's Manuscripts",
+   "Frogling Bell"
+  ],
+  "Dark Seer": [
+   "Gorgon's Gem",
+   "Pocket Mirror",
+   "Staff of the Scion"
+  ],
+  "Timbersaw": [
+   "Gorgon's Gem",
+   "Nishai Totem",
+   "Grand Magus Staff"
+  ],
+  "Windranger": [
+   "Sunbreeze Twine",
+   "Side Gunner",
+   "Flightless Tachi"
+  ],
+  "Keeper of the Light": [
+   "Staff of the Scion",
+   "Gorgon's Gem",
+   "Fundamental Threads"
+  ],
+  "Venomancer": [
+   "Gorgon's Gem",
+   "Fundamental Threads",
+   "Serpent Locket"
+  ],
+  "Arc Warden": [
+   "Double Bubble",
+   "Flux Capacitor",
+   "Side Gunner"
+  ],
+  "Dawnbreaker": [
+   "Solar Battery",
+   "Sunward Armor",
+   "Snowball from Cobalt"
+  ],
+  "Axe": [
+   "Raging Rotor",
+   "Fundamental Threads",
+   "Nishai Totem"
+  ],
+  "Mirana": [
+   "Sunburst Quiver",
+   "Flightless Tachi",
+   "Gatling Core"
+  ],
+  "Hoodwink": [
+   "Yurnero's Katana",
+   "Gatling Core",
+   "Side Gunner"
+  ],
+  "Mars": [
+   "Colosseum",
+   "Snowball from Cobalt",
+   "Fundamental Threads"
+  ],
+  "Kunkka": [
+   "Captain's Wheel",
+   "Snowball from Cobalt",
+   "Grand Magus Staff"
+  ],
+  "Void Spirit": [
+   "Dimensional Blade",
+   "Aether Echoes",
+   "Staff of the Scion"
+  ],
+  "Techies": [
+   "Gorgon's Gem",
+   "Fundamental Threads",
+   "Voodoo Staff"
+  ],
+  "Kez": [
+   "Yurnero's Katana",
+   "Snowball from Cobalt"
+  ],
+  "Sniper": [
+   "Gorgon's Gem",
+   "Side Gunner",
+   "Drum Magazine"
+  ],
+  "Dazzle": [
+   "Fundamental Threads",
+   "Frogling Bell",
+   "Hexbloom Orchid"
+  ],
+  "Gyrocopter": [
+   "Gorgon's Gem",
+   "Gatling Core",
+   "Zaru'Kina Cape"
+  ],
+  "Troll Warlord": [
+   "Yurnero's Katana",
+   "Flightless Tachi",
+   "Snowball from Cobalt"
+  ],
+  "Ursa": [
+   "Snowball from Cobalt",
+   "Dirty Claws",
+   "Yurnero's Katana"
+  ],
+  "Lina": [
+   "Gorgon's Gem",
+   "Staff of the Scion",
+   "Side Gunner"
+  ],
+  "Snapfire": [
+   "Side Gunner",
+   "Grand Magus Staff",
+   "Spread Shooter"
+  ],
+  "Muerta": [
+   "Veilwalker's Shroud",
+   "Gorgon's Gem",
+   "Side Gunner"
+  ],
+  "Bex & Bogg": [
+   "Gorgon's Gem",
+   "Staff of the Scion",
+   "Curse Whistle"
+  ],
+  "Crystal Maiden": [
+   "Gorgon's Gem",
+   "Fundamental Threads",
+   "Grand Magus Staff"
+  ],
+  "Invoker": [
+   "Staff of the Scion",
+   "Gorgon's Gem",
+   "Buluphont's Aureal Halo"
+  ],
+  "Spirit Breaker": [
+   "Rune Cache",
+   "Spectral Prowlers"
+  ]
+ },
+ "good": [
+  "Shopkeeper's Favor",
+  "Side Gunner"
+ ],
+ "skip": [
+  "Strygwyr's Tooth",
+  "Explosive Boots",
+  "Chaotic Sacrifice",
+  "Skeletal Grimoire",
+  "Unicycle"
+ ],
+ "teams": {
+  "best": [
+   [
+    [
+     "Kunkka",
+     "Sniper",
+     "Gyrocopter",
+     "Legion Commander"
+    ],
+    55,
+    70535
+   ],
+   [
+    [
+     "Lina",
+     "Sniper",
+     "Gyrocopter",
+     "Legion Commander"
+    ],
+    53,
+    82671
+   ],
+   [
+    [
+     "Lina",
+     "Gyrocopter",
+     "Timbersaw",
+     "Legion Commander"
+    ],
+    52,
+    67118
+   ],
+   [
+    [
+     "Lina",
+     "Sniper",
+     "Timbersaw",
+     "Legion Commander"
+    ],
+    51,
+    56195
+   ],
+   [
+    [
+     "Kunkka",
+     "Lina",
+     "Sniper",
+     "Legion Commander"
+    ],
+    51,
+    79717
+   ],
+   [
+    [
+     "Kunkka",
+     "Lina",
+     "Gyrocopter",
+     "Legion Commander"
+    ],
+    48,
+    96426
+   ],
+   [
+    [
+     "Axe",
+     "Lina",
+     "Sniper",
+     "Legion Commander"
+    ],
+    47,
+    60792
+   ],
+   [
+    [
+     "Kunkka",
+     "Lina",
+     "Sniper",
+     "Gyrocopter"
+    ],
+    46,
+    58352
+   ]
+  ],
+  "avoid": [
+   [
+    [
+     "Crystal Maiden",
+     "Lina",
+     "Gyrocopter",
+     "Legion Commander"
+    ],
+    43,
+    54186
+   ],
+   [
+    [
+     "Kunkka",
+     "Lina",
+     "Gyrocopter",
+     "Timbersaw"
+    ],
+    43,
+    57401
+   ],
+   [
+    [
+     "Kunkka",
+     "Lina",
+     "Sniper",
+     "Gyrocopter"
+    ],
+    46,
+    58352
+   ],
+   [
+    [
+     "Axe",
+     "Lina",
+     "Sniper",
+     "Legion Commander"
+    ],
+    47,
+    60792
+   ],
+   [
+    [
+     "Kunkka",
+     "Lina",
+     "Gyrocopter",
+     "Legion Commander"
+    ],
+    48,
+    96426
+   ]
+  ]
+ },
+ "hard": {
+  "Harlequin": {
+   "runs": 2135,
+   "rows": [
+    [
+     "Legion Commander",
+     "S",
+     8.3
+    ],
+    [
+     "Marci",
+     "A",
+     7.2
+    ],
+    [
+     "Oracle",
+     "A",
+     6.8
+    ],
+    [
+     "Kez",
+     "A",
+     5.7
+    ],
+    [
+     "Arc Warden",
+     "A",
+     5.4
+    ],
+    [
+     "Mirana",
+     "A",
+     5.3
+    ],
+    [
+     "Muerta",
+     "A",
+     5.1
+    ],
+    [
+     "Keeper of the Light",
+     "A",
+     3.6
+    ],
+    [
+     "Largo",
+     "A",
+     3.5
+    ],
+    [
+     "Snapfire",
+     "A",
+     3.4
+    ],
+    [
+     "Mars",
+     "B",
+     2.3
+    ],
+    [
+     "Dazzle",
+     "B",
+     1.9
+    ],
+    [
+     "Windranger",
+     "B",
+     1.8
+    ],
+    [
+     "Dawnbreaker",
+     "B",
+     1.4
+    ],
+    [
+     "Invoker",
+     "B",
+     0.6
+    ],
+    [
+     "Void Spirit",
+     "B",
+     0.4
+    ],
+    [
+     "Troll Warlord",
+     "B",
+     0.1
+    ],
+    [
+     "Ursa",
+     "B",
+     -0.5
+    ],
+    [
+     "Techies",
+     "B",
+     -0.6
+    ],
+    [
+     "Hoodwink",
+     "C",
+     -1.8
+    ],
+    [
+     "Lina",
+     "C",
+     -2.7
+    ],
+    [
+     "Venomancer",
+     "C",
+     -2.9
+    ],
+    [
+     "Timbersaw",
+     "C",
+     -3.1
+    ],
+    [
+     "Axe",
+     "C",
+     -3.5
+    ],
+    [
+     "Sniper",
+     "C",
+     -3.5
+    ],
+    [
+     "Gyrocopter",
+     "C",
+     -3.6
+    ],
+    [
+     "Kunkka",
+     "C",
+     -3.8
+    ],
+    [
+     "Crystal Maiden",
+     "D",
+     -5
+    ],
+    [
+     "Dark Seer",
+     "D",
+     -7
+    ],
+    [
+     "Bex & Bogg",
+     "D",
+     -7.1
+    ],
+    [
+     "Spirit Breaker",
+     "D",
+     -7.8
+    ]
+   ]
+  },
+  "Puppet King": {
+   "runs": 21981,
+   "rows": [
+    [
+     "Legion Commander",
+     "S",
+     11.4
+    ],
+    [
+     "Oracle",
+     "A",
+     7.6
+    ],
+    [
+     "Marci",
+     "A",
+     6
+    ],
+    [
+     "Keeper of the Light",
+     "A",
+     5.5
+    ],
+    [
+     "Kez",
+     "A",
+     5
+    ],
+    [
+     "Arc Warden",
+     "A",
+     3.8
+    ],
+    [
+     "Largo",
+     "A",
+     3.7
+    ],
+    [
+     "Mirana",
+     "A",
+     3
+    ],
+    [
+     "Troll Warlord",
+     "B",
+     2.7
+    ],
+    [
+     "Windranger",
+     "B",
+     2.7
+    ],
+    [
+     "Muerta",
+     "B",
+     2.6
+    ],
+    [
+     "Dazzle",
+     "B",
+     2.2
+    ],
+    [
+     "Snapfire",
+     "B",
+     2.2
+    ],
+    [
+     "Void Spirit",
+     "B",
+     2
+    ],
+    [
+     "Venomancer",
+     "B",
+     0.3
+    ],
+    [
+     "Ursa",
+     "B",
+     0.3
+    ],
+    [
+     "Mars",
+     "B",
+     -0.5
+    ],
+    [
+     "Timbersaw",
+     "B",
+     -1
+    ],
+    [
+     "Techies",
+     "C",
+     -1.1
+    ],
+    [
+     "Dawnbreaker",
+     "C",
+     -1.8
+    ],
+    [
+     "Axe",
+     "C",
+     -1.9
+    ],
+    [
+     "Hoodwink",
+     "C",
+     -1.9
+    ],
+    [
+     "Invoker",
+     "C",
+     -2.6
+    ],
+    [
+     "Bex & Bogg",
+     "D",
+     -4.7
+    ],
+    [
+     "Sniper",
+     "D",
+     -4.9
+    ],
+    [
+     "Crystal Maiden",
+     "D",
+     -5.2
+    ],
+    [
+     "Gyrocopter",
+     "D",
+     -5.3
+    ],
+    [
+     "Dark Seer",
+     "D",
+     -5.3
+    ],
+    [
+     "Kunkka",
+     "D",
+     -5.6
+    ],
+    [
+     "Lina",
+     "D",
+     -5.8
+    ],
+    [
+     "Spirit Breaker",
+     "D",
+     -9
+    ]
+   ]
+  },
+  "Insanity": {
+   "runs": 7039,
+   "rows": [
+    [
+     "Legion Commander",
+     "S",
+     8.3
+    ],
+    [
+     "Kez",
+     "S",
+     8.3
+    ],
+    [
+     "Oracle",
+     "S",
+     8
+    ],
+    [
+     "Marci",
+     "A",
+     5.4
+    ],
+    [
+     "Snapfire",
+     "A",
+     3.9
+    ],
+    [
+     "Arc Warden",
+     "A",
+     3.8
+    ],
+    [
+     "Windranger",
+     "A",
+     3.6
+    ],
+    [
+     "Dazzle",
+     "A",
+     3.5
+    ],
+    [
+     "Mirana",
+     "B",
+     2.8
+    ],
+    [
+     "Troll Warlord",
+     "B",
+     1.2
+    ],
+    [
+     "Largo",
+     "B",
+     1.1
+    ],
+    [
+     "Keeper of the Light",
+     "B",
+     0.1
+    ],
+    [
+     "Ursa",
+     "B",
+     -0.6
+    ],
+    [
+     "Muerta",
+     "B",
+     -0.6
+    ],
+    [
+     "Techies",
+     "C",
+     -1.3
+    ],
+    [
+     "Dawnbreaker",
+     "C",
+     -1.6
+    ],
+    [
+     "Invoker",
+     "C",
+     -1.6
+    ],
+    [
+     "Timbersaw",
+     "C",
+     -1.8
+    ],
+    [
+     "Void Spirit",
+     "C",
+     -2.1
+    ],
+    [
+     "Mars",
+     "C",
+     -2.1
+    ],
+    [
+     "Kunkka",
+     "C",
+     -2.3
+    ],
+    [
+     "Venomancer",
+     "C",
+     -2.8
+    ],
+    [
+     "Sniper",
+     "C",
+     -3.4
+    ],
+    [
+     "Hoodwink",
+     "C",
+     -3.9
+    ],
+    [
+     "Dark Seer",
+     "C",
+     -4.3
+    ],
+    [
+     "Bex & Bogg",
+     "D",
+     -5.4
+    ],
+    [
+     "Gyrocopter",
+     "D",
+     -5.4
+    ],
+    [
+     "Axe",
+     "D",
+     -5.9
+    ],
+    [
+     "Crystal Maiden",
+     "D",
+     -7.4
+    ],
+    [
+     "Lina",
+     "D",
+     -7.8
+    ],
+    [
+     "Spirit Breaker",
+     "D",
+     -9.5
+    ]
+   ]
+  }
+ },
+ "records": [
+  {
+   "who": "Chinese team",
+   "team": [
+    "Kunkka",
+    "Legion Commander",
+    "Snapfire",
+    "Kez"
+   ],
+   "level": 100,
+   "time": "58:39"
+  },
+  {
+   "who": "Russian team",
+   "team": [
+    "Kunkka",
+    "Legion Commander",
+    "Snapfire",
+    "Kez"
+   ],
+   "level": 80,
+   "time": "56:36"
+  }
+ ]
+}
