@@ -54,7 +54,7 @@ with sync_playwright() as p:
             check('Data checked' in pg.inner_text('.rdata') and pg.locator('.rdata li').count() >= 1,
                   "home screen shows when the data was last checked and what changed")
         pg.click('[data-rhero="sniper"]')
-        check("Top pick" in pg.inner_text('[data-rsouv="training-scope"]') and "Zaru'Kina Cape" in pg.inner_text('.rbest'),
+        check(pg.locator('.rbadge.top').count() == 1 and "Wins most to start with" in pg.inner_text('.rbest'),
               f"top starting souvenirs are shown at {w}px")
         check(pg.locator('.rsouv').first.get_attribute('data-rsouv') == 'training-scope' and pg.locator('.rstars').count() == 4,
               f"souvenirs are sorted by rating, with stars, at {w}px")
@@ -79,22 +79,26 @@ with sync_playwright() as p:
             pg.click('[data-tact="2"]')
         # Squads screen
         pg.click('[data-rstep="squads"]')
-        check(pg.locator('.sqcard').count() >= 3 and pg.locator('.sqm').count() == 4 * pg.locator('.sqcard').count()
+        cards = pg.locator('.sqcard')
+        check(cards.count() >= 2 and pg.locator('.sqm').count() == 4 * cards.count()
               and pg.locator('.sqm .sqi li').count() >= 3 * pg.locator('.sqm').count(),
-              f"Squads screen shows verified squads, each hero with build items, at {w}px")
-        check(pg.locator('.sqrole').count() == 4 and pg.locator('.sqrole li').count() >= 16 and pg.locator('.sqt.good').count() >= 3,
-              f"Squads screen shows best heroes per role and most-won teams at {w}px")
+              f"Squads screen shows the Insanity record and a suggested squad, each hero with build items, at {w}px")
+        check(pg.locator('.sqtl').count() >= 3 and pg.locator('.sqrole').count() == 4 and pg.locator('.sqrole li').count() >= 12
+              and pg.locator('.sqt.good').count() >= 3,
+              f"Squads screen shows the hard-difficulty tier list, best heroes per role and most-won teams at {w}px")
+        pg.click('[data-sqd="6"]')
+        check('Suggested squad for Insanity' in pg.inner_text('.sqcard.sugg h3') and 'on Insanity' in pg.inner_text('.sqroles'),
+              f"difficulty filter switches the squad and roles to Insanity at {w}px")
         pg.click('[data-sqd="5"]')
-        check(pg.locator('.sqcard').count() >= 1 and all('Puppet King' in x for x in pg.locator('.sqcard h3').all_inner_texts()),
-              f"difficulty filter shows only Puppet King squads at {w}px")
-        pg.click('[data-sqd="all"]')
-        pg.click('.sqopen[data-rhero="troll"] >> nth=0')
-        check('Troll Warlord' in pg.inner_text('.rtop') and pg.locator('.rsouv').count() >= 1,
+        k = pg.locator('.sqcard.sugg .sqopen').first.get_attribute('data-rhero')
+        nm = pg.evaluate(f"document.querySelector('.sqcard.sugg .sqh[data-rhero=\\'{k}\\'] b').textContent")
+        pg.click('.sqcard.sugg .sqopen >> nth=0')
+        check(nm in pg.inner_text('.rtop') and pg.locator('.rsouv').count() >= 1,
               f"a squad member opens that hero's build at {w}px")
         pg.click('[data-rstep="tickets"]')
         pg.click('[data-rhero="sniper"]')
         pg.click('[data-rsouv="training-scope"]')
-        check('No boots in this build' in pg.inner_text('.ralso') and 'Power Treads' in pg.inner_text('.ralso') and pg.locator('.ri.alt').count() >= 5,
+        check('No boots in this build' in pg.inner_text('.ralso') and pg.locator('.ri.alt .lv.wip').count() >= 1 and pg.locator('.ri.alt').count() >= 5,
               f"'Also good' list with a boots suggestion at {w}px")
         pg.click('.ri.alt .rhd >> nth=0')
         check(pg.locator('.ri.alt.open .rtree').count() == 1, f"an 'Also good' item opens its recipe at {w}px")

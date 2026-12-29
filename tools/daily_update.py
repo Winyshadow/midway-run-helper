@@ -1,12 +1,11 @@
 """Daily data refresh for app/index.html.
 
-Run:  python tools/daily_update.py [--scrape scrape.json] [--gamefiles gamefiles.json] [--mm mm.json]
+Run:  python tools/daily_update.py [--scrape scrape.json] [--gamefiles gamefiles.json]
                                    [--items items.json] [--build 6123] [--date 2026-12-12]
 
 Inputs (any can be missing; that part is just skipped and noted):
   --scrape     output of tools/scrape.py (dotacounterpick: tiers, win rates, pick rates, top souvenirs)
   --gamefiles  output of tools/build_from_game_files.py (souvenir pools, souvenir texts, antique prices, shop items)
-  --mm         output of tools/scrape_midwaymadness.py (verified hard-difficulty squads, hero roles)
   --items      OpenDota items.json (needed to add recipes for new shop items)
 
 What it changes in app/index.html:
@@ -14,7 +13,8 @@ What it changes in app/index.html:
   TICKETS  overworld tickets each hero gives, per act (--tickets, from tools/build_tickets.py)
   SVBEST   each hero's top starting souvenirs
   BEST/WORST  dotacounterpick's best teams and teams to avoid
-  SQUADS   midwaymadness.org's verified hard-difficulty squads, hero tiers, roles and hard clears
+  HARD     dotacounterpick's tier lists for Harlequin, Puppet King and Insanity, highest Insanity wins
+  SVLATE/SVGOOD/SVSKIP  best souvenirs later in the run; good on anyone; usually not worth it
   GPOOL    each hero's souvenir pools
   SV/SVIC  new souvenirs (name, text, icon; category guessed from the text)
   SV text  updated when Valve rewords a souvenir
@@ -159,6 +159,21 @@ def apply_svbest(app, scrape, sv, notes):
     for k, v in old.items():  # keep heroes the site stopped listing
         new.setdefault(k, v)
     app.set_line("SVBEST", "{" + ",".join(f"{k}:[{','.join(js_str(x) for x in v)}]" for k, v in new.items()) + "}")
+    # later in the run, and the souvenirs that are good on anyone / usually not worth it
+    later = {NAMES[n]: [slug(x) for x in lst if slug(x) in sv] for n, lst in scrape.get("later", {}).items() if n in NAMES}
+    later = {k: v for k, v in later.items() if v}
+    good = [slug(x) for x in scrape.get("good", []) if slug(x) in sv]
+    skip = [slug(x) for x in scrape.get("skip", []) if slug(x) in sv]
+    if later or good or skip:
+        line = ("const SVLATE=" + json.dumps(later, separators=(",", ":")) + ";const SVGOOD=" + json.dumps(good) +
+                ";const SVSKIP=" + json.dumps(skip) + ";")
+        m = re.search(r"const SVLATE=[^\n]*", app.t)
+        if m:
+            app.t = app.t[:m.start()] + line + app.t[m.end():]
+        else:
+            i, j = app.line("SVBEST")
+            app.t = (app.t[:j + 1] + "\n/* dotacounterpick: best souvenirs later in the run per hero; good on almost anyone; usually not worth it. Daily. */\n"
+                     + line + app.t[j + 1:])
 
 
 def add_recipes(app, items, dota_keys):
@@ -199,20 +214,30 @@ def apply_hinfo(app, scrape, items, notes):
         k = NAMES.get(name)
         if not k:
             continue
-        lt = []
-        for nm, have, won in h.get("late") or []:
+        def known(nm):
             i = slug(nm)
-            if i not in rec and i not in ants:
-                if i in by_name:
-                    want.append(by_name[i])
-                else:
-                    continue
-            lt.append([i, have, won])
+            if i in rec or i in ants:
+                return i
+            if i in by_name:
+                want.append(by_name[i])
+                return i
+            return None
+        best = {}
+        for nm, d in h.get("lateBest") or []:
+            i = known(nm)
+            if i:
+                best[i] = d
+        lt = []
+        for row in h.get("late") or []:
+            i = known(row[0])
+            if i:
+                lt.append([i, row[1], best.get(i)])
+        lb = [[i, d] for i, d in best.items()]
         mt = [[NAMES[m[0]], m[1], m[2]] for m in h.get("mates") or [] if m[0] in NAMES]
         e = {"r": h.get("role") or "", "sk": h.get("skills") or [], "skn": h.get("skillNote") or "", "tp": h.get("tips") or [],
-             "md": h.get("medal") or [], "mt": mt, "lr": h.get("lateRuns"), "lt": lt}
+             "md": h.get("medal") or [], "mt": mt, "lr": h.get("lateRuns"), "lt": lt, "lb": lb}
         # keep yesterday's values for anything the page didn't show today
-        for f in ("sk", "tp", "md", "mt", "lt"):
+        for f in ("sk", "tp", "md", "mt", "lt", "lb"):
             if not e[f] and old.get(k, {}).get(f):
                 e[f] = old[k][f]
         if not e["lr"] and old.get(k, {}).get("lr"):
@@ -233,7 +258,7 @@ def apply_hinfo(app, scrape, items, notes):
         app.set_line("HINFO", body)
     except KeyError:
         i, j = app.line("SVBEST")
-        app.t = app.t[:j + 1] + "/* dotacounterpick hero cards, written by tools/daily_update.py: r role, sk skill order, skn note, tp tips, md win rate by medal, mt best teammates [key, win rate, runs], lr late-game runs counted, lt late-game items [id, % have it, % won]. */\nconst HINFO=" + body + ";" + app.t[j:]
+        app.t = app.t[:j + 1] + "/* dotacounterpick hero cards, written by tools/daily_update.py: r role, sk skill order, skn note, tp tips, md win rate by medal, mt best teammates [key, win rate, runs], lr late-game runs counted, lt late-game items [id, % of long runs that end with it, how much more the hero wins with it or null], lb items the hero wins most with [id, +%]. */\nconst HINFO=" + body + ";" + app.t[j:]
 
 
 def apply_tickets(app, tk, notes):
@@ -276,55 +301,38 @@ def apply_teams(app, scrape, notes):
             notes.append("Best team overall is now " + ", ".join(rows[0][0]) + f" ({rows[0][1]:g}% won)")
 
 
-def mm_clears(ev):
-    """How many verified D4-D6 clears an evidence line mentions (0 if none)."""
-    for pat in (r"\((\d+) on D4", r"(\d+) D4\S*D[56] clears"):
-        m = re.search(pat, ev)
-        if m:
-            return int(m.group(1))
-    if re.search(r"\bTwo verified", ev, re.I) or re.search(r"Verified D\d .*?& D\d .*?clears", ev):
-        return 2
-    return 1 if re.search(r"Verified (Difficulty|D)\s?[4-6]", ev) else 0
+HARDN = {"Harlequin": 4, "Puppet King": 5, "Insanity": 6}
 
 
-def apply_squads(app, mm, notes, look):
-    """SQUADS: midwaymadness.org's verified hard-difficulty squads, and each hero's tier, roles and hard clears."""
-    by_slug = {slug(n): k for n, k in NAMES.items()}
-    key = lambda sl: by_slug.get(sl) or next((k for s2, k in by_slug.items() if s2.startswith(sl + "-") or sl.startswith(s2 + "-")), None)
-    squads, skipped = [], []
-    for q in mm.get("squads", []):
-        ms = [[key(sl), role] for sl, role in q["members"]]
-        if any(k is None for k, _ in ms):
-            skipped.append(q["name"])
-            continue
-        d = re.search(r"\bD(\d)\b", q["badge"]) or re.search(r"Difficulty (\d)", q["name"])
-        squads.append({"n": q["name"], "b": q["badge"], "d": int(d.group(1)) if d and "Starter" not in q["badge"] else 0, "m": ms})
-    heroes = {}
-    for h in mm.get("heroes", []):
-        k = NAMES.get(h["name"])
-        if not k:
-            continue
-        w = re.search(r"(\d+) verified winning runs", h["ev"])
-        heroes[k] = {"t": h["tier"], "r": h["roles"], "c": mm_clears(h["ev"]), "w": int(w.group(1)) if w else 0}
-    if not squads or len(heroes) < 20:
-        look.append("Hard-difficulty squads were not refreshed today (midwaymadness.org data looked incomplete).")
+def apply_hard(app, scrape, notes):
+    """HARD: dotacounterpick's tier lists for Harlequin, Puppet King and Insanity, and the highest Insanity wins."""
+    hard = scrape.get("hard") or {}
+    t, runs = {}, {}
+    for d, v in hard.items():
+        n = HARDN.get(d)
+        rows = [[NAMES[a], b, c] for a, b, c in v.get("rows", []) if a in NAMES]
+        if n and len(rows) >= 20:
+            t[n], runs[n] = rows, v.get("runs")
+    rec = [{"who": r.get("who", ""), "team": [NAMES[x] for x in r["team"]], "lvl": r.get("level"), "time": r.get("time", "")}
+           for r in scrape.get("records") or [] if all(x in NAMES for x in r["team"])]
+    m = re.search(r"const HARD=(\{[^\n]*\});", app.t)
+    old = json.loads(m.group(1)) if m else {}
+    if not t:
         return
-    if skipped:
-        look.append("Squads with a hero the app doesn't know yet were left out: " + ", ".join(skipped))
-    m = re.search(r"const SQUADS=(\{[^\n]*\});", app.t)
-    old = json.loads(m.group(1)) if m else {"list": []}
-    sig = lambda q: (q["n"], tuple(sorted(k for k, _ in q["m"])))
-    olds = {sig(q) for q in old.get("list", [])}
-    for q in squads:
-        if sig(q) not in olds:
-            notes.append("New hard-difficulty squad: " + q["n"] + " (" + ", ".join(SHORT.get(k, k) for k, _ in q["m"]) + ")")
-    new = {"date": mm.get("updated", ""), "list": squads, "heroes": heroes}
-    line = "const SQUADS=" + json.dumps(new, ensure_ascii=False, separators=(",", ":")) + ";"
+    new = {"date": scrape.get("updated") or "", "runs": runs, "t": t, "rec": rec or old.get("rec", [])}
+    for n in ("5", "6"):
+        o, w = (old.get("t") or {}).get(n), t.get(int(n))
+        if o and w and o[0][0] != w[0][0]:
+            notes.append(f"Strongest hero on {['Puppet King', 'Insanity'][int(n) - 5]} is now {SHORT.get(w[0][0], w[0][0])} (was {SHORT.get(o[0][0], o[0][0])})")
+    if rec and old.get("rec") and (rec[0]["team"], rec[0]["lvl"]) != (old["rec"][0]["team"], old["rec"][0]["lvl"]):
+        notes.append("New highest Insanity win: " + ", ".join(SHORT.get(k, k) for k in rec[0]["team"]) + f" (level {rec[0]['lvl']})")
+    line = "const HARD=" + json.dumps(new, ensure_ascii=False, separators=(",", ":")) + ";"
     if m:
         app.t = app.t[:m.start()] + line + app.t[m.end():]
     else:
         i = app.t.find("const ROLE=")
-        app.t = app.t[:i] + "/* midwaymadness.org verified hard-difficulty squads and hero roles, written by tools/daily_update.py: list[n name, b badge, d difficulty (0 = starter), m [key, role]], heroes{key:{t tier, r roles, c D4-D6 clears, w verified wins}} */\n" + line + "\n" + app.t[i:]
+        app.t = (app.t[:i] + "/* dotacounterpick, daily: per-difficulty tier lists (t: 4 Harlequin, 5 Puppet King, 6 Insanity -> [key, tier, strength]; runs counted), "
+                 "rec = highest Insanity wins [{who, team, lvl, time}] */\n" + line + "\n" + app.t[i:])
 
 
 def guess_cat(desc):
@@ -459,13 +467,12 @@ def main():
     ap.add_argument("--gamefiles")
     ap.add_argument("--items")
     ap.add_argument("--tickets")
-    ap.add_argument("--mm")
     ap.add_argument("--build", default="")
     ap.add_argument("--date", default=dt.date.today().isoformat())
     a = ap.parse_args()
 
     load = lambda p: json.loads(Path(p).read_text(encoding="utf-8")) if p and Path(p).exists() else None
-    scrape, gf, items, tk, mm = load(a.scrape), load(a.gamefiles), load(a.items), load(a.tickets), load(a.mm)
+    scrape, gf, items, tk = load(a.scrape), load(a.gamefiles), load(a.items), load(a.tickets)
     app = App(APP.read_text(encoding="utf-8"))
     before = app.t
     notes, look = [], []
@@ -480,6 +487,15 @@ def main():
         apply_svbest(app, scrape, sv, notes)
         apply_hinfo(app, scrape, items, notes)
         apply_teams(app, scrape, notes)
+        apply_hard(app, scrape, notes)
+        # catch silent layout changes on dotacounterpick (yesterday's numbers are kept for anything missing)
+        hs = scrape.get("heroes", {}).values()
+        for what, ok in (("hero cards (teammates, late-game items)", sum(1 for h in hs if h.get("mates") and h.get("late")) >= 20),
+                         ("best souvenirs per hero", len(scrape.get("souvenirs") or {}) >= 20),
+                         ("hard-difficulty tier lists", len(scrape.get("hard") or {}) >= 3),
+                         ("best teams", len((scrape.get("teams") or {}).get("best") or []) >= 3)):
+            if not ok:
+                look.append(f"dotacounterpick's {what} could not be read today, so older numbers are shown. Its page layout may have changed.")
     else:
         look.append("Win rates were not refreshed today (dotacounterpick could not be read). Yesterday's numbers are kept.")
     if gf:
@@ -490,10 +506,6 @@ def main():
         look.append("Game files were not checked today.")
     if tk:
         apply_tickets(app, tk, notes)
-    if mm:
-        apply_squads(app, mm, notes, look)
-    elif a.mm:
-        look.append("Hard-difficulty squads were not refreshed today (midwaymadness.org could not be read).")
 
     shown = notes + ["Needs a look: " + x for x in look]
     if shown:

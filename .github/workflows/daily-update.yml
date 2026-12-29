@@ -48,17 +48,13 @@ jobs:
           python tools/build_tickets.py gt tickets.json
           curl -fsSL https://raw.githubusercontent.com/odota/dotaconstants/master/build/items.json -o items.json
 
-      - name: Read win rates and top souvenirs (dotacounterpick)
+      - name: Read win rates, souvenirs, teams and hard-difficulty tiers (dotacounterpick)
         continue-on-error: true
         run: python tools/scrape.py scrape.json
 
-      - name: Read hard-difficulty squads and hero roles (midwaymadness.org)
-        continue-on-error: true
-        run: python tools/scrape_midwaymadness.py mm.json
-
       - name: Apply the updates
         run: |
-          python tools/daily_update.py --scrape scrape.json --gamefiles gamefiles.json --items items.json --tickets tickets.json --mm mm.json \
+          python tools/daily_update.py --scrape scrape.json --gamefiles gamefiles.json --items items.json --tickets tickets.json \
             --build "${{ steps.game.outputs.build }}" --date "$(TZ=Africa/Johannesburg date +%F)"
 
       - name: Test the app (nothing is saved if this fails)

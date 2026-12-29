@@ -78,8 +78,9 @@ tests/test_app.py         Playwright smoke test (errors, overflow, recipes, live
 ## Daily update (automatic)
 `.github/workflows/daily-update.yml` runs every day at 03:23 UTC and on demand (Actions tab, "Run workflow"):
 1. Sparse-clones SteamDatabase/GameTracking-Dota2 (the item-pool vdata, `npc_items_*.txt`, `addon_english.txt`, `abilities_english.txt`, `steam.inf` for the build number) and runs `tools/build_from_game_files.py gt gamefiles.json`. Downloads OpenDota `items.json`.
-2. `tools/scrape.py scrape.json` loads dotacounterpick in headless Chromium and runs `tools/scrape_dotacounterpick.js` (tier list, per-hero win/pick rate, best teams / teams to avoid, the "Best souvenirs" tab). `tools/scrape_midwaymadness.py mm.json` reads midwaymadness.org's verified squads and hero roles. If the site's layout changes, fix that JS file; the step is `continue-on-error`, and the app then shows "Needs a look: Win rates were not refreshed".
-3. `tools/build_tickets.py gt tickets.json` reads the overworld ticket rewards (act vdata + `scripts/npc/heroes/*.txt` for hero IDs). `tools/daily_update.py` writes `TICKETS`, `SQUADS`, `BEST`/`WORST`, `STATS`, `SVBEST`, `GPOOL`, `SV`/`SVIC` (new souvenirs get a category guessed from their text; changed texts are replaced), antique cost/scroll in `REC` and `ANTS`, `SHOP` (+ `REC`/`IMAP`/`GSIMAP` for new items), and `DATA` (date, runs, build, changed, notes). Notes go to the home-screen "Data checked" card and to `CHANGES.md`. On a quiet day only `DATA.date` moves and the last notes stay.
+2. `tools/scrape.py scrape.json` loads dotacounterpick in headless Chromium and runs `tools/scrape_dotacounterpick.js`: tier list, the per-difficulty tier lists (Harlequin, Puppet King, Insanity), highest Insanity wins, best teams / teams to avoid, each hero's card ("Back to the list" view: win/pick rate, role, skills, tips, medals, teammates, best souvenirs to start with and later, late-game items most picked and best), and the souvenirs good on anyone / not worth it. Lower sections only render once scrolled to and some use `content-visibility`, so the script scrolls through and unhides them first. If the layout changes, fix that JS file; `daily_update.py` adds a "Needs a look" note when hero cards, souvenirs, hard tier lists or teams come back empty (this broke silently from 14 to 29 Dec 2026).
+- **midwaymadness.org is not read automatically any more.** Its terms (17 Dec 2026) forbid scripts and scheduled tasks reading its data, its `/api/` and `/data/` are blocked in robots.txt, and the API answers 403. The December snapshot (`SITE`, shop pools) stays; don't add new automated reads.
+3. `tools/build_tickets.py gt tickets.json` reads the overworld ticket rewards (act vdata + `scripts/npc/heroes/*.txt` for hero IDs). `tools/daily_update.py` writes `TICKETS`, `HARD`, `BEST`/`WORST`, `STATS`, `SVBEST`/`SVLATE`/`SVGOOD`/`SVSKIP`, `HINFO`, `GPOOL`, `SV`/`SVIC` (new souvenirs get a category guessed from their text; changed texts are replaced), antique cost/scroll in `REC` and `ANTS`, `SHOP` (+ `REC`/`IMAP`/`GSIMAP` for new items), and `DATA` (date, runs, build, changed, notes). Notes go to the home-screen "Data checked" card and to `CHANGES.md`. On a quiet day only `DATA.date` moves and the last notes stay.
 4. `tests/test_app.py` must pass before the commit is pushed.
 - The hero-name map for dotacounterpick is `NAMES` in `daily_update.py`. New heroes, new antiques, changed antique parts and augment changes are only flagged ("Needs a look"), never added automatically.
 - `app/server.ps1` downloads `app/index.html` from the repo's `main` branch on every start (10s timeout, keeps the local copy on failure, backs up to `index.previous.html`; opt out with `app/no-auto-update.txt`). Only `index.html` updates this way; changes to the .ps1/.bat files need a new download.
@@ -97,7 +98,7 @@ tests/test_app.py         Playwright smoke test (errors, overflow, recipes, live
 | `SV` | souvenir slug → [name, category, effect, upgrade augment] (~140) |
 | `EXS` | set of the 80 hero-exclusive souvenirs |
 | `GEN`, `GEN_ID`, `PERKS` | general augments, upgrade-point perks |
-| `ANTS` | 21 antiques: [name, role, tier, parts, scroll, total, effect, heroes] |
+| `ANTS` | 25 antiques: [name, role, tier, parts, scroll, total, effect, heroes] |
 | `ALIAS`, `ANOTE`, `ant()` | short antique ids (`horn`, `ring`, `fboots`…), notes, lookup |
 | `REC` | every recipe: `id: [name, cost, [component ids], scroll]`; basic items have no components. The Midway tree comes first and keeps Midway prices. Normal Dota items come after, from OpenDota. |
 | `RALT` | alternate-recipe notes |
@@ -107,12 +108,12 @@ tests/test_app.py         Playwright smoke test (errors, overflow, recipes, live
 | `NEW` + `antFor()` | the 15 generated heroes; one path per exclusive souvenir |
 | `SITE` | midwaymadness.org featured exclusives (`fx`), key augment, main/flex pick, antique order, stage augments |
 | `SVSTAT` | early souvenir win-rate edges (7 Dec snapshot, not updated) |
-| `SVBEST` | dotacounterpick's most-picked first souvenirs per hero (daily) |
-| `HINFO`, `heroCard()` | dotacounterpick hero cards (daily): role, skill order, tips, win rate by medal, best teammates, late-game items with % have it / % won |
-| `svRate()` | souvenir rating = how many guides back it (dotacounterpick start pick rank and tips, midwaymadness.org pick, early win rate). No site publishes souvenir win rates; OpenDota match data has final items but not souvenirs |
+| `SVBEST`, `SVLATE`, `SVGOOD`, `SVSKIP` | dotacounterpick (daily, last five days of runs): souvenirs that win most for each hero at the start and later in the run; souvenirs good on almost anyone; usually not worth it |
+| `HINFO`, `heroCard()` | dotacounterpick hero cards (daily): role, skill order, tips, win rate by medal, best teammates, late-game items `lt` [id, % of long runs that end with it, how much more the hero wins with it] and `lb` (items the hero wins most with, [id, +%]) |
+| `svRate()` | souvenir stars = evidence for it: wins most to start with (#1 3, #2 2, #3 1), wins most later (+1), good on anyone (+1), usually not worth it (−2), dotacounterpick tip (+2), December midwaymadness.org pick (+1) |
 | `rAlt()`, `BOOTS` | "Also good" list on the items step: late-game items not in the build (fallback: hero's shop pool), plus a boots suggestion when the build has none |
 | `TICKETS`, `TKIMG`, `TKCOL`, `ticketsView()`, `tkHero()`, `tkChip()` | overworld tickets per act (`t` ticket names in game order, `h` hero → its 3 tickets, duplicates = ×2), from Valve's `darkcarnival_act*.vdata` via `tools/build_tickets.py` (daily). Tickets screen = `st.step='tickets'` (top-bar "Tickets"); state `st.tk={act,sel[]}`. Picking several tickets groups heroes by how many of them they give. Ticket art is Valve's, extracted from the owner's game files by `tools/extract_ticket_icons.py` (needs a local Dota install) into `theme/tickets/`, embedded as base64 WebP in `TKIMG` (colours in `TKCOL`). New tickets (e.g. Act 3) need a re-extract and new TKIMG entries; until then they show a plain coloured tab |
-| `SQUADS`, `BEST`/`WORST`, `squadsView()`, `SQNOTE`, `SQTIPS` | Squads screen (`st.step='squads'`, top-bar "Squads"; filter `st.sq`). `SQUADS` = midwaymadness.org's verified hard-difficulty squads (`list[{n,b,d,m:[[key,role]]}]`) and per-hero tier/roles/D4–D6 clears (`heroes`), from `tools/scrape_midwaymadness.py` (daily, plain page request, `#mm-bootstrap-data`). `BEST`/`WORST` = dotacounterpick's best teams / teams to avoid (daily, all difficulties mixed). Each member shows the app's own first build path (`H[k].paths[0].buy`) and dotacounterpick's late items. `SQNOTE` (why a squad works, keyed by sorted hero keys) and `SQTIPS` (per-difficulty advice) are our own words; a new squad shows without a note until one is written |
+| `HARD`, `BEST`/`WORST`, `squadsView()`, `SQROLE`, `sqPick()`, `SQTIPS` | Squads screen (`st.step='squads'`, top-bar "Squads"; difficulty filter `st.sq` = '4'/'5'/'6', default Puppet King). `HARD` = dotacounterpick's tier lists per hard difficulty (`t[4|5|6]` = [key, tier, strength], `runs`) and highest Insanity wins (`rec`), daily. `BEST`/`WORST` = best teams / teams to avoid (daily, all difficulties). `SQROLE` (each hero's jobs: frontline/boss/wave/support), the suggested squad (`sqPick`: strongest hero per job on that difficulty) and `SQTIPS` are our own. Members show the app's first build path and the items the hero wins most with (`HINFO.lb`) |
 | `DATA`, `dataCard()` | last check date, runs, game build, what changed (daily) |
 | `SHOP`, `NROLE`, `MELEE`, `normFor()` | per-hero regular shop pool. Generated paths interleave 3 antiques with 3 pool items picked by build style (attack / melee / spell / tank / support) |
 | `TG`/`TAGS`, `RULES`, `pairsFor()`, `augRecs()` | mechanic tags and pairing/clash rules. No pairing data exists anywhere, so these are reasoned, not sourced |
@@ -124,11 +125,11 @@ tests/test_app.py         Playwright smoke test (errors, overflow, recipes, live
 Buy-order entries can be antique ids, REC ids or item names. `buyItem` resolves them via `ant()` and then `recId()`.
 
 ## Data sources (how to refresh)
-- **midwaymadness.org** (JS-rendered; WebFetch returns nothing, so use a real browser):
+- **midwaymadness.org** (by hand only, see Daily update; JS-rendered, so use a real browser):
   - Each page has `#mm-bootstrap-data` JSON. Pages: `/souvenirs`, `/heroes/<slug>`, `/antiques`, `/augments` (rows use a words table), `/best-heroes`.
   - Hero shop pools are in `/_s/t-hero-detail.<hash>.js` as `const heroDossierData = {heroes:{<npc>:{equipment:[…]}}, items:{…}}`.
 - **OpenDota constants:** `https://raw.githubusercontent.com/odota/dotaconstants/master/build/items.json` (GitHub is reachable from scripts).
-- **dotacounterpick:** hero stats and top first souvenirs, read daily by `tools/scrape.py`.
+- **dotacounterpick:** hero stats, hero cards, souvenirs, teams and hard-difficulty tiers, read daily by `tools/scrape.py` (robots.txt allows everything).
 - **Liquipedia:** spot recipes.
 
 ## Testing
@@ -142,8 +143,8 @@ python tests/test_app.py
 
 ## Known gaps / open questions
 - **10 Dec 2026 update.** Added the 9 Summoning heroes (arc, dazzle, invoker, kotl, mars, oracle, sb, ursa, wr), plus Bex & Bogg and Dawnbreaker, and opened the Harlequin, Puppet King and Insanity difficulties.
-  - **Bex & Bogg and Dawnbreaker** are in `EXTRA` only: tracker and hero grid, no builds. midwaymadness.org's data was still from game build 7004 and doesn't have them. When it does, add them to `NEW` the same way as the other 9 (hero page bootstrap: `hero.mainSouvenirIds`/`flexSouvenirIds`, `souvenirs.items[].onlyHero`, `souvenirAugments`, `augments.items`; shop and antique pools from `/_d/midway/hero-dossier-<build>-p1`).
-  - **Balance changes in the update** (dotacounterpick, from the game files): basic-ability augments got stronger, souvenir augments weaker, stacking souvenirs are capped, and new antiques were added. The augment numbers and antique list here are still pre-update.
+  - Bex & Bogg and Dawnbreaker have builds (in `NEW`) built from the game files.
+  - All 25 antiques from the game files are in `ANTS` (checked 29 Dec). Souvenir texts follow the game files daily. Valve's 17 Dec update made augments for 39 abilities about 25% stronger; the app's per-ability augment numbers aren't tracked.
   - **New heroes' win rates** come from their first ~187k runs, mostly quick losses, so they start low. Use the strength number.
 - Midway-specific GSI item names are unverified. Unknown names show in the Items tab; add them to `GSIMAP` when they're reported.
 - Nobody has confirmed whether augments on shop items survive combining. The app advises using an Augment Extractor first.

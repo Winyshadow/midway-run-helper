@@ -9,7 +9,7 @@ A build helper for Dota 2's **Midway of Madness** co-op mode (Dark Carnival Act 
 
 **Live mode:** while Dota runs, the helper reads your hero, gold and inventory, then ticks off what you already own, so you don't have to Alt-Tab and tick things yourself.
 
-**Squads:** teams that have cleared the hard difficulties (Harlequin, Puppet King, Insanity), with each hero's build, the best heroes per role, the teams that win most and the teams to avoid.
+**Squads:** who wins on the hard difficulties (Harlequin, Puppet King, Insanity): the highest Insanity wins, a suggested squad and tier list per difficulty, the best heroes per role, each hero's build, and the teams that win most and the teams to avoid.
 
 **Tickets:** which heroes give each Dark Carnival overworld ticket.
 
@@ -60,8 +60,8 @@ Without live mode, you can also just open `app\index.html` in a browser and tick
 
 - **Valve's game files** for souvenir, shop and antique pools, antique recipes, and Bex & Bogg's and Dawnbreaker's souvenirs and augments.
   - Read from [SteamDatabase/GameTracking-Dota2](https://github.com/SteamDatabase/GameTracking-Dota2) by `tools/build_from_game_files.py`.
-- **midwaymadness.org** for souvenir and augment details for the other heroes, each hero's recommended perk paths, and the verified hard-difficulty squads and hero roles on the Squads screen.
-- **dotacounterpick.com** for hero tiers and win rates (OpenDota data), the best teams and teams to avoid, souvenir win rates, and the Cog and perk guides.
+- **midwaymadness.org** for souvenir and augment details and each hero's recommended perk paths (a December snapshot; the site no longer allows automated reading, so it isn't refreshed).
+- **dotacounterpick.com** for hero tiers and win rates (OpenDota data), the per-difficulty tier lists and Insanity records (from Midway Madness Stats), the best teams and teams to avoid, the souvenirs and items that win most, and the Cog and perk guides.
 - **OpenDota item data** for normal Dota item recipes.
 - **esports.gg** for a perk guide.
 
@@ -70,7 +70,7 @@ Without live mode, you can also just open `app\index.html` in a browser and tick
 A GitHub job (`.github/workflows/daily-update.yml`) runs every morning (about 05:30 South Africa time):
 
 1. Reads Dota's game files: souvenir pools, souvenir texts, antique prices and each hero's shop items.
-2. Reads dotacounterpick (tiers, win rates, pick rates, best teams, most-picked first souvenirs) and midwaymadness.org (verified hard-difficulty squads, hero roles).
+2. Reads dotacounterpick: tiers (overall and per hard difficulty), win rates, hero cards, best teams, Insanity records, and the souvenirs and items that win most.
 3. Writes the changes into `app/index.html` (`tools/daily_update.py`) and lists them in `CHANGES.md`.
 4. Runs the tests. Only if they pass, it saves the update as a new commit.
 

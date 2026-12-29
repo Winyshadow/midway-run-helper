@@ -2,6 +2,15 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-29 (afternoon, by hand)
+
+- dotacounterpick changed its page, so its hero cards, teammates, late-game items and best souvenirs hadn't refreshed since 14 December. Fixed.
+- Souvenir stars now use what wins most for each hero (start and later in the run), plus the souvenirs that are good on anyone or usually not worth it.
+- "Also good" items now show what each hero ends long runs with and what they win most with.
+- Squads screen: tier lists for Harlequin, Puppet King and Insanity, the highest Insanity wins and a suggested squad per difficulty, all from dotacounterpick.
+- midwaymadness.org now forbids automated reading of its data (terms of 17 Dec), so the daily job no longer reads it.
+- Best team overall is now Kunkka, Sniper, Gyrocopter, Legion Commander (55% won)
+
 ## 2026-12-29
 
 - Gyrocopter down to C tier (was B), win rate 42.7%
