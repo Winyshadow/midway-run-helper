@@ -2,13 +2,6 @@
 
 Written by the daily update. Newest first.
 
-## 2026-12-29
-
-- Needs a look: dotacounterpick's hero cards (teammates, late-game items) could not be read today, so older numbers are shown. Its page layout may have changed.
-- Needs a look: dotacounterpick's best souvenirs per hero could not be read today, so older numbers are shown. Its page layout may have changed.
-- Needs a look: dotacounterpick's hard-difficulty tier lists could not be read today, so older numbers are shown. Its page layout may have changed.
-- Needs a look: dotacounterpick's best teams could not be read today, so older numbers are shown. Its page layout may have changed.
-
 ## 2026-12-29 (afternoon, by hand)
 
 - dotacounterpick changed its page, so its hero cards, teammates, late-game items and best souvenirs hadn't refreshed since 14 December. Fixed.
