@@ -2,6 +2,11 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-29
+
+- Gyrocopter down to C tier (was B), win rate 42.7%
+- Needs a look: Hard-difficulty squads were not refreshed today (midwaymadness.org data looked incomplete).
+
 ## 2026-12-28
 
 - Techies up to B tier (was C), win rate 41.8%
