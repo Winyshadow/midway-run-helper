@@ -1,106 +1,146 @@
-// Runs inside https://dotacounterpick.com/midway-of-madness (via Playwright's page.evaluate).
-// Returns per hero: tier, strength, win rate, pick rate, role, skill order, tips, win rate by medal, best teammates,
-// late-game items (name, % of 30+ min runs that have it, % of those won), each hero's recommended first souvenirs,
-// and the best teams / teams to avoid (four heroes, win rate, runs).
-// Everything is read from the visible page text, so a layout change makes it return fewer rows, not wrong ones.
+// Runs inside https://dotacounterpick.com/midway-of-madness (via Playwright's page.evaluate). Layout of late December 2026.
+// Returns:
+//   heroes[name]: tier, strength, win rate, pick rate, role, skill order, tips, win rate by medal, best teammates,
+//                 late-game items (most picked: name + % of 30+ min runs that end with it; best: name + how much more the hero wins)
+//   souvenirs[name]: best souvenirs to start with;  later[name]: best souvenirs later in the run
+//   good / skip: souvenirs that are good on almost anyone / usually not worth it
+//   teams: best teams and teams to avoid (four heroes, win rate, runs)
+//   hard: per-difficulty tier lists for Harlequin, Puppet King, Insanity ([name, tier, strength], runs)
+//   records: highest Insanity wins (team label, four heroes, level reached, time)
 async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const main = () => document.querySelector('main').innerText;
-  const num = s => s == null ? null : parseFloat(String(s).replace('−', '-').replace('±', ''));
-  const out = {runs: null, updated: null, heroes: {}, souvenirs: {}, teams: {best: [], avoid: []}};
+  const num = s => s == null ? null : parseFloat(String(s).replace('−', '-').replace('±', '').replace(/,/g, ''));
+  const out = {runs: null, updated: null, heroes: {}, souvenirs: {}, later: {}, good: [], skip: [],
+               teams: {best: [], avoid: []}, hard: {}, records: []};
+  const btnText = (txt, sel = 'button,[role=tab],[role=radio]') =>
+    [...document.querySelectorAll(sel)].find(x => x.textContent.trim() === txt);
+  const between = (s, a, ends) => {
+    const x = s.indexOf(a); if (x < 0) return '';
+    let y = -1;
+    for (const e of ends) { const z = s.indexOf(e, x + a.length); if (z > 0 && (y < 0 || z < y)) y = z; }
+    return s.slice(x + a.length, y > 0 ? y : undefined);
+  };
+  // Lower sections render only once scrolled to, and some use content-visibility, so scroll through and unhide them.
+  const reveal = async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 1200) { window.scrollTo(0, y); await sleep(100); }
+    window.scrollTo(0, 0);
+    document.querySelectorAll('main section, main div').forEach(s => {
+      if (getComputedStyle(s).contentVisibility !== 'visible') s.style.contentVisibility = 'visible';
+    });
+    await sleep(300);
+  };
+  const tierList = t => {
+    const a = t.indexOf('Difficulty\nAll');
+    const seg = between(t.slice(a >= 0 ? a : t.indexOf('TIER LIST')), '\n', ['We adjust it for rank', 'From Midway Madness Stats']);
+    const lines = seg.split('\n').map(x => x.trim()).filter(Boolean), rows = [];
+    let tier = '';
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i];
+      if (/^[SABCD]$/.test(l)) { tier = l; continue; }
+      if (/^[+−±-]\d+(\.\d+)?$/.test(lines[i + 1] || '') &&
+          !/^(NEW|Broken|Really good|Decent|Kinda weak|Avoid|Tier list|Win rates|Difficulty|All)/.test(l)) {
+        rows.push([l, tier, num(lines[i + 1])]); i++;
+      }
+    }
+    return rows;
+  };
 
+  await reveal();
   let t = main();
   const runs = t.match(/([\d,]+)\nRuns counted/);
   if (runs) out.runs = parseInt(runs[1].replace(/,/g, ''), 10);
   const upd = t.match(/Updated ([^\n·]+)/);
   if (upd) out.updated = upd[1].trim();
 
-  // 1. Tier list: tier letter lines followed by "Name" / "+1.2" pairs
-  const a = t.indexOf('TIER LIST'), b = t.indexOf('We adjust it for rank');
-  const lines = t.slice(a, b > a ? b : a + 4000).split('\n').map(x => x.trim()).filter(Boolean);
-  let tier = '';
-  for (let i = 0; i < lines.length; i++) {
-    const l = lines[i];
-    if (/^[SABCD]$/.test(l)) { tier = l; continue; }
-    if (/^[+−±-]?\d+(\.\d+)?$/.test(lines[i + 1] || '') && /^[+−±-]/.test(lines[i + 1]) &&
-        !/^(NEW|Broken|Really good|Decent|Kinda weak|Avoid|Tier list|Win rates)/.test(l)) {
-      out.heroes[l] = {tier, str: num(lines[i + 1]), wr: null, pick: null};
-      i++;
-    }
-  }
-  // New heroes table gives win rate directly: "Name\n\tB +2.6\t33.3%\t171,912"
-  const nh = t.indexOf('New heroes, first runs');
-  if (nh >= 0) {
-    for (const m of t.slice(nh, nh + 3000).matchAll(/\n([^\n\t]+)\n\t([SABCD]) ([+−±-]?[\d.]+)\t([\d.]+)%\t/g)) {
-      const h = out.heroes[m[1].trim()];
-      if (h) h.wr = num(m[4]);
-    }
+  // 1. Main tier list (all difficulties)
+  for (const [name, tier, str] of tierList(t)) out.heroes[name] = {tier, str, wr: null, pick: null};
+  const names = new Set(Object.keys(out.heroes));
+
+  // 1b. Highest Insanity wins
+  for (const blk of between(t, 'Highest Insanity wins', ['Free, made by', 'TIER LIST']).split(/\n\d+\.\n/).slice(1)) {
+    const ls = blk.split('\n').map(x => x.trim()).filter(Boolean);
+    const team = ls.filter(x => names.has(x)), lvl = ls.findIndex(x => x === 'INSANITY');
+    const time = ls.find(x => /^\d+:\d\d(:\d\d)?$/.test(x));
+    if (team.length === 4) out.records.push({who: ls[0], team, level: lvl > 0 ? num(ls[lvl - 1]) : null, time: time || ''});
   }
 
-  // 1b. Best teams / teams to avoid: four hero names, then "65%", then "21,233 runs"
-  const ta = t.indexOf('\nBest teams\n'), tb = t.indexOf('\nSOUVENIRS\n', ta);
-  if (ta >= 0) {
+  // 1c. Best teams / teams to avoid
+  const tm = between(t, '\nBest teams\n', ['\nSOUVENIRS\n', 'These are mostly free heroes']);
+  {
     let list = out.teams.best, team = [];
-    for (const raw of t.slice(ta, tb > ta ? tb : ta + 3000).split('\n')) {
+    for (const raw of tm.split('\n')) {
       const l = raw.trim();
-      if (!l || l === 'Best teams') continue;
+      if (!l) continue;
       if (l === 'Teams to avoid') { list = out.teams.avoid; team = []; continue; }
       const w = l.match(/^([\d.]+)%$/), r = l.match(/^([\d,]+) runs$/);
       if (w) { team.wr = num(w[1]); continue; }
-      if (r) { if (team.length === 4 && team.wr != null) list.push([team.slice(), team.wr, num(r[1].replace(/,/g, ''))]); team = []; continue; }
-      if (l.length < 30 && !/[.%]/.test(l)) team.push(l); else team = [];
+      if (r) { if (team.length === 4 && team.wr != null) list.push([team.slice(), team.wr, num(r[1])]); team = []; continue; }
+      if (names.has(l)) team.push(l); else team = [];
     }
   }
 
-  // 2. Per-hero detail card: click each hero, read "Win rate" and "Picked in"
-  for (const name of Object.keys(out.heroes)) {
+  // 1d. Souvenirs good on anyone / usually not worth it
+  const bestBtn = btnText('Best souvenirs');
+  if (bestBtn) {
+    bestBtn.click(); await sleep(600); await reveal();
+    const tt = main(), list = s => s.split('\n').map(x => x.trim()).filter(x => x.length > 2);
+    out.good = list(between(tt, 'Good on almost anyone who can get them', ['Usually not worth it']));
+    const sk = list(between(tt, 'Usually not worth it', ['\nANTIQUES\n']));
+    const stop = sk.findIndex(x => names.has(x));
+    out.skip = sk.slice(0, stop >= 0 ? stop : 8);
+  }
+  // 2. Tier lists per hard difficulty
+  for (const d of ['Harlequin', 'Puppet King', 'Insanity']) {
+    const b = btnText(d); if (!b) continue;
+    b.click(); await sleep(700);
+    const tt = main(), rows = tierList(tt), n = tt.match(/Only ([\d,]+) runs/);
+    if (rows.length >= 20) out.hard[d] = {runs: n ? num(n[1]) : null, rows};
+  }
+  { const b = btnText('All'); if (b) { b.click(); await sleep(600); } }
+
+  // 3. Hero cards
+  for (const name of names) {
     const btn = [...document.querySelectorAll('button,a,[role=button]')]
-      .find(x => x.textContent.trim().startsWith(name) && /[+−±-]\d|±/.test(x.textContent));
+      .find(x => x.textContent.trim().startsWith(name) && /[+−±-]\d/.test(x.textContent));
     if (!btn) continue;
     btn.click();
-    await sleep(250);
-    const tt = main();
-    const i = tt.indexOf('\n' + name + '\n', tt.indexOf('Which hero to unlock first'));
-    if (i < 0) continue;
-    let e = tt.indexOf('counters in regular Dota', i);
-    if (e < 0 || e - i > 5000) e = tt.indexOf('\nTEAMS\n', i);
-    const seg = tt.slice(i, e > i ? e : i + 3000);
+    let seg = '';
+    for (let k = 0; k < 8; k++) {
+      await sleep(200);
+      const tt = main(), i = tt.indexOf('Back to the list');
+      if (i < 0) continue;
+      let e = tt.indexOf('counters in regular Dota', i);
+      if (e < 0) e = tt.indexOf('\nNew heroes, first runs', i);
+      seg = tt.slice(i, e > i ? e : i + 6000);
+      if (seg.split('\n').slice(0, 8).map(x => x.trim()).includes(name)) break;
+      seg = '';
+    }
+    if (!seg) continue;
+    const H = out.heroes[name], ls = seg.split('\n').map(x => x.trim());
+    const ni = ls.indexOf(name), role = ls.slice(ni + 1).find(Boolean) || '';
+    H.role = /·/.test(role) ? role.split('·')[0].trim() : (/Cogs|Free/.test(role) ? '' : role);
     const wr = seg.match(/Win rate\n([\d.]+)%/), pk = seg.match(/Picked in\n([\d.]+)%/);
-    const H = out.heroes[name];
     if (wr) H.wr = num(wr[1]);
     if (pk) H.pick = num(pk[1]);
-    // the rest of the hero card: role, skill order, tips, win rate by medal, best teammates, late-game items
-    const part = (a, b) => { const x = seg.indexOf(a); if (x < 0) return ''; const y = b ? seg.indexOf(b, x + a.length) : -1; return seg.slice(x + a.length, y > x ? y : undefined); };
-    const role = seg.split('\n').map(s => s.trim()).filter(Boolean)[1] || '';
-    H.role = /·/.test(role) ? role.split('·')[0].trim() : '';
-    const sk = part('SKILL ORDER\n', 'GOOD TO KNOW').split('\n').map(s => s.trim()).filter(Boolean);
+    const sk = between(seg, 'SKILL ORDER\n', ['GOOD TO KNOW', 'WIN RATE BY MEDAL']).split('\n').map(s => s.trim()).filter(Boolean);
     H.skills = sk.slice(0, 3); H.skillNote = sk.slice(3).join(' ');
-    H.tips = part('GOOD TO KNOW\n', '\nWIN RATE BY MEDAL').split('\n').map(s => s.trim()).filter(Boolean);
-    H.medal = [...part('WIN RATE BY MEDAL\n', '\nBEST TEAMMATES').matchAll(/([^\n]+)\n([\d.]+)%/g)].map(m => [m[1].trim(), num(m[2])]);
-    H.mates = [...part('BEST TEAMMATES\n', '\nLATE GAME ITEMS').matchAll(/([^\n]+)\n([\d.]+)% · ([\d,]+)/g)].map(m => [m[1].trim(), num(m[2]), num(m[3].replace(/,/g, ''))]);
-    const li = part('LATE GAME ITEMS\n'), lr = li.match(/From ([\d,]+) runs/);
-    H.lateRuns = lr ? num(lr[1].replace(/,/g, '')) : null;
-    H.late = [...li.matchAll(/\n([^\n]+?)(EVENT)?\n(\d+)% have it\n([\d.]+)% won/g)].map(m => [m[1].trim(), num(m[3]), num(m[4])]);
+    H.tips = between(seg, 'GOOD TO KNOW\n', ['WIN RATE BY MEDAL', 'BEST TEAMMATES']).split('\n').map(s => s.trim()).filter(Boolean);
+    H.medal = [...between(seg, 'WIN RATE BY MEDAL\n', ['BEST TEAMMATES', 'BEST SOUVENIRS']).matchAll(/([^\n]+)\n([\d.]+)%/g)].map(m => [m[1].trim(), num(m[2])]);
+    H.mates = [...between(seg, 'BEST TEAMMATES\n', ['BEST SOUVENIRS', 'ANTIQUES YOU CAN', 'LATE GAME']).matchAll(/([^\n]+)\n([\d.]+)%\n([\d,]+) runs/g)]
+      .map(m => [m[1].trim(), num(m[2]), num(m[3])]);
+    const bs = between(seg, 'BEST SOUVENIRS\n', ['All ' + name + ' souvenirs', 'ANTIQUES YOU CAN', 'LATE GAME']);
+    const sv = s => s.split('\n').map(x => x.trim()).filter(x => x.length > 2 && !/^Nothing clearly|^To start with|^Later in the run/.test(x)).slice(0, 5);
+    const st = sv(between(bs, 'To start with', ['Later in the run'])), la = sv(between(bs, 'Later in the run', ['\u0000']));
+    if (st.length) out.souvenirs[name] = st;
+    if (la.length) out.later[name] = la;
+    const li = between(seg, 'LATE GAME ITEMS\n', ['Teams that are winning', '\n\n' + name + ' counters']);
+    const lr = li.match(/From ([\d,]+) runs/);
+    H.lateRuns = lr ? num(lr[1]) : null;
+    H.late = [...between(li, 'how many runs ended with it\n', ['\nBest\n']).matchAll(/([\d.]+)%\n([^\n%]+?)(?:EVENT)?(?=\n|$)/g)].map(m => [m[2].trim(), num(m[1])]);
+    H.lateBest = [...between(li, 'wins with it\n', ['\nBest value']).matchAll(/([+−-][\d.]+)%\n([^\n%]+?)(?:EVENT)?(?=\n|$)/g)].map(m => [m[2].trim(), num(m[1])]);
   }
+  { const back = btnText('Back to the list', 'button,a'); if (back) { back.click(); await sleep(300); } }
 
-  // 3. "Best souvenirs to start with": up to 3 souvenir names per hero, best first ("TBD" for heroes too new to call)
-  const bestBtn = [...document.querySelectorAll('button,[role=tab]')].find(x => x.textContent.trim() === 'Best souvenirs');
-  if (bestBtn) {
-    bestBtn.click();
-    await sleep(500);
-    const tt = main();
-    const s = tt.indexOf('Best souvenirs to start with'), e = tt.indexOf('\nANTIQUES\n', s);
-    if (s >= 0) {
-      const names = new Set(Object.keys(out.heroes));
-      let cur = null;
-      for (const raw of tt.slice(s, e > s ? e : s + 6000).split('\n')) {
-        const l = raw.trim();
-        if (!l || l === 'NEW' || l === 'TBD' || l === '?' || /^Too new|^Best souvenirs/.test(l)) continue;
-        if (names.has(l)) { cur = l; out.souvenirs[cur] = []; continue; }
-        if (cur && out.souvenirs[cur].length < 5) out.souvenirs[cur].push(l);
-      }
-      for (const k of Object.keys(out.souvenirs)) if (!out.souvenirs[k].length) delete out.souvenirs[k];
-    }
-  }
   return out;
 }
