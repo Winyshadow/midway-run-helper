@@ -2,6 +2,17 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-30
+
+- Sniper down to C tier (was B), win rate 42.3%
+- Largo: top starting souvenir is now Explosive Boots (was Stomping Metronome)
+- Dawnbreaker: top starting souvenir is now Snowball from Cobalt (was Sunward Armor)
+- Snapfire: top starting souvenir is now Spread Shooter (was Side Gunner)
+- Muerta: top starting souvenir is now Revenant Charm (was Gorgon's Gem)
+- Invoker: top starting souvenir is now Sol Apex Mirror (was Buluphont's Aureal Halo)
+- Spirit Breaker: top starting souvenir is now Imperator's Regalia (was Frenzied Whistle)
+- New highest Insanity win: Kunkka, Legion Commander, Snapfire, Kez (level 106)
+
 ## 2026-12-29 (afternoon, by hand)
 
 - dotacounterpick changed its page, so its hero cards, teammates, late-game items and best souvenirs hadn't refreshed since 14 December. Fixed.
