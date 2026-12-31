@@ -2,6 +2,22 @@
 
 Written by the daily update. Newest first.
 
+## 2026-12-31
+
+- Gyrocopter up to B tier (was C), win rate 42.6%
+- Dazzle down to C tier (was B), win rate 38.6%
+- Largo: top starting souvenir is now Frogling Flippers (was Explosive Boots)
+- Marci: top starting souvenir is now Tempest Wraps (was Snowball from Cobalt)
+- Timbersaw: top starting souvenir is now Gorgon's Gem (was Keen Beacon)
+- Venomancer: top starting souvenir is now Side Gunner (was Keen Beacon)
+- Dawnbreaker: top starting souvenir is now Sunward Armor (was Snowball from Cobalt)
+- Gyrocopter: top starting souvenir is now Keen Beacon (was Napalm Array)
+- Lina: top starting souvenir is now Splintered Bolt (was Side Gunner)
+- Muerta: top starting souvenir is now Gorgon's Gem (was Revenant Charm)
+- Bex & Bogg: top starting souvenir is now Curse Whistle (was Keen Beacon)
+- Invoker: top starting souvenir is now Gaster's Focusing Lens (was Sol Apex Mirror)
+- New highest Insanity win: Kunkka, Legion Commander, Snapfire, Kez (level 108)
+
 ## 2026-12-30
 
 - Sniper down to C tier (was B), win rate 42.3%
