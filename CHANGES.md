@@ -2,6 +2,22 @@
 
 Written by the daily update. Newest first.
 
+## 2027-01-01
+
+- Gyrocopter down to C tier (was B), win rate 42.6%
+- Techies down to C tier (was B), win rate 41.6%
+- Windranger: top starting souvenir is now Side Gunner (was Bladed Fletchettes)
+- Keeper of the Light: top starting souvenir is now Wizard's Staff (was Keen Beacon)
+- Venomancer: top starting souvenir is now Keen Beacon (was Side Gunner)
+- Techies: top starting souvenir is now Spare Coil (was Keen Beacon)
+- Lina: top starting souvenir is now Side Gunner (was Splintered Bolt)
+- Troll Warlord: top starting souvenir is now Flightless Tachi (was Yurnero's Katana)
+- Muerta: top starting souvenir is now Side Gunner (was Gorgon's Gem)
+- Crystal Maiden: top starting souvenir is now Keen Beacon (was Miniature Igloo)
+- Bex & Bogg: top starting souvenir is now Fertile Wraps (was Curse Whistle)
+- Mars: most common late-game item is now Ristuls Devotion
+- New highest Insanity win: Kunkka, Legion Commander, Snapfire, Kez (level 117)
+
 ## 2026-12-31
 
 - Gyrocopter up to B tier (was C), win rate 42.6%
