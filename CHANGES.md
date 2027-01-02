@@ -2,6 +2,24 @@
 
 Written by the daily update. Newest first.
 
+## 2027-01-02
+
+- Dark Seer down to B tier (was A), win rate 45.2%
+- Gyrocopter up to B tier (was C), win rate 42.6%
+- Techies up to B tier (was C), win rate 41.6%
+- Sniper up to B tier (was C), win rate 42.4%
+- Timbersaw: top starting souvenir is now Keen Beacon (was Gorgon's Gem)
+- Windranger: top starting souvenir is now Bladed Fletchettes (was Side Gunner)
+- Dark Seer: top starting souvenir is now Keen Beacon (was Pocket Mirror)
+- Kez: top starting souvenir is now Side Gunner (was Yurnero's Katana)
+- Hoodwink: top starting souvenir is now Nightsilver Glaive (was Seed Repeater)
+- Techies: top starting souvenir is now Keen Beacon (was Spare Coil)
+- Dazzle: top starting souvenir is now Hexbloom Orchid (was Keen Beacon)
+- Lina: top starting souvenir is now Keen Beacon (was Side Gunner)
+- Bex & Bogg: top starting souvenir is now Curse Whistle (was Fertile Wraps)
+- Invoker: top starting souvenir is now Staff of the Scion (was Gaster's Focusing Lens)
+- Spirit Breaker: top starting souvenir is now Planeshifting Gauntlets (was Imperator's Regalia)
+
 ## 2027-01-01
 
 - Gyrocopter down to C tier (was B), win rate 42.6%
